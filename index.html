@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="xuan">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>老坛藏图录 · 东方留白与当代视觉弹药库</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
+      --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 默认主题：栀白宣纸（纸本浮雕 × 东方留白 × 芥末轻质感） */
+    [data-theme="xuan"] {
+      --bg-paper: #f4f0e8;
+      --bg-paper-deep: #ece6da;
+      --bg-card: rgba(255, 253, 249, 0.86);
+      --bg-card-solid: #fffdf9;
+      --bg-card-hover: #ffffff;
+      --bg-well: rgba(235, 228, 214, 0.52);
+      --border-hair: rgba(138, 118, 92, 0.16);
+      --border-soft: rgba(138, 118, 92, 0.28);
+      --ink-1: #231e1a;
+      --ink-2: #5d554c;
+      --ink-3: #958b7e;
+      --cinnabar: #b23a2a;
+      --cinnabar-deep: #8f291c;
+      --cinnabar-soft: rgba(178, 58, 42, 0.09);
+      --cinnabar-border: rgba(178, 58, 42, 0.28);
+      --slate-blue: #3f5d70;
+      --slate-blue-soft: rgba(63, 93, 112, 0.09);
+      --ochre: #a67b43;
+      --ochre-soft: rgba(166, 123, 67, 0.11);
+      --shadow-relief:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 14px 36px -14px rgba(72, 54, 34, 0.11),
+        0 2px 6px rgba(72, 54, 34, 0.04);
+      --shadow-relief-hover:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 22px 46px -14px rgba(72, 54, 34, 0.16),
+        0 4px 12px rgba(178, 58, 42, 0.06);
+      --shadow-drawer: -24px 0 64px rgba(45, 34, 22, 0.14);
+      --backdrop: rgba(34, 28, 22, 0.34);
+      --grain-opacity: 0.032;
+      --hero-glow-1: rgba(224, 198, 162, 0.28);
+      --hero-glow-2: rgba(186, 206, 218, 0.24);
+    }
+
+    /* 夜间主题：墨韵奔月（致敬栀白《奔月》澄泥墨 × 月白 × 鎏金朱砂） */
+    [data-theme="ink"] {
+      --bg-paper: #141312;
+      --bg-paper-deep: #1b1917;
+      --bg-card: rgba(30, 28, 25, 0.84);
+      --bg-card-solid: #1e1c19;
+      --bg-card-hover: #25221e;
+      --bg-well: rgba(255, 248, 236, 0.045);
+      --border-hair: rgba(228, 212, 186, 0.11);
+      --border-soft: rgba(228, 212, 186, 0.24);
+      --ink-1: #efeae0;
+      --ink-2: #a89f92;
+      --ink-3: #756e64;
+      --cinnabar: #d45b49;
+      --cinnabar-deep: #e27463;
+      --cinnabar-soft: rgba(212, 91, 73, 0.14);
+      --cinnabar-border: rgba(212, 91, 73, 0.36);
+      --slate-blue: #8cb0c7;
+      --slate-blue-soft: rgba(140, 176, 199, 0.13);
+      --ochre: #d8ae6a;
+      --ochre-soft: rgba(216, 174, 106, 0.13);
+      --shadow-relief:
+        inset 0 1px 0 rgba(255, 245, 228, 0.06),
+        0 18px 40px -14px rgba(0, 0, 0, 0.56);
+      --shadow-relief-hover:
+        inset 0 1px 0 rgba(255, 245, 228, 0.11),
+        0 26px 52px -14px rgba(0, 0, 0, 0.7);
+      --shadow-drawer: -24px 0 64px rgba(0, 0, 0, 0.65);
+      --backdrop: rgba(8, 7, 6, 0.68);
+      --grain-opacity: 0.045;
+      --hero-glow-1: rgba(216, 174, 106, 0.12);
+      --hero-glow-2: rgba(140, 176, 199, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(960px 560px at 88% -8%, var(--hero-glow-2), transparent 68%),
+        radial-gradient(780px 520px at 8% 4%, var(--hero-glow-1), transparent 70%);
+      color: var(--ink-1);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 280ms var(--ease), color 280ms var(--ease);
+    }
+
+    /* 细腻手工生宣微纹理（不抢戏，赋予纸本温度） */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 2px solid var(--cinnabar);
+      outline-offset: 2px;
+    }
+
+    /* 顶部宣纸清雅导航栏 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(20px) saturate(1.2);
+      -webkit-backdrop-filter: blur(20px) saturate(1.2);
+      background: color-mix(in srgb, var(--bg-paper) 82%, transparent);
+      border-bottom: 1px solid var(--border-hair);
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 13px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    /* 朱砂方印 */
+    .seal {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: var(--cinnabar);
+      color: #fdf8f2;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 0 1.5px rgba(255, 248, 240, 0.34), 0 4px 12px rgba(178, 58, 42, 0.24);
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      line-height: 1.2;
+    }
+    .brand-en {
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 280px;
+    }
+    .search-pill {
+      position: relative;
+      flex: 0 1 280px;
+      width: 100%;
+    }
+    .search-pill svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-3);
+      pointer-events: none;
+    }
+    .search-pill input {
+      width: 100%;
+      padding: 8px 34px 8px 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hair);
+      background: var(--bg-card);
+      color: var(--ink-1);
+      font-size: 13px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+      transition: border-color 180ms ease, background 180ms ease;
+    }
+    .search-pill input::placeholder { color: var(--ink-3); }
+    .search-pill input:focus { border-color: var(--cinnabar-border); outline: none; background: var(--bg-card-solid); }
+    .search-kbd {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+      pointer-events: none;
+    }
+
+    .soft-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hair);
+      background: var(--bg-card);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+      white-space: nowrap;
+      box-shadow: var(--shadow-relief);
+      transition: all 200ms var(--ease);
+    }
+    .soft-btn:hover {
+      color: var(--ink-1);
+      border-color: var(--border-soft);
+      transform: translateY(-1px);
+    }
+    .soft-btn.cinnabar {
+      background: var(--cinnabar-soft);
+      border-color: var(--cinnabar-border);
+      color: var(--cinnabar);
+    }
+    .soft-btn.cinnabar:hover {
+      background: var(--cinnabar);
+      color: #fff9f4;
+    }
+
+    /* 主画卷容器 */
+    .canvas-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 36px 32px 108px;
+    }
+
+    /* 东方纸本浮雕开篇画卷 Hero */
+    .hero-scroll {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
+      gap: 28px;
+      align-items: stretch;
+      padding: 0;
+      border-radius: 26px;
+      background: #f5eee1;
+      border: 1px solid var(--border-hair);
+      box-shadow: var(--shadow-relief);
+      margin-bottom: 34px;
+      overflow: hidden;
+    }
+    [data-theme="ink"] .hero-scroll {
+      background: var(--bg-card);
+    }
+
+    .hero-left {
+      position: relative;
+      z-index: 2;
+      padding: 42px 24px 40px 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      color: var(--cinnabar);
+      font-family: var(--font-serif);
+      margin-bottom: 16px;
+    }
+    .hero-kicker::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--cinnabar);
+      opacity: 0.65;
+    }
+    .hero-title {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 3.6vw, 44px);
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: 0.04em;
+      color: var(--ink-1);
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--cinnabar);
+      font-weight: 600;
+    }
+    .hero-desc {
+      margin: 0 0 26px;
+      font-size: 14.5px;
+      color: var(--ink-2);
+      max-width: 560px;
+      line-height: 1.85;
+    }
+
+    /* 册页细线统计条（取代生硬数据方块） */
+    .hero-ledger {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-hair);
+    }
+    .ledger-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .ledger-num {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink-1);
+      line-height: 1;
+    }
+    .ledger-label {
+      font-size: 12px;
+      color: var(--ink-3);
+      letter-spacing: 0.08em;
+    }
+    .ledger-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border-hair);
+    }
+
+    /* 右侧：博物馆级宣纸纸本浮雕真实画幅（致敬栀白视觉纸雕新月 × 语图水墨留白 × 芥末古风竖签） */
+    .hero-artwork {
+      position: relative;
+      min-height: 332px;
+      overflow: hidden;
+      background: #f3eadb;
+    }
+    .hero-artwork img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 18% 50%;
+      display: block;
+      transition: filter 280ms var(--ease), transform 600ms var(--ease);
+    }
+    .hero-scroll:hover .hero-artwork img {
+      transform: scale(1.02);
+    }
+    /* 左侧柔羽化过渡，使画幅与宣纸卷面浑然一体 */
+    .hero-artwork::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, #f5eee1 0%, rgba(245, 238, 225, 0.55) 14%, rgba(245, 238, 225, 0) 34%);
+    }
+    [data-theme="ink"] .hero-artwork {
+      margin: 22px 22px 22px 0;
+      border-radius: 18px;
+      border: 1px solid var(--border-hair);
+      min-height: 290px;
+    }
+    [data-theme="ink"] .hero-artwork img {
+      filter: brightness(0.88) contrast(1.04) saturate(0.95);
+    }
+    [data-theme="ink"] .hero-artwork::after {
+      background: linear-gradient(180deg, rgba(20, 19, 18, 0.04) 0%, rgba(20, 19, 18, 0.16) 100%);
+    }
+    .vertical-colophon {
+      position: absolute;
+      right: 26px;
+      top: 26px;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+    }
+    .v-text {
+      writing-mode: vertical-rl;
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      letter-spacing: 0.32em;
+      color: #463d34;
+      line-height: 1.4;
+    }
+    .v-stamp {
+      writing-mode: vertical-rl;
+      padding: 6px 4.5px;
+      border-radius: 4px;
+      border: 1.2px solid #b23a2a;
+      color: #b23a2a;
+      font-family: var(--font-serif);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      line-height: 1.1;
+      background: rgba(178, 58, 42, 0.07);
+    }
+    .progress-badge-mini {
+      position: absolute;
+      right: 24px;
+      bottom: 22px;
+      z-index: 3;
+      font-size: 11.5px;
+      color: #4b4238;
+      background: rgba(255, 252, 246, 0.78);
+      backdrop-filter: blur(10px);
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(138, 118, 92, 0.22);
+      letter-spacing: 0.05em;
+    }
+    .progress-badge-mini b { color: #b23a2a; font-weight: 600; }
+
+    /* 博主名家筛选书签条 */
+    .filter-block {
+      margin-bottom: 26px;
+    }
+    .filter-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--ink-3);
+      letter-spacing: 0.08em;
+    }
+    .creator-ribbon {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .creator-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12.5px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hair);
+      background: var(--bg-card);
+      font-size: 12.5px;
+      color: var(--ink-2);
+      transition: all 200ms var(--ease);
+    }
+    .creator-pill:hover {
+      border-color: var(--border-soft);
+      color: var(--ink-1);
+      transform: translateY(-1px);
+    }
+    .creator-pill.active {
+      background: var(--cinnabar);
+      border-color: var(--cinnabar);
+      color: #fffaf4;
+      box-shadow: 0 8px 20px -6px rgba(178, 58, 42, 0.42);
+    }
+    .creator-pill .n {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.72;
+    }
+
+    /* 名家手札展开笺纸 */
+    .creator-letter {
+      display: none;
+      margin-top: 16px;
+      padding: 22px 26px;
+      border-radius: 18px;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--cinnabar-border);
+      box-shadow: var(--shadow-relief);
+      position: relative;
+      animation: gentleReveal 260ms var(--ease);
+    }
+    .creator-letter.visible {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: center;
+    }
+    .creator-letter::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 18px;
+      bottom: 18px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--cinnabar);
+    }
+    .letter-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .letter-name {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--cinnabar);
+      letter-spacing: 0.06em;
+    }
+    .letter-sub {
+      font-size: 12px;
+      color: var(--ink-3);
+      letter-spacing: 0.06em;
+    }
+    .letter-core {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-1);
+      line-height: 1.7;
+    }
+    .letter-note {
+      margin: 5px 0 0;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    @keyframes gentleReveal {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 卷目分类栏（极简下划线式，告别厚重 Tab 盒） */
+    .volume-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border-hair);
+      margin-bottom: 28px;
+    }
+    .volume-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .volume-tab {
+      position: relative;
+      padding: 12px 16px 14px;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--ink-2);
+      transition: color 180ms ease;
+    }
+    .volume-tab:hover { color: var(--ink-1); }
+    .volume-tab.active {
+      color: var(--cinnabar);
+      font-weight: 700;
+    }
+    .volume-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: -1px;
+      height: 2px;
+      background: var(--cinnabar);
+      border-radius: 2px;
+    }
+
+    .unread-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      margin-bottom: 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hair);
+      font-size: 12.5px;
+      color: var(--ink-2);
+      background: var(--bg-card);
+      transition: all 180ms ease;
+    }
+    .unread-toggle.active {
+      color: var(--cinnabar);
+      border-color: var(--cinnabar-border);
+      background: var(--cinnabar-soft);
+    }
+
+    /* 宣纸浮雕画廊卡片网格（宽松留白 × 芥末轻质感卡片） */
+    .folio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(368px, 1fr));
+      gap: 24px;
+    }
+
+    .folio-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 26px 26px 22px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hair);
+      box-shadow: var(--shadow-relief);
+      cursor: pointer;
+      transition: transform 260ms var(--ease), box-shadow 260ms var(--ease), border-color 240ms ease, background 240ms ease;
+    }
+    .folio-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-soft);
+      box-shadow: var(--shadow-relief-hover);
+    }
+    .folio-card.learned {
+      border-color: var(--cinnabar-border);
+    }
+
+    /* 轻质感微立体图标（致敬芥末设计图1轻质感 Icon） */
+    .folio-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .folio-lead {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .tactile-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      position: relative;
+      background: linear-gradient(145deg, var(--icon-a, #f9f5ee), var(--icon-b, #ebe2d3));
+      color: var(--icon-ink, var(--cinnabar));
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.85),
+        inset 0 -2px 4px rgba(120, 92, 60, 0.08),
+        0 6px 14px -4px rgba(84, 62, 38, 0.14);
+    }
+    [data-theme="ink"] .tactile-icon {
+      background: linear-gradient(145deg, rgba(255, 245, 228, 0.11), rgba(255, 245, 228, 0.03));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 248, 236, 0.16),
+        0 8px 18px rgba(0, 0, 0, 0.35);
+      color: var(--ochre);
+    }
+    .folio-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--ink-1);
+      letter-spacing: 0.01em;
+    }
+    .folio-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--ink-3);
+    }
+    .folio-domain {
+      font-family: var(--font-mono);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 195px;
+    }
+    .folio-star {
+      color: var(--ochre);
+      font-family: var(--font-mono);
+      font-weight: 500;
+    }
+
+    /* 右上角朱砂阅讫小印 */
+    .seal-check {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-hair);
+      font-family: var(--font-serif);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--ink-3);
+      background: transparent;
+      flex-shrink: 0;
+      transition: all 180ms ease;
+    }
+    .seal-check:hover {
+      border-color: var(--cinnabar-border);
+      color: var(--cinnabar);
+    }
+    .folio-card.learned .seal-check {
+      border-color: var(--cinnabar);
+      color: var(--cinnabar);
+      background: var(--cinnabar-soft);
+      font-weight: 600;
+    }
+
+    .folio-summary {
+      margin: 0 0 16px;
+      font-size: 13.8px;
+      color: var(--ink-2);
+      line-height: 1.72;
+    }
+
+    /* 极克制的用法批注（宣纸微凹感，零生硬色块） */
+    .folio-note {
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: var(--bg-well);
+      font-size: 12.8px;
+      color: var(--ink-1);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+    .folio-note b {
+      font-family: var(--font-serif);
+      color: var(--cinnabar);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .folio-foot {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hair);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .folio-source {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--ink-3);
+    }
+    .source-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--slate-blue);
+      background: var(--slate-blue-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+    .absorbed-mark {
+      color: var(--ochre);
+      background: var(--ochre-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .folio-links {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .text-action {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      transition: color 160ms ease;
+    }
+    .text-action:hover { color: var(--ink-1); }
+    .visit-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--cinnabar);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--cinnabar-soft);
+      transition: all 180ms ease;
+    }
+    .visit-action:hover {
+      background: var(--cinnabar);
+      color: #fffaf4;
+    }
+
+    /* 十五策 · 渲染器物谱 */
+    .section-panel { display: none; }
+    .section-panel.visible { display: block; animation: gentleReveal 240ms var(--ease); }
+
+    .panel-preface {
+      padding: 24px 28px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hair);
+      box-shadow: var(--shadow-relief);
+      margin-bottom: 24px;
+    }
+    .panel-preface h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      letter-spacing: 0.04em;
+    }
+    .panel-preface p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-2);
+      max-width: 780px;
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .matrix-folio {
+      padding: 22px 22px 18px;
+      border-radius: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hair);
+      box-shadow: var(--shadow-relief);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 220ms var(--ease), border-color 200ms ease;
+    }
+    .matrix-folio:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-soft);
+    }
+    .matrix-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-hair);
+    }
+    .matrix-name {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+    }
+    .matrix-ord {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      color: var(--cinnabar);
+      letter-spacing: 0.12em;
+    }
+    .matrix-line {
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.62;
+    }
+    .matrix-line b { color: var(--ink-1); font-weight: 600; }
+    .matrix-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+    .tool-chip {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--cinnabar-soft);
+      color: var(--cinnabar);
+      font-weight: 500;
+      transition: all 160ms ease;
+    }
+    .tool-chip:hover { background: var(--cinnabar); color: #fffaf4; }
+
+    /* 藏书阁 · 导演心法 */
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 24px;
+    }
+    .book-folio {
+      padding: 30px 28px;
+      border-radius: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hair);
+      box-shadow: var(--shadow-relief);
+      position: relative;
+    }
+    .book-vol {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      color: var(--cinnabar);
+      margin-bottom: 8px;
+    }
+    .book-folio h3 {
+      margin: 0 0 16px;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      line-height: 1.35;
+    }
+    .book-points {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .book-points li {
+      font-size: 13.8px;
+      color: var(--ink-2);
+      line-height: 1.75;
+      padding-left: 16px;
+      position: relative;
+    }
+    .book-points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--cinnabar);
+      opacity: 0.7;
+    }
+    .book-points strong { color: var(--ink-1); }
+
+    /* 右侧宣纸研读侧卷 Drawer */
+    .drawer-mask {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--backdrop);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 240ms ease;
+    }
+    .drawer-mask.open { opacity: 1; pointer-events: auto; }
+
+    .drawer-sheet {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      bottom: 14px;
+      z-index: 90;
+      width: min(600px, calc(100vw - 28px));
+      border-radius: 24px;
+      background: var(--bg-card-solid);
+      border: 1px solid var(--border-hair);
+      box-shadow: var(--shadow-drawer);
+      transform: translateX(108%);
+      transition: transform 320ms var(--ease);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .drawer-sheet.open { transform: translateX(0); }
+
+    .sheet-head {
+      padding: 24px 28px 18px;
+      border-bottom: 1px solid var(--border-hair);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .sheet-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      line-height: 1.3;
+    }
+    .sheet-url {
+      display: inline-block;
+      margin-top: 5px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--cinnabar);
+      word-break: break-all;
+    }
+    .sheet-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hair);
+      display: grid;
+      place-items: center;
+      color: var(--ink-2);
+      flex-shrink: 0;
+    }
+    .sheet-close:hover { border-color: var(--border-soft); color: var(--ink-1); }
+
+    .sheet-body {
+      padding: 22px 28px 30px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      flex: 1;
+    }
+    .sheet-jade-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--bg-well);
+    }
+    .jade-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .jade {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.45), 0 2px 5px rgba(0,0,0,0.12);
+    }
+
+    .sheet-sec h4 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      letter-spacing: 0.1em;
+      color: var(--cinnabar);
+    }
+    .sheet-sec p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.78;
+    }
+    .sheet-steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sheet-steps li {
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: var(--bg-well);
+      font-size: 13.5px;
+      color: var(--ink-1);
+      display: flex;
+      gap: 12px;
+      line-height: 1.65;
+    }
+    .step-cn {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      color: var(--cinnabar);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .prompt-scroll {
+      padding: 15px 17px;
+      border-radius: 14px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hair);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink-1);
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.65;
+    }
+    .mini-btn {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card-solid);
+      font-size: 12.5px;
+      color: var(--ink-1);
+      transition: all 160ms ease;
+    }
+    .mini-btn:hover { border-color: var(--cinnabar); color: var(--cinnabar); }
+
+    .embed-box {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-hair);
+    }
+    .embed-box iframe {
+      width: 100%;
+      height: 360px;
+      border: none;
+      display: block;
+      background: #fff;
+    }
+    .embed-note {
+      padding: 9px 14px;
+      font-size: 12px;
+      color: var(--ink-3);
+      background: var(--bg-well);
+    }
+
+    .sheet-foot {
+      padding: 16px 28px;
+      border-top: 1px solid var(--border-hair);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .empty-folio {
+      grid-column: 1 / -1;
+      padding: 64px 24px;
+      text-align: center;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hair);
+      color: var(--ink-2);
+      font-family: var(--font-serif);
+      font-size: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 120;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--cinnabar);
+      color: #fffaf4;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 220ms var(--ease);
+      box-shadow: 0 12px 28px rgba(178, 58, 42, 0.34);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 960px) {
+      .hero-scroll { grid-template-columns: 1fr; }
+      .hero-left { padding: 28px 24px 20px; }
+      .hero-artwork { min-height: 240px; }
+      .hero-artwork::after { background: linear-gradient(180deg, #f5eee1 0%, rgba(245, 238, 225, 0) 28%); }
+      .topbar-inner { padding: 12px 18px; }
+      .canvas-shell { padding: 24px 18px 80px; }
+      .folio-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="seal" aria-hidden="true">坛</div>
+        <div>
+          <div class="brand-name">老坛藏图录</div>
+          <div class="brand-en">ORIENTAL MINIMALISM · VISUAL ATLAS</div>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <div class="search-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input id="searchInput" type="search" placeholder="寻站点、博主、运镜、纸雕、音效…" autocomplete="off" />
+          <span class="search-kbd">/</span>
+        </div>
+
+        <button class="soft-btn" id="themeToggle" type="button" title="切换栀白宣纸 / 墨韵奔月">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <span id="themeLabel">墨韵奔月</span>
+        </button>
+
+        <a class="soft-btn cinnabar" href="https://skrqwa.github.io/video-style-kit-community/" target="_blank" rel="noopener noreferrer">
+          <span>动效工作台</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17 17 7M7 7h10v10"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="canvas-shell">
+    <!-- 东方纸本浮雕开篇画卷 -->
+    <section class="hero-scroll">
+      <div class="hero-left">
+        <div class="hero-kicker">丙午藏卷 · 审美弹药库</div>
+        <h1 class="hero-title">工作流定筋骨，<br/><em>审美与藏图</em>定气象</h1>
+        <p class="hero-desc">
+          辑录 <strong>一页枝鸥、浙大猫学长、VibeLearning AI、光郡、阿杜导演、老萨、秋实KL、nana</strong> 与小红书东方视觉博主 <strong>栀白视觉、语图、芥末设计</strong> 提及的全部美学网站、运镜图鉴、开源动效项目与合规素材源。点开任意册页可阅精读手记、一键复制复用指令并落印打卡。
+        </p>
+        <div class="hero-ledger">
+          <div class="ledger-item">
+            <span class="ledger-num" id="ledgerTotal">39</span>
+            <span class="ledger-label">精选藏品</span>
+          </div>
+          <div class="ledger-sep"></div>
+          <div class="ledger-item">
+            <span class="ledger-num">11</span>
+            <span class="ledger-label">标杆博主来源</span>
+          </div>
+          <div class="ledger-sep"></div>
+          <div class="ledger-item">
+            <span class="ledger-num">15</span>
+            <span class="ledger-label">渲染器物路由</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 博物馆级宣纸纸本浮雕新月远山画幅 -->
+      <div class="hero-artwork" aria-hidden="true">
+        <img src="./assets/hero-xuan-relief.jpg" alt="" loading="eager" />
+        <div class="vertical-colophon">
+          <div class="v-text">观象于纸 · 留白生韵</div>
+          <div class="v-stamp">宜阅图鉴</div>
+        </div>
+        <div class="progress-badge-mini" id="progressMini">已阅 <b id="progressCount">0</b> / 39</div>
+      </div>
+    </section>
+
+    <!-- 博主名家筛选书签 -->
+    <section class="filter-block">
+      <div class="filter-caption">
+        <span>按博主与视觉来源寻览 · 点击展开名家手札</span>
+        <span id="resultCounter">共收录 39 品</span>
+      </div>
+      <div class="creator-ribbon" id="creatorRibbon"></div>
+      <div class="creator-letter" id="creatorLetter"></div>
+    </section>
+
+    <!-- 卷目导航 -->
+    <nav class="volume-bar" aria-label="藏品卷目">
+      <div class="volume-tabs" id="volumeTabs">
+        <button class="volume-tab active" data-cat="all" type="button">全卷总览</button>
+        <button class="volume-tab" data-cat="aesthetics" type="button">卷一 · 美学与灵感</button>
+        <button class="volume-tab" data-cat="atlas" type="button">卷二 · 运镜与画风</button>
+        <button class="volume-tab" data-cat="opensource" type="button">卷三 · 开源框架</button>
+        <button class="volume-tab" data-cat="assets" type="button">卷四 · 材质与拟音</button>
+        <button class="volume-tab" data-cat="matrix" type="button">十五策 · 渲染路由</button>
+        <button class="volume-tab" data-cat="mindset" type="button">藏书阁 · 导演心法</button>
+      </div>
+      <button class="unread-toggle" id="unreadToggle" type="button">仅看未阅</button>
+    </nav>
+
+    <!-- 卡片册页主区 -->
+    <section class="folio-grid" id="folioGrid" aria-live="polite"></section>
+
+    <!-- 十五策 · 渲染路由 -->
+    <section class="section-panel" id="matrixPanel">
+      <div class="panel-preface">
+        <h2>十五策 · 画面渲染器物谱</h2>
+        <p>提炼自 <strong>VibeLearning AI 第 7 期</strong> 完整工具路由：所有镜头以 Remotion 为唯一主时间轴统一帧号，先用轻量默认底座保效率，仅当物理质感或数学表达触及边界时，才按单镜旁路升级重器。</p>
+      </div>
+      <div class="matrix-grid" id="matrixGrid"></div>
+    </section>
+
+    <!-- 藏书阁 · 导演心法 -->
+    <section class="section-panel" id="mindsetPanel">
+      <div class="book-grid" id="bookGrid"></div>
+    </section>
+  </main>
+
+  <!-- 右侧宣纸研读侧卷 -->
+  <div class="drawer-mask" id="drawerMask"></div>
+  <aside class="drawer-sheet" id="drawerSheet" aria-hidden="true">
+    <div class="sheet-head">
+      <div>
+        <h2 class="sheet-title" id="sheetTitle"></h2>
+        <a class="sheet-url" id="sheetUrl" href="#" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+      <button class="sheet-close" id="sheetClose" type="button" aria-label="关闭侧卷">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+    <div class="sheet-foot" id="sheetFoot"></div>
+  </aside>
+
+  <div class="toast" id="toast">已复制</div>
+
+  <script>
+    const CREATORS = [
+      { id: 'all', name: '全卷藏品', sub: '11 位标杆博主 × 美学基建', core: '整合小红书东方美学与极简 UI 标杆、全球设计灵感站、博主开源动效框架与合规素材源。', note: '先按卷一刷眼光定气象，再按卷二查专业运镜画风词，最后用卷三与卷四落盘成片。' },
+      { id: '东方视觉与UI', name: '东方视觉与UI', sub: '栀白视觉 × 语图 × 芥末设计', core: '将宣纸浮雕、山水留白、朱砂印章与现代低饱和轻质感 UI 融合，彻底打破冰冷工程师模板感。', note: '重点学纸本触感、克制低饱和配色、呼吸留白与轻质感微立体控件。' },
+      { id: '五大美学网站', name: '五大美学网站', sub: 'Awwwards × Minimal × MotionSites × KittenJam × Radix', core: '把工作室级高级感拆解为网格、APCA 12 阶色板、脱色动效词典与弹簧参数契约。', note: '开工前刷 5 分钟，专治前 3 秒跳出、廉价高饱和配色与无物理惯性的 PPT 感。' },
+      { id: '一页枝鸥', name: '一页枝鸥', sub: '白模骨架 × 风格混搭 × Overlay Studio', core: 'A-roll（透明口播叠层）与 B-roll（全屏动画）分治；动作白模化、风格两两混搭裂变、搭建可视化参考图鉴。', note: '她反复强调「工作流只占 40%，剩下 60% 靠风格库、动效白模库与专业运镜词库」。' },
+      { id: '浙大猫学长', name: '浙大猫学长', sub: 'vibe-motion × 迪士尼12法则 × 真实拟音', core: '用持续空间逻辑（persistent objects）串联镜头因果，并用 Sound Skill 将真实材质拟音精确卡到撞击峰值帧。', note: '开源了 vibe-motion/skills、sound 与 auto-motion，是连贯叙事动效的直接标杆。' },
+      { id: 'VibeLearning AI', name: 'VibeLearning AI', sub: '单一画廊桌面 × 真页证据抓取 × 15工具路由', core: '整片待在同一张暖白画廊桌面，用双态口播画中画 + 2×真页荧光笔 + 3D叠纸柱与物理可视化讲透概念。', note: '第 7 期完整梳理了设计资源总目录、FFmpeg 四步门禁与 15 类渲染工具升级路线。' },
+      { id: '光郡', name: '光郡', sub: '极简三件套 × Staging铁律 × VS Code审片', core: '打开 AI 前写好带括号画面指令的脚本（每瞬唯一视觉中心 Staging），出片后在 VS Code 画框返修。', note: '强调情绪(51%)+故事(23%)+节奏(10%)远大于工具(16%)；其 motion-archive 沉淀了复刻防翻车红线。' },
+      { id: '秋实KL', name: '秋实KL', sub: '7 大 AI 视频 Skill 全景横评', core: '系统对比网页宣传片（Shotcraft）、三方案静帧防抽卡（Xilo）、99画风（Lemo）、35艺术画风（Huashu）与中文口播（Dashi）。', note: '最稳策略是「拆机制吸收，按单镜旁路调用」，切忌 7 套全装导致工程分裂。' },
+      { id: '阿杜导演', name: '阿杜导演', sub: 'adunext × 宏场景镜头组 × 3D时钟 × MEP', core: '用多镜宏场景组替代零散单卡，用 u(t)=s+(t-a)×r 锁死 3D 表面口播口型，并以乱序寻帧守卫确定性。', note: '其 PRINCIPLES.md 与 CHECKS.md 把 AI 视频推向工业级可复现工程。' },
+      { id: '老萨 OpenVibe', name: '老萨 OpenVibe', sub: 'OpenMotion 96卡 × OpenTake 剪辑台', core: '用创作者自然语言（「什么时候用 / 能换什么 / AI描述词」）组织动效资产，并拆解粗剪/配乐/音效三技能。', note: '非常适合学习如何用创作者心智而非前端术语设计工作台交互。' },
+      { id: 'nana娜娜呀', name: 'nana娜娜呀', sub: '6-Skill 包装链路 × 交互动效品味', core: '串联分镜、HyperFrames / Remotion / OpenMotion 包装工具，强调以顶级交互设计文章校准动效阻尼品味。', note: '推荐的 Emil Kowalski《Great Animations》是治“动画发呆发木”的必读文章。' }
+    ];
+
+    /* 图标柔光底色方案（低饱和东方矿物质色：宣白/藕荷/月白/浅赭） */
+    const ICON_TONES = {
+      cinnabar: { a: '#FDF5F2', b: '#F2DDD6', ink: '#B23A2A' },
+      slate:    { a: '#F3F7F9', b: '#DCE7EE', ink: '#3F5D70' },
+      ochre:    { a: '#FCF8F0', b: '#EFE2CC', ink: '#9B6F36' },
+      ink:      { a: '#F6F3EE', b: '#E5DFD5', ink: '#332C26' }
+    };
+
+    const ITEMS = [
+      /* ========== 卷一 · 美学与灵感（含三位小红书东方视觉/UI 标杆） ========== */
+      {
+        id: 'xhs-zhibai',
+        cat: 'aesthetics',
+        tone: 'cinnabar',
+        title: '栀白视觉 · 东方纸本浮雕美学',
+        domain: '小红书 · @栀白视觉',
+        url: 'https://xhslink.com/o/4vTuyEac0uL',
+        bloggers: ['东方视觉与UI'],
+        stars: '5.5k 粉',
+        palette: ['#F4F0E8', '#B23A2A', '#3D5A6C', '#24201D'],
+        icon: 'feather',
+        absorbed: true,
+        summary: '代表作《当东方美学遇上纸本浮雕》《奔月》《如果光有形状》：用极克制的宣纸留白、新月纸雕层次、朱砂红与柔光树影做出顶级东方海报气象。',
+        usage: '刷封面构图、宣纸材质肌理、红/墨/霁蓝低饱和比例，以及如何用「大留白 + 单一强意象」讲故事。',
+        why: '她的作品证明了东方美学绝不是土味大红大金或堆满祥云，而是“材质触感 + 光影形状 + 极致留白 + 竖排题跋”的克制高级感。',
+        steps: [
+          '重点精看置顶《当东方美学遇上纸本浮雕》（1034赞）与《把国庆红放大到像山河一样》（1313赞），拆解纸张边缘的柔光投影。',
+          '观察《奔月》《风的形状》如何用 70% 纯净底色衬托 1 个极具张力的视觉主角。',
+          '做深度/文化/年度盘点类视频片头与封面时，直接提取这种「宣纸底 + 单一雕塑感意象 + 极细衬线题字」结构。'
+        ],
+        prompt: '采用栀白视觉东方纸本浮雕美学：手工生宣米白底 + 柔和漫反射纸雕层次投影 + 单一核心意象 + 朱砂小印与克制宋体竖排题跋，严禁堆砌繁杂元素。'
+      },
+      {
+        id: 'xhs-yutu',
+        cat: 'aesthetics',
+        tone: 'slate',
+        title: '语图 · 汉字山河与宣纸海报',
+        domain: '小红书 · @语图',
+        url: 'https://xhslink.com/o/ATYh0sLrmbZ',
+        bloggers: ['东方视觉与UI'],
+        stars: '3.0k 粉',
+        palette: ['#EFE8DC', '#3E6073', '#A67B43', '#2B2622'],
+        icon: 'mountain',
+        absorbed: true,
+        summary: '代表作《一张纸，藏着10句唐诗》《字里山河》《把13处风景画进雾里》：擅长撕纸层叠、雾中远山、汉字与实景相融的诗意海报叙事。',
+        usage: '学「撕纸过渡」「文字与风景互融」「磨砂蓝切面」的创意构图，且多数笔记直接附带完整提示词。',
+        why: '把传统文化符号翻译成了现代人一眼心动的清透画面，非常适合借鉴到「一镜展开新画面」「大字带出实景」的转场设计中。',
+        steps: [
+          '重点看《一张纸，藏着10句唐诗》的撕纸边缘与宣纸墨色层次，以及《桂林》拍立得破框构图。',
+          '收藏其《11座城的磨砂蓝切面》清透渐变手法，学习如何把冷色调做得干净不发灰。'
+        ],
+        prompt: '借鉴语图《一张纸藏着唐诗》构图：前层手工宣纸带自然肌理与克制竖排题字，顺撕纸层次柔和显露出后景低饱和实景山水或主体画面。'
+      },
+      {
+        id: 'xhs-jiemo',
+        cat: 'aesthetics',
+        tone: 'ochre',
+        title: '芥末设计 · 东方留白与轻质感UI',
+        domain: '小红书 · @芥末设计',
+        url: 'https://xhslink.com/o/1OmUsuJ5Uxe',
+        bloggers: ['东方视觉与UI'],
+        stars: '5.3k 粉',
+        palette: ['#FAF7F0', '#FFFFFF', '#B23A2A', '#C8A97E'],
+        icon: 'layout',
+        absorbed: true,
+        summary: '代表作《多版古风界面，解锁东方留白美学》《3步解锁轻质感 Icon》《干净通透配色》：专精低饱和、温柔有力量、拒绝模板化的高级网页与 App UI。',
+        usage: '做工具网页、数据展板、口播信息卡时直接抄作业：学它的通透白瓷卡片、柔和微立体图标与古风竖签「宜读书」留白秩序。',
+        why: '8 年实战设计师视角，直击“为什么程序员做的界面显廉价”——缺的不是炫技，而是干净的呼吸间距、轻质感高光内描边和低饱和通透配色。',
+        steps: [
+          '必看《多版古风界面，解锁东方留白美学》：看她如何把传统“宜/忌”竖排、朱砂小印融进极简现代白底界面里。',
+          '必看《3 步解锁轻质感 Icon》（2095赞）与《怎么做渐变配色才高级》，彻底告别扁平死板的深灰硬框。'
+        ],
+        prompt: '按芥末设计「东方留白 × 轻质感 UI」标准出界面：温润米白底 + 通透微浮雕卡片（细腻内高光+极轻弥散投影）+ 低饱和配色与充裕呼吸留白。'
+      },
+      {
+        id: 'awwwards',
+        cat: 'aesthetics',
+        tone: 'ink',
+        title: 'Awwwards · 全球互动设计风向标',
+        domain: 'awwwards.com',
+        url: 'https://www.awwwards.com/',
+        bloggers: ['五大美学网站'],
+        palette: ['#181614', '#F4F0E8', '#A67B43', '#B23A2A'],
+        icon: 'sparkles',
+        absorbed: true,
+        summary: '全球顶流设计工作室作品榜，重点看 Kinetic Typography（动效字体即主角）、可变字重演变与克制的物理惯性揭示。',
+        usage: '刷「前 3 秒大字开场」与「章节转场」节奏，配合本机思源可变字体轴直接做出电影片头质感。',
+        why: '知识类视频最缺“前 3 秒停手力”。只看 SOTD 获奖页首屏前 3 秒的文字进场方式，能瞬间拉开和普通 PPT 视频的代差。',
+        steps: [
+          '打开 Sites of the Day，只看首屏前 3 秒的文字与图片揭示方式，不被复杂整站分散注意力。',
+          '观察大字如何用遮罩裁切（clip-path）、字距收放与弹簧落位进场，而非廉价慢淡入。',
+          '遇到惊艳节奏录 3 秒屏放入参考夹，拆成白模骨架复用。'
+        ],
+        prompt: '参考 Awwwards 极简 Kinetic Typography 风格：大留白 + 巨幅宋体/黑体通过水平遮罩裁切与欠阻尼弹簧揭示，禁用透明度慢淡入与廉价发光。'
+      },
+      {
+        id: 'minimal-gallery',
+        cat: 'aesthetics',
+        tone: 'ink',
+        title: 'Minimal Gallery · 瑞士极简与负空间标杆',
+        domain: 'minimal.gallery',
+        url: 'https://minimal.gallery/',
+        bloggers: ['五大美学网站'],
+        palette: ['#F6F3EC', '#1E1B18', '#D2C8B8', '#B23A2A'],
+        icon: 'grid',
+        absorbed: true,
+        summary: '全球最克制的极简网页画廊：严格非对称网格、70%+ 纯净负空间、巨幅字号反差与 1px 极细结构线。',
+        usage: '专治短视频前 3 秒信息过载与“卡片套卡片”，与东方留白美学异曲同工。',
+        why: '西方瑞士极简与东方宋代留白在底层完全相通：少即是丰，把所有视觉噪声删光后，唯一主角自然生出高级气场。',
+        steps: [
+          '按 Grid / Typography 筛选，统计顶级页面一屏究竟只保留了几个信息块（往往仅 1–2 个）。',
+          '学习用 1px 细线与精准对齐建立秩序，而不是给每句话套圆角背景框。'
+        ],
+        prompt: '采用 Minimal Gallery 极简秩序：单一视觉主角 + 非对称精准网格 + 1px 极细分割线 + 至少 65% 纯净留白。'
+      },
+      {
+        id: 'motionsites',
+        cat: 'aesthetics',
+        tone: 'ochre',
+        title: 'MotionSites · 动效硬规格契约参考',
+        domain: 'motionsites.ai',
+        url: 'https://motionsites.ai/',
+        bloggers: ['五大美学网站'],
+        palette: ['#1C1917', '#F4EFE6', '#C89B54', '#5D554C'],
+        icon: 'sliders',
+        absorbed: true,
+        summary: '把抽象的“高级感”写成 AI 必须服从的硬工程规格书：精确锁死弹簧刚度/阻尼、错峰帧数、字距与边距。',
+        usage: '专治“AI 自由发挥变廉价”，学习把主观审美翻译成可复现的物理常数。',
+        why: '告诉 AI “要高级”没用；给它明确弹簧刚度、停稳时长与边距契约，画面立刻沉稳克制。',
+        steps: [
+          '看案例中如何把一个微交互拆成弹簧物理常数、延迟错峰与缩放比例。',
+          '把最顺眼的节奏常数沉淀进自己的风格皮肤与母版预设里。'
+        ],
+        prompt: '按 MotionSites 硬规格契约编写动效：显式锁死弹簧 stiffness/damping、错峰帧数与安全留白，禁止自行叠加装饰性动画。'
+      },
+      {
+        id: 'kittenjam',
+        cat: 'aesthetics',
+        tone: 'cinnabar',
+        title: 'KittenJam · 脱色结构化动效词典',
+        domain: 'kittenjam-motion-library.vercel.app',
+        url: 'https://kittenjam-motion-library.vercel.app/',
+        bloggers: ['五大美学网站'],
+        palette: ['#F7F3EB', '#221E1A', '#B23A2A', '#A67B43'],
+        icon: 'layers',
+        absorbed: true,
+        summary: '按「9类元件 × 7类时机 × 9类情境」三维交叉索引，首创“脱色（Color-Agnostic）结构化动效提示词”——只讲动作机制不绑死颜色。',
+        usage: '直接对标我们「白模骨架 × 任意皮肤解耦」思路，卡壳时按情境维度翻牌找动效解法。',
+        why: '把颜色从动作中彻底剥离，同一个物理动效就能无缝穿进宣纸风、黑金风或杂志风而不串味。',
+        steps: [
+          '按触发时机（Trigger）和使用情境（Scenario）筛选，看同一语义的克制微动解法。',
+          '精读其脱色 Prompt 结构：如何精准描述路径、遮罩与阻尼而不带颜色词。'
+        ],
+        prompt: '输出一段脱色（Color-Agnostic）动效描述：仅定义物理位移、遮罩揭示时机、弹簧阻尼与读稳时长，不绑定任何具体颜色。'
+      },
+      {
+        id: 'radix-colors',
+        cat: 'aesthetics',
+        tone: 'slate',
+        title: 'Radix Colors · 12阶科学对比度色板',
+        domain: 'radix-ui.com/colors',
+        url: 'https://www.radix-ui.com/colors',
+        bloggers: ['五大美学网站'],
+        palette: ['#F5F1E8', '#E5DDD0', '#5D554C', '#1D1A17'],
+        icon: 'palette',
+        absorbed: true,
+        summary: '基于 APCA 感知对比度的 12 阶语义色板，严格区分纸底、卡片、细线、印章实色、次字与墨黑主字。',
+        usage: '自建东方暖纸或深墨皮肤时的防发灰神器，确保 480px 手机小屏下字迹清朗可读。',
+        why: '低饱和配色最容易踩的坑是“字发灰看不清”或“边框发脏”。按 Radix 1–12 阶定对比度，既温润又清晰。',
+        steps: [
+          '查阅 Understanding the Scale，记住 1–2 底色、3–5 卡片、6–8 细线、9–10 焦点实色、11–12 文字的层级。',
+          '参考 Sand 暖灰配合低饱和朱红/赭石/石青，避开刺眼荧光绿。'
+        ],
+        prompt: '按 Radix Colors 12 阶语义对比度原则生成一套东方低饱和色板（宣纸暖底或澄泥墨底），确保 Step 11/12 文本清晰可读。'
+      },
+      {
+        id: 'letzai-atlas',
+        cat: 'aesthetics',
+        tone: 'ochre',
+        title: 'LetzAI · VFX Atlas（504种影像风格图鉴）',
+        domain: 'atlas.letz.ai',
+        url: 'https://atlas.letz.ai/',
+        bloggers: ['一页枝鸥'],
+        palette: ['#EFE7DA', '#25211D', '#B23A2A', '#3F5D70'],
+        icon: 'book-open',
+        absorbed: false,
+        summary: '按影像与艺术史整理的 504 种视觉风格、材质与特效图鉴，带真实参考图与专业英文母题词。',
+        usage: '一页枝鸥强推的风格弹药源：挑 2 种材质母题两两混搭，裂变出独一无二的视频皮肤。',
+        why: '给 AI 精确到美术流派与物理介质的母题词（如水墨版画、宣纸浮雕、柯达钨丝暗房），画面质感立刻脱胎换骨。',
+        steps: [
+          '悬停或点开感兴趣的艺术流派与材质（如 Risograph、Woodblock Print、Editorial Collage、Soft Daylight）。',
+          '选 2 种有反差但和谐的材质母题，组合成新的 FRAME.md 皮肤规范。'
+        ],
+        prompt: '将这两种视觉母题两两混搭：[母题A] × [母题B]，保持宣纸留白与克制信息层级，禁用荧光绿与斜杠扫光，输出一份风格规范。'
+      },
+      {
+        id: 'emil-great-animations',
+        cat: 'aesthetics',
+        tone: 'ink',
+        title: 'Emil Kowalski · Great Animations',
+        domain: 'emilkowal.ski/ui/great-animations',
+        url: 'https://emilkowal.ski/ui/great-animations',
+        bloggers: ['nana娜娜呀'],
+        palette: ['#FAF8F4', '#231E1A', '#A67B43', '#8A8175'],
+        icon: 'zap',
+        absorbed: true,
+        summary: 'Vercel / Sonner 作者写的交互动效品味圣经：用实时 Demo 讲透为什么顶级动效“快而脆、有物理缘由、绝不黏腻”。',
+        usage: '10 分钟校准动效手感：学会一眼看出为什么某个动画发呆发木，以及怎么调阻尼与缩放起点。',
+        why: '优雅不是慢吞吞地飘进来，而是干脆利落的物理落位。文中的黄金准则对 Remotion 视频动效同样百分百适用。',
+        steps: [
+          '亲自点按文中的交互对比 Demo，感受 180ms 强缓出与拖沓线性缓动的巨大体感差。',
+          '牢记两条铁律：「缩放从 0.92–0.96 起而非 0」「只有焦点变化才动，不为动而动」。'
+        ],
+        prompt: '按 Emil Kowalski 动效品味优化当前镜头：入场缩放从 0.94 起配合强缓出曲线，砍掉无效拖尾，留足停稳阅读时间。'
+      },
+      {
+        id: 'remotion-showcase',
+        cat: 'aesthetics',
+        tone: 'slate',
+        title: 'Remotion Official Showcase',
+        domain: 'remotion.dev/showcase',
+        url: 'https://www.remotion.dev/showcase',
+        bloggers: ['nana娜娜呀'],
+        palette: ['#F2EFE9', '#252B33', '#3F5D70', '#B23A2A'],
+        icon: 'film',
+        absorbed: false,
+        summary: 'Remotion 官方精选画廊，汇集全球代码生成的数据叙事、品牌发布片与知识讲解标杆成片。',
+        usage: '看清与我们同底座（Remotion）的商业作品天花板，直接挑好镜头结构拆进母版库。',
+        why: '同一渲染引擎下的顶级案例，看到喜欢的镜头切法几乎 100% 能无损复刻到我们的工作台。',
+        steps: [
+          '静音看画廊里的高赞片，只盯住“镜头之间怎么自然过渡”和“数据怎么有呼吸感地呈现”。',
+          '挑中 1 个让人眼前一亮的 3–6 秒片段，记下结构发给我复刻成脱色母版。'
+        ],
+        prompt: '我想把 Remotion Showcase 里看到的这种转场/数据镜头抽成一套脱色白模母版，先出 3 个构图方案给我选。'
+      },
+      {
+        id: 'tryjuice',
+        cat: 'aesthetics',
+        tone: 'cinnabar',
+        title: 'TryJuice · 反“审美坍缩”标杆站',
+        domain: 'tryjuice.ai',
+        url: 'https://tryjuice.ai/',
+        bloggers: ['VibeLearning AI'],
+        palette: ['#F6F4EE', '#1E1B18', '#C8522B', '#D5CCC0'],
+        icon: 'award',
+        absorbed: true,
+        summary: 'VibeLearning AI 爆款拆解期主角：前 Anthropic 设计师打造的审美模型，专治大模型“蓝紫渐变 + 三卡片”均值坍缩。',
+        usage: '体验极净暖白画廊 + 单一暖色重点强调 + 零多余装饰的现代数字审美基准。',
+        why: '配合 VibeLearning AI 拆解片一起看，能彻底理解为什么单一连续暖白桌面比花哨转场高级十倍。',
+        steps: [
+          '细看官网的字体粗细反差、超大呼吸留白与克制暖橙点缀比例。',
+          '对照我们已落地的 E01–E04 讲解母版，保持全片单一画廊空间的连贯感。'
+        ],
+        prompt: '按 TryJuice × VibeLearning AI 连续画廊风格编排本段讲解：单一温润暖白桌面 + 右下角口播画中画 + 2×真实网页抓取荧光笔高亮。'
+      },
+
+      /* ========== 卷二 · 运镜与画风图鉴 ========== */
+      {
+        id: 'motion-prompt',
+        cat: 'atlas',
+        tone: 'slate',
+        title: 'Motion Prompt · 192种电影运镜与打光词典',
+        domain: 'github.com/showheyohtaki/motion-prompt',
+        url: 'https://github.com/showheyohtaki/motion-prompt/blob/main/packs/camera/README.zh-Hans.md',
+        bloggers: ['一页枝鸥'],
+        stars: '中文词典',
+        palette: ['#F2EFE8', '#2C3842', '#3F5D70', '#A67B43'],
+        icon: 'camera',
+        absorbed: true,
+        summary: 'Shohei Ohtaki 维护的 192 种电影运镜（Dolly Zoom / Rack Focus / Match Cut 等）、光照与物理动效中英日标准图鉴。',
+        usage: '写口播脚本括号画面指令时用来精确查词，彻底告别“镜头推一下”这种含糊指令。',
+        why: '电影工业术语是与 AI 沟通镜头语言的最高效密码——词准了，景别、透视和焦平面变化才会稳。',
+        steps: [
+          '直接读中文版 packs/camera/README.zh-Hans.md 与 camera2/README.zh-Hans.md。',
+          '记熟高频 6 词：Dolly In（推镜）、Rack Focus（移焦）、Match Cut（匹配剪辑）、Orbit（环绕）、Truck（横移）、Whip Pan（甩镜）。',
+          '写脚本.md 的（画面：…）括号时直接写入标准术语。'
+        ],
+        prompt: '本镜采用 Motion Prompt 标准镜头语法：先以 Rack Focus 从前景代码虚化移焦到后景真实界面，再缓慢 Dolly In（1.0×→1.25×）。'
+      },
+      {
+        id: 'lemo-opuscar',
+        cat: 'atlas',
+        tone: 'cinnabar',
+        title: 'lemo-opuscar · 99种纯代码电影画风图册',
+        domain: 'github.com/lemomo-ai/lemo-opuscar',
+        url: 'https://github.com/lemomo-ai/lemo-opuscar',
+        bloggers: ['秋实KL', '一页枝鸥'],
+        stars: '29.2k ★',
+        palette: ['#EFE6D5', '#231E1A', '#B23A2A', '#A67B43'],
+        icon: 'palette',
+        absorbed: true,
+        summary: '99 种纯代码电影画风百科（含中国水墨、档案灯箱、瑞士动态平面、版画等），每套配 STYLE.md 三层边界与纯代码短片。',
+        usage: '当作灵感翻页书与高价值片头风格库，精学其「安全可改 / 改变气质 / 绝不可改本质」三层风格契约。',
+        why: '单支耗时高不适合日常长口播，但它的风格定义颗粒度是全网教科书级参考。',
+        steps: [
+          '浏览 README 里的 99 种画风列表，挑出 5 种与老坛东方/极简调性相合的画风。',
+          '精读 styles/_template/STYLE.md，学习如何用三层红线防 AI 改跑偏。'
+        ],
+        prompt: '参考 lemo-opuscar 的 STYLE.md 三层边界结构，帮我沉淀一套新视觉皮肤（写清安全可改槽位、可微调参数、绝不可改的核心气质）。'
+      },
+      {
+        id: 'huashu-art-motion',
+        cat: 'atlas',
+        tone: 'ochre',
+        title: 'huashu-art-motion · 35种艺术画风×9种解说语法',
+        domain: 'github.com/alchaincyf/huashu-art-motion',
+        url: 'https://github.com/alchaincyf/huashu-art-motion',
+        bloggers: ['秋实KL', '老萨 OpenVibe'],
+        stars: '8.7k ★',
+        palette: ['#F3EADF', '#2B231C', '#A67B43', '#B23A2A'],
+        icon: 'compass',
+        absorbed: true,
+        summary: '涵盖岩画、浮世绘、梵高、水墨到扁平插画 35 种艺术画风，更珍贵的是总结出 9 种知识解说视觉语法与成片审片门禁。',
+        usage: '做硬核科普、历史演进或概念长卷时，翻它的「9 种解说语法」摆脱呆板信息卡。',
+        why: '比画风更值钱的是“怎么用视觉结构讲清因果/拆解/对比”的 9 套语法，及 480px 小屏可读性检验思路。',
+        steps: [
+          '打开 README 与 SKILL.md，重点看「9 种解说语法」与参考片脚本结构。',
+          '遇抽象概念讲不清时，从这 9 种语法里挑一种物理隐喻替代纯文字罗列。'
+        ],
+        prompt: '用 huashu-art-motion 的「9 种解说语法」思路重构这段科普口播：不要用圆角文字卡片，请给出 3 种不同的视觉隐喻方案。'
+      },
+      {
+        id: 'mg-styles-15',
+        cat: 'atlas',
+        tone: 'ink',
+        title: 'mg-styles-15 · 15种 MG 动效风格与代码配乐',
+        domain: 'github.com/Vincentwei1021/mg-styles-15',
+        url: 'https://github.com/Vincentwei1021/mg-styles-15',
+        bloggers: ['秋实KL', '老萨 OpenVibe'],
+        stars: '4.8k ★',
+        palette: ['#F5F0E6', '#211E1B', '#C25634', '#A67B43'],
+        icon: 'play',
+        absorbed: false,
+        summary: '15 种 10 秒 MG 动画样片（扁平矢量、单线稿、等轴测、赛璐珞手绘抖动、剪报拼贴等），开源完整 Prompt、源码与代码配乐。',
+        usage: '做片头、转场、轻量概念动画时翻 prompts/ 看材质、线宽与抖动节拍公式。',
+        why: '每支仅 10 秒且源码全开，拆起来极轻快，很适合给知识讲解点缀手绘线稿或拼贴过场。',
+        steps: [
+          '直奔 prompts/ 目录，重点看 02-line-art、05-cel-boil 与 06-collage 的质感描述。',
+          '顺手翻一眼 lib/audio/README.md，了解如何用代码合成干净克制的节拍提示音。'
+        ],
+        prompt: '借鉴 mg-styles-15 的单线稿/拼贴节奏，为这段 6 秒概念转场设计一个单主角、宣纸留白的紧凑过场。'
+      },
+      {
+        id: 'dashi-animationstyle',
+        cat: 'atlas',
+        tone: 'cinnabar',
+        title: 'dashi-animationstyle · 7套中文口播风格卡',
+        domain: 'github.com/chuspeeism/dashi-animationstyle',
+        url: 'https://github.com/chuspeeism/dashi-animationstyle',
+        bloggers: ['秋实KL'],
+        stars: '516 ★',
+        palette: ['#F4EFE4', '#231E1A', '#B23A2A', '#8F6A2E'],
+        icon: 'type',
+        absorbed: true,
+        summary: '专为中文知识口播打造的 7 套风格卡（复古剪纸、复古报刊、手绘笔记、立体卡通等），主打“说到哪字出哪字”字级卡点与双轨回剪映。',
+        usage: '其字级卡点与双轨封装已被我们吸收进 plan-talk 与 deliver.py；风格卡极适合参考中文排版约束。',
+        why: '专门针对中文字形、断句与留白安全区写透了规则，避免英文模板套中文直接排版崩坏。',
+        steps: [
+          '点开 styles/ 下「复古报刊」「复古剪纸」「手绘笔记」三份风格卡.md 精读。',
+          '观察它如何控制每屏汉字上限与标题/注释字号反差。'
+        ],
+        prompt: '参考 dashi-animationstyle 中文排版规范：每屏只留核心关键词，并用显式词锚点 mark() 让画面变化精准落在口播发音帧。'
+      },
+
+      /* ========== 卷三 · 博主开源框架与工程工具 ========== */
+      {
+        id: 'overlay-studio',
+        cat: 'opensource',
+        tone: 'ochre',
+        title: 'Overlay Studio · 口播透明叠层工作台',
+        domain: 'github.com/jeszhou/overlay-studio',
+        url: 'https://github.com/jeszhou/overlay-studio',
+        bloggers: ['一页枝鸥'],
+        stars: '自研开源',
+        palette: ['#F6F2EA', '#231E1A', '#A67B43', '#6E665C'],
+        icon: 'layers',
+        absorbed: true,
+        summary: '一页枝鸥开源的 A-roll 透明包装台：25 张高频口播卡，读 SRT 排 JSON，本地微调导出透明通道回剪映，带「学一下」偏好沉淀闭环。',
+        usage: '学习「AI 排结构 + 人类微调 + 对比 JSON 自动学偏好」的最稳架构（原协议限转售再分发，仅作学习借鉴）。',
+        why: '彻底解开“为什么不靠顶级模型也能稳出高级口播动效”——把 AI 锁死在最擅长的语义拆解与选卡上。',
+        steps: [
+          '通读 README 与操作指南，理清「SRT → overlay.json → 微调 → 透明叠层」四步解耦。',
+          '重点吸收她的「学一下」思路：对比改前后 JSON 差异，把审美偏好固化进长期文档。'
+        ],
+        prompt: '对比我修改后的分镜配置与你初版生成的差异，提炼出 3 条我在密度、留白与配色上的审美偏好并写入规范。'
+      },
+      {
+        id: 'motion-explainer',
+        cat: 'opensource',
+        tone: 'cinnabar',
+        title: 'Motion Explainer · 代码动画导演手册',
+        domain: 'github.com/jeszhou/motion-explainer',
+        url: 'https://github.com/jeszhou/motion-explainer/blob/main/references/director.md',
+        bloggers: ['一页枝鸥'],
+        stars: '必读手册',
+        palette: ['#F7F3EA', '#231E1A', '#B23A2A', '#8F8474'],
+        icon: 'compass',
+        absorbed: true,
+        summary: '一页枝鸥配套开源的 B-roll 讲解框架，最珍贵的是 references/director.md 导演自检手册与 FRAME.md 风格规范。',
+        usage: '每次审片必过 director.md：检查每个动作到底有没有把概念讲透，砍掉无因果炫技。',
+        why: '5 分钟就能读完的一流导演心法——关掉声音只看画面，观众也能看懂逻辑关系才是好动效。',
+        steps: [
+          '直接点开链接精读 references/director.md。',
+          '审片时问自己：这一镜删掉后，观众对这句话的理解会变差吗？不会就换更有因果的视觉隐喻。'
+        ],
+        prompt: '按 Motion Explainer 的 director.md 标准审查当前分镜：挑出所有“仅为动而动”的镜头，换成能一眼看懂因果的物理画面。'
+      },
+      {
+        id: 'vibe-motion-skills',
+        cat: 'opensource',
+        tone: 'slate',
+        title: 'vibe-motion / skills · 迪士尼12法则与专题动效',
+        domain: 'github.com/vibe-motion/skills',
+        url: 'https://github.com/vibe-motion/skills',
+        bloggers: ['浙大猫学长', 'VibeLearning AI'],
+        stars: '2.7k ★',
+        palette: ['#F3F0E8', '#222830', '#3F5D70', '#B23A2A'],
+        icon: 'cpu',
+        absorbed: true,
+        summary: '浙大猫学长开源的 17+ 专题动效 Skill：含 disney-animation-rule-skill、fisheye-motion、colorize、perspective-illusion、pixel2motion。',
+        usage: '必读 disney-animation-rule-skill：把动画法则落为「主动作 → 预备/接触/回稳 → 选曲线」，其余专题按单镜旁路查阅。',
+        why: '将手绘动画圣经翻译成确定性帧数学，是我们 V01–V09 连贯叙事母版的直接方法论来源。',
+        steps: [
+          '精读 disney-animation-rule-skill/SKILL.md，掌握预备、接触落位与回稳三拍节奏。',
+          '看 pixel2motion 的末帧对照验收法，确保所有高难度动效经得起逐帧放大查边缘。'
+        ],
+        prompt: '用 vibe-motion 迪士尼动画原则重构这个动作：标明预备帧、撞击接触帧与过冲回稳帧，用确定性纯帧函数实现。'
+      },
+      {
+        id: 'vibe-motion-sound',
+        cat: 'opensource',
+        tone: 'ochre',
+        title: 'vibe-motion / sound · AI 拟音筛选与配点法',
+        domain: 'github.com/vibe-motion/sound',
+        url: 'https://github.com/vibe-motion/sound',
+        bloggers: ['浙大猫学长'],
+        stars: '110 ★',
+        palette: ['#F5EFE4', '#26211C', '#A67B43', '#B23A2A'],
+        icon: 'volume-2',
+        absorbed: true,
+        summary: '解决 AI 视频“没声或音效土”的选声指南：给出四站分工、材质检索词公式、评分人数筛选信号与峰值前移对齐法。',
+        usage: '已独立实现为本库 `npm run sfx` CLI 与工作台右侧 Sound Skill 面板，一键搜 CC0 真实材质拟音。',
+        why: '同样一段 3D 拼图落位，配上干脆的木块扣合声并把峰值对准接触帧，高级感立刻翻倍。',
+        steps: [
+          '记住英文词公式：「材质 + 动作 + 质感」（如 wooden puzzle piece click dry / paper slide crisp）。',
+          '筛选信号：★4.4(380评) 远胜 ★4.9(6评)；优先 CC0 且将声音主峰前移对准撞击帧。'
+        ],
+        prompt: '为当前分镜标出物理声点（帧号 + 英文材质词 + 预期时长），并用 npm run sfx 筛选 CC0 候选。'
+      },
+      {
+        id: 'vibe-motion-automotion',
+        cat: 'opensource',
+        tone: 'ink',
+        title: 'vibe-motion / auto-motion · SRT自动分镜流水线',
+        domain: 'github.com/vibe-motion/auto-motion',
+        url: 'https://github.com/vibe-motion/auto-motion',
+        bloggers: ['浙大猫学长'],
+        stars: '604 ★',
+        palette: ['#F4EFE6', '#221E1A', '#5D554C', '#B23A2A'],
+        icon: 'workflow',
+        absorbed: true,
+        summary: 'Codex / Claude Code 驱动的 `SRT → 分镜 → 渲染 → 验收` 端到端自动化样板，重点可参考其 PROMPT.md 阶段契约写法。',
+        usage: '对照优化我们从定稿字幕到多镜编排的指令拆解，保持分镜拍板与写码严格分离。',
+        why: '把长流程拆成清晰阶段契约，避免 Agent 一次性闷头写完 5 分钟结果全偏题。',
+        steps: [
+          '阅读仓库 PROMPT.md，观察分镜规划与代码生成的交接字段。',
+          '结合我们自研的显式词锚点 plan-talk，保证字幕与画面 0ms 漂移。'
+        ],
+        prompt: '按 auto-motion 阶段分离纪律：先只输出带词锚点与母版选型的分镜 JSON 给我拍板，确认后再进入渲染实现。'
+      },
+      {
+        id: 'video-shotcraft',
+        cat: 'opensource',
+        tone: 'slate',
+        title: 'video-shotcraft · 产品宣传片与124张镜头卡',
+        domain: 'github.com/Vincentwei1021/video-shotcraft',
+        url: 'https://github.com/Vincentwei1021/video-shotcraft',
+        bloggers: ['秋实KL', '老萨 OpenVibe', 'nana娜娜呀'],
+        stars: '26.8k ★',
+        palette: ['#F2F5F7', '#21262D', '#3F5D70', '#A67B43'],
+        icon: 'video',
+        absorbed: true,
+        summary: '2.6 万星 Remotion 宣传片 Skill：自动 2× 真页截图 + `layout.json` 控件坐标 + 124 张实调 3D 运镜卡 + 剪映导出。',
+        usage: '做独立产品/网站宣传片时翻 124 张镜头卡；其真页 2× 抓取与双轨交付思路已融入本库 capture-page.mjs。',
+        why: '终结了“用代码画假网页”的廉价历史——真网页抓下来再配 3D 推镜与高亮，说服力拉满。',
+        steps: [
+          '翻阅 README 与 references/，学习 Hook / Feature / Proof / CTA 四段宣传节奏。',
+          '讲真实网站或工具时坚持先抓 2× 真页 + 坐标，再叠加 E01 荧光笔聚焦。'
+        ],
+        prompt: '借鉴 video-shotcraft 思路：先用 capture-page 抓目标网站 2× 高清图与控件坐标，再用 E01 做推镜与荧光笔高亮。'
+      },
+      {
+        id: 'adu-3d-motion',
+        cat: 'opensource',
+        tone: 'cinnabar',
+        title: 'adunext · 宏场景镜头组与3D口播协议',
+        domain: 'github.com/adunext/adu-motion-video',
+        url: 'https://github.com/adunext/adu-motion-video',
+        bloggers: ['阿杜导演'],
+        stars: '1.2k ★',
+        palette: ['#F5EFE7', '#231E1A', '#B23A2A', '#A67B43'],
+        icon: 'box',
+        absorbed: true,
+        summary: '阿杜导演全系仓库（含 3d-motion-video、MEP 协作协议）：提出「宏场景镜头组」「3D 表面口播时钟 u(t)」「乱序寻帧与 A→B→A 恢复验证」。',
+        usage: '精读 3d-motion-video 的 PRINCIPLES.md 和 CHECKS.md，掌握工业级 3D 口播空间与确定性验收标准。',
+        why: '零散单卡拼不出成片气质，按叙事段落打包的宏场景 + 镜头绕飞不丢口型的时钟公式，才是真壁垒。',
+        steps: [
+          '打开 github.com/adunext/3d-motion-video 精读 PRINCIPLES.md 与 CHECKS.md。',
+          '看 adu-motion-video 如何同时维护原生 16:9 与 9:16 宏场景构图。'
+        ],
+        prompt: '按阿杜 3d-motion-video 协议验收本段 3D 口播：核对连续 sourceIn 口型时钟、乱序寻帧一致性与 A→B→A 换料复原。'
+      },
+      {
+        id: 'video-review-vscode',
+        cat: 'opensource',
+        tone: 'cinnabar',
+        title: 'Video Review for AI · VS Code 有声审片插件',
+        domain: 'github.com/guangjun5952/video-review-vscode',
+        url: 'https://github.com/guangjun5952/video-review-vscode',
+        bloggers: ['光郡'],
+        stars: 'MIT 开源',
+        palette: ['#F7F1EB', '#221E1A', '#B23A2A', '#3F5D70'],
+        icon: 'check-square',
+        absorbed: true,
+        summary: '光郡开源的编辑器内审片插件：边播成片边按 D 画框/画箭头、按 G 写全局意见，一键复制带精确帧号和坐标的返修提示词给 AI。',
+        usage: '改片再也不用切播放器抄时间码再截图；一键安装并配好本机 FFmpeg 即可有声逐帧审片。',
+        why: '彻底打通“人类挑刺 → AI 精准改对应代码行 → 覆盖自动重载”的闭环，返修效率翻倍。',
+        steps: [
+          '终端执行：code --install-extension guangjun.video-review-ai（或去 Releases 下 .vsix）。',
+          'Windows 在插件设置里把 videoReview.ffmpegPath 指向本机完整 ffmpeg.exe 解决无声问题。',
+          '审片用 ←/→ 逐帧定位、D 画框、Ctrl+Shift+C 一键复制 Markdown 返修单贴回对话。'
+        ],
+        prompt: 'code --install-extension guangjun.video-review-ai'
+      },
+      {
+        id: 'motion-archive',
+        cat: 'opensource',
+        tone: 'ink',
+        title: 'motion-archive · 复刻质量血泪红线',
+        domain: 'github.com/guangjun5952/motion-archive',
+        url: 'https://github.com/guangjun5952/motion-archive',
+        bloggers: ['光郡'],
+        stars: '23 模板',
+        palette: ['#F4F0E8', '#25211D', '#5D554C', '#B23A2A'],
+        icon: 'shield',
+        absorbed: true,
+        summary: '23 套高还原动效模板与极硬核的 docs/replication-quality.md：总结了 3D 压平、伪造景深模糊、SVG 子帧 ID 冲突等血泪避坑指南。',
+        usage: '每次复刻外部爆款动效前做工程防呆终检（5 条红线已沉淀进我们 AI_MOTION_PLAYBOOK）。',
+        why: '很多复刻看着“莫名发假或闪烁”，根源就在 preserve-3d 容器误加 overflow/opacity，或子帧 SVG filter ID 撞车。',
+        steps: [
+          '精读 docs/replication-quality.md，记牢 5 条防伪造视觉红线。',
+          '顺手看同作者 asset-discovery，严格区分 local_only 实录证据与通用 B-roll。'
+        ],
+        prompt: '复刻前过光郡 motion-archive 5 条红线：参数实测生效、SVG 子帧 ID 唯一、禁压平 preserve-3d 容器、禁全屏径向模糊冒充景深、高速运动查连续帧。'
+      },
+      {
+        id: 'xilo-opus-video',
+        cat: 'opensource',
+        tone: 'ochre',
+        title: 'xilo-opus-video · 三方案静帧先拍板协议',
+        domain: 'github.com/Kianzzz/xilo-opus-video',
+        url: 'https://github.com/Kianzzz/xilo-opus-video',
+        bloggers: ['秋实KL'],
+        stars: '489 ★',
+        palette: ['#F8F4EC', '#231E1A', '#A67B43', '#B23A2A'],
+        icon: 'git-branch',
+        absorbed: true,
+        summary: '通用代码视频防抽卡 Skill：强制先出 3 套差异化视觉构图静帧让人类拍板，确认后写 brief.md 再逐帧渲染。',
+        usage: '遇到全新定制动画需求时，永远先跑“5 分钟三方案静帧对比”，选中方向再写完整动画。',
+        why: '与其闷头憋 20 分钟做出来不满意，不如前 5 分钟先看 3 张静帧定调。',
+        steps: [
+          '阅读 skills/xilo-opus-video/references/brief-template.md 与 craft-rules.md。',
+          '以后做定制新镜先要求 AI 给 3 个不同物理隐喻的静帧小样。'
+        ],
+        prompt: '先别写整段动画！按 xilo-opus-video 三方案协议，用 3 种不同物理隐喻先出 3 张关键静帧对比，我拍板后再写逐帧动画。'
+      },
+      {
+        id: 'ffmpeg-skill',
+        cat: 'opensource',
+        tone: 'ink',
+        title: 'ffmpeg-skill · 41工具本地四步验证闭环',
+        domain: 'github.com/kajisho5/ffmpeg-skill',
+        url: 'https://github.com/kajisho5/ffmpeg-skill',
+        bloggers: ['VibeLearning AI'],
+        stars: '16.4k ★',
+        palette: ['#F3EFE7', '#231E1A', '#5D554C', '#3F5D70'],
+        icon: 'terminal',
+        absorbed: true,
+        summary: '1.6 万星本地 AI 视频剪辑封装：41 个 FFmpeg 工具 + probe→edit→check→verify 机器契约，大幅省 Token 并杜绝流映射写错。',
+        usage: '学习将后期封装为确定性脚本（我们已按此落地 deliver.py 三版分轨 + film_gate.py 红灯门禁）。',
+        why: '不让 Agent 每次临时手拼 200 字 FFmpeg 滤镜，而是固定入口、不覆盖原片、哈希复核输出。',
+        steps: [
+          '看根目录 SKILL.md，学习 probe / edit / check / verify 互不污染原文件的 4 步契约。',
+          '后期换配乐严格走 -c:v copy 零重编码，保原画质一帧不损。'
+        ],
+        prompt: '后期封装严格走 probe→edit→check→verify 四步：严禁覆盖原片，换音乐走 -c:v copy 零重编码，交付前自动跑 film_gate.py。'
+      },
+      {
+        id: 'opentake-standard',
+        cat: 'opensource',
+        tone: 'ochre',
+        title: 'opentake-standard · OpenMotion 三段式心智',
+        domain: 'github.com/saf1102/opentake-standard',
+        url: 'https://github.com/saf1102/opentake-standard',
+        bloggers: ['老萨 OpenVibe'],
+        stars: '开源标准版',
+        palette: ['#F7F3EA', '#231E1A', '#A67B43', '#B23A2A'],
+        icon: 'layout',
+        absorbed: true,
+        summary: '老萨 OpenVibe 开源版剪辑台，沉淀了 OpenMotion 96 卡的「何时用 / 能换什么 / AI描述词」三段式心智与单镜局部重做理念。',
+        usage: '学习如何用创作者自然语言而非前端术语组织动效库（原仓 AGPL-3.0，只吸心智不搬代码）。',
+        why: '好工具应该让创作者按「说话意图」挑动效，而不是背 React 组件名。',
+        steps: [
+          '看其 5 大类心智划分：空间运镜 / 图片转场 / 数字图表 / 语义结构 / 文字标题。',
+          '对照我们工作台已落地的三段式说明与一键复制编舞词。'
+        ],
+        prompt: '为这个新母版补齐 OpenMotion 三段式说明：① 什么时候用；② 能换什么槽位；③ 可直接复制的中文编舞词。'
+      },
+      {
+        id: 'remotion-motion-replica',
+        cat: 'opensource',
+        tone: 'slate',
+        title: 'remotion-motion-replica · 逐帧复刻工作流',
+        domain: 'github.com/weibo-job/remotion-motion-replica',
+        url: 'https://github.com/weibo-job/remotion-motion-replica',
+        bloggers: ['五大美学网站'],
+        stars: '复刻方法',
+        palette: ['#F2F5F7', '#232830', '#3F5D70', '#B23A2A'],
+        icon: 'copy',
+        absorbed: true,
+        summary: '将参考视频里的爆款动效拆帧、量像素、反推物理曲线并用 Remotion 1:1 复刻成可复用组件的标准化流程。',
+        usage: '以后刷到 3–6 秒绝佳动效发给我，就按「拆帧量参 → 原生物理实现 → 左右同屏对照验收」收进库。',
+        why: '凭感觉看一眼写出来的仿制品永远“发呆”，唯有量构图、量曲线、同屏逐帧比对才能还原灵魂。',
+        steps: [
+          '刷到好动效时记下精确起止秒数（建议 3–8 秒单镜）。',
+          '按拆帧规格书实现后，必须出「左原片 vs 右复刻」同屏对照图肉眼签收。'
+        ],
+        prompt: '按逐帧复刻协议拆解这条参考片 [起止秒数]：先量构图比例、真实色值与运动节奏表，做完后出左原片右复刻对照图给我审。'
+      },
+      {
+        id: 'hyperframes',
+        cat: 'opensource',
+        tone: 'ink',
+        title: 'HyperFrames · OpenMotion · xuan-skills',
+        domain: 'github.com/heygen-com/hyperframes',
+        url: 'https://github.com/heygen-com/hyperframes',
+        bloggers: ['nana娜娜呀', '秋实KL'],
+        stars: '生态扩展',
+        palette: ['#F5F1E9', '#25211D', '#5D554C', '#A67B43'],
+        icon: 'globe',
+        absorbed: false,
+        summary: 'nana 6-skill 链路生态工具群：HyperFrames（声明式 HTML 视频）、nexu-io/openmotion（一键换品牌视觉）、luoluo-121/xuan-skills（Xuan子口播卡）。',
+        usage: '作为 Remotion 主底座之外的视野雷达，按需查阅其品牌换肤与声明式编排思路。',
+        why: '保持对新工具的敏锐度而不盲目换底座——好机制吸收回流我们单一真源即可。',
+        steps: [
+          '浏览 HeyGen HyperFrames（hyperframes.heygen.com）了解 HTML 声明式时间轴语法。',
+          '查看 github.com/nexu-io/openmotion 了解品牌视觉一键替换方案。'
+        ],
+        prompt: '对比该外部框架与我们当前 video-style-kit 的差异，只提炼 1–2 个能补短板的机制，不盲目整包引入。'
+      },
+
+      /* ========== 卷四 · 免费合规材质、摄影、字体与拟音 ========== */
+      {
+        id: 'design-resources-dev',
+        cat: 'assets',
+        tone: 'ochre',
+        title: 'design-resources-for-developers · 1200+设计总目录',
+        domain: 'github.com/bradtraversy/design-resources-for-developers',
+        url: 'https://github.com/bradtraversy/design-resources-for-developers',
+        bloggers: ['VibeLearning AI'],
+        stars: '67.6k ★',
+        palette: ['#F7F2E8', '#231E1A', '#A67B43', '#B23A2A'],
+        icon: 'database',
+        absorbed: true,
+        summary: '6.7 万星超级素材字典！覆盖 38 类、1200+ 免费摄影、视频、图标、字体、插画、配色与音频站（入片须逐件核验具体许可）。',
+        usage: '缺任何类型免费设计资源时的第一检索入口；严禁把仓库的 MIT 误当成具体素材的商用许可。',
+        why: 'VibeLearning AI 第 7 期强推的“拯救素材荒总目录”，几乎网罗全球所有高质量免费站点。',
+        steps: [
+          '在 README 按 Ctrl+F 直跳 Stock Photos / Stock Videos / Sound Effects / Icons / Fonts。',
+          '只用于发现候选，选用前务必在原站确认 CC0 或商用授权并留存出处。'
+        ],
+        prompt: '从 vetted 免费素材入口为本期视频挑 3 张留白干净、焦平面明确且可商用的配图候选，并附许可说明。'
+      },
+      {
+        id: 'freesound',
+        cat: 'assets',
+        tone: 'cinnabar',
+        title: 'Freesound · 真实物理材质拟音首选',
+        domain: 'freesound.org',
+        url: 'https://freesound.org/',
+        bloggers: ['浙大猫学长', 'VibeLearning AI'],
+        palette: ['#F6F0E8', '#231E1A', '#B23A2A', '#A67B43'],
+        icon: 'volume-2',
+        absorbed: true,
+        summary: '全球最全的真实拟音社区：宣纸翻页、木块扣合、相机快门、机械键盘、茶盏轻落等真实录音，支持精确筛选 CC0。',
+        usage: '可直接在终端跑 `npm run sfx -- search "paper slide" --license cc0`，或上官网试听筛选。',
+        why: '真实物理声音是东方纸本与实体 3D 动效的灵魂，一秒拉掉廉价电子合成味。',
+        steps: [
+          '搜「英文材质 + 动作 + 质感」（如 paper page turn crisp / wooden click dry / camera shutter）。',
+          '左侧勾 Creative Commons 0 免署名，优先挑评分人数多、开头干脆的录音。'
+        ],
+        prompt: 'npm run sfx -- search "paper slide crisp" --license cc0 --limit 6 --urls'
+      },
+      {
+        id: 'kenney-sfxmint',
+        cat: 'assets',
+        tone: 'slate',
+        title: 'Kenney Audio & SFXMint · 克制 UI 轻脆声',
+        domain: 'kenney.nl / sfxmint.com',
+        url: 'https://kenney.nl/assets?q=audio',
+        bloggers: ['浙大猫学长', 'VibeLearning AI'],
+        palette: ['#F3F6F8', '#232830', '#3F5D70', '#A67B43'],
+        icon: 'music',
+        absorbed: true,
+        summary: 'Kenney 全系 CC0 零版权 UI 交互音效包；SFXMint（sfxmint.com/sets/ui-soft）专精柔和克制的现代软件微交互声。',
+        usage: '口播标签弹出、数据卡勾选、荧光笔划过时的“清脆克制提示音”常备库。',
+        why: '比剪辑软件自带烂大街“叮咚/嗖”高级两个段位，安静不抢人声。',
+        steps: [
+          '在 Kenney 下载 Interface Sounds（CC0）存本地常备。',
+          '需要更温润的柔和点击声时，补查 https://sfxmint.com/sets/ui-soft。'
+        ],
+        prompt: '本镜标签弹出与高亮配克制 UI 轻脆声（Kenney CC0 / SFXMint ui-soft 风格），音量压至 -18dB 不抢人声。'
+      },
+      {
+        id: 'mixkit-music',
+        cat: 'assets',
+        tone: 'ochre',
+        title: 'Mixkit · 免版权铺底配乐与短过门',
+        domain: 'mixkit.co/free-stock-music',
+        url: 'https://mixkit.co/free-stock-music/',
+        bloggers: ['浙大猫学长', 'VibeLearning AI'],
+        palette: ['#F7F2E8', '#241F1A', '#A67B43', '#B23A2A'],
+        icon: 'headphones',
+        absorbed: true,
+        summary: '免注册直听直下的高质量背景音乐库，按 Minimal / Ambient / Acoustic / Lo-Fi 情绪精细分类。',
+        usage: '口播铺底 BGM 与章节短过门备选；留存来源页记录，且交付时用 deliver.py 保留无配乐版 no-bgm.mp4。',
+        why: 'Minimal 与 Ambient 分类极易筛出安静稳重、不和人声抢频段的优质铺底轨。',
+        steps: [
+          '筛 Minimal 或 Ambient 纯音乐（避开人声吟唱与尖锐高频）。',
+          '口播混音 BGM 压低至 -24dB ~ -28dB，保留人声清透。'
+        ],
+        prompt: '用 deliver.py 输出三版成片（review.mp4 / 零重编码 no-bgm.mp4 / clean 剪映分轨），确保 BGM 可随时无损替换。'
+      },
+      {
+        id: 'pexels-pixabay-videos',
+        cat: 'assets',
+        tone: 'slate',
+        title: 'Pexels Videos & Pixabay · 4K 实拍空镜',
+        domain: 'pexels.com/videos',
+        url: 'https://www.pexels.com/videos/',
+        bloggers: ['VibeLearning AI'],
+        palette: ['#F2F5F7', '#232830', '#3F5D70', '#8A8175'],
+        icon: 'video',
+        absorbed: true,
+        summary: '免费高清 4K 实拍空镜库（支持横竖画幅筛选），适合自然光桌面、建筑光影、山海云雾等情绪过场底片。',
+        usage: '挑「光线干净、单一平稳运动」的实拍空镜做 V01/V08/V09 实景底材；软件操作仍坚持真机录屏。',
+        why: '在纯图形动画之间穿插 2–3 秒自然光实拍镜头，立刻给整支片子注入呼吸感与电影温度。',
+        steps: [
+          '搜索加光线词（morning sunlight shadow / minimal tea table / calm architecture），避开蓝紫科技球。',
+          '选镜优先平稳推镜或固定光影，登记入出点与来源页。'
+        ],
+        prompt: '从 Pexels Videos 筛一段自然光暖调、单一平稳运镜的实拍空镜作为本段过场底片。'
+      },
+      {
+        id: 'openverse-unsplash',
+        cat: 'assets',
+        tone: 'ochre',
+        title: 'Openverse & Unsplash · 馆藏摄影与 CC0 配图',
+        domain: 'openverse.org / unsplash.com',
+        url: 'https://openverse.org/',
+        bloggers: ['VibeLearning AI'],
+        palette: ['#F7F3EA', '#231E1A', '#A67B43', '#6E665C'],
+        icon: 'image',
+        absorbed: true,
+        summary: 'Openverse 可精确按 CC0 / Public Domain 检索全球开放摄影与博物馆藏画；Unsplash（unsplash.com）则是高质感现代摄影宝库。',
+        usage: '给 V01 特写接全景、V02 3D 木拼图、V05 展台立卡挑高解析实拍图，重点看留白方向与焦平面。',
+        why: '同一套 3D 展台母版，配廉价网图是地摊感，配一张干净的自然光实拍或馆藏画作瞬间变美术馆级。',
+        steps: [
+          '在 Openverse 勾 License = CC0 / Public Domain，极适合找博物馆画作、纸本肌理与免署名实拍。',
+          '在 Unsplash 搜 editorial minimal / warm daylight / ceramic studio，挑光影克制的照片。'
+        ],
+        prompt: '按留白方向与焦平面为当前 3D 展台母版筛选 3 张自然光实拍配图，并核验许可与出处。'
+      },
+      {
+        id: 'lucide-tabler',
+        cat: 'assets',
+        tone: 'ink',
+        title: 'Lucide & Tabler Icons · 克制单色线框图标',
+        domain: 'lucide.dev / tabler.io/icons',
+        url: 'https://lucide.dev/icons/',
+        bloggers: ['VibeLearning AI'],
+        palette: ['#F5F1E9', '#231E1A', '#5D554C', '#B23A2A'],
+        icon: 'grid',
+        absorbed: true,
+        summary: '最克制高级的两大开源 SVG 线性图标库：Lucide（1500+，本库已内置）与 Tabler Icons（5800+ 补全细分概念）。',
+        usage: '同镜所有图标严格锁定统一线宽（如 1.75px），可按芥末设计法加一层极轻柔米白浮雕底托。',
+        why: '拒绝杂乱多色剪贴画和 Emoji 轰炸，克制统一的精工线框图标是高级感界面的基础素养。',
+        steps: [
+          '通用图标优先查 Lucide，冷门行业概念去 https://tabler.io/icons 补齐。',
+          '复制 SVG 统一 stroke-width，真实软件截图中的原按钮不做替换。'
+        ],
+        prompt: '本镜使用 Lucide / Tabler 单色精工线性图标（stroke-width 统一 1.75），搭配柔和轻质感底托，禁用多色杂乱贴纸。'
+      },
+      {
+        id: 'google-fonts',
+        cat: 'assets',
+        tone: 'cinnabar',
+        title: 'Google Fonts · 思源宋黑与等宽数字字体',
+        domain: 'fonts.google.com',
+        url: 'https://fonts.google.com/',
+        bloggers: ['VibeLearning AI', '五大美学网站'],
+        palette: ['#F6F2EA', '#231E1A', '#B23A2A', '#6E665C'],
+        icon: 'type',
+        absorbed: true,
+        summary: '全免商用字体库：东方书卷/文化标题用思源宋体（Noto Serif SC），清晰正文用思源黑体可变轴（Noto Sans SC），数字配 JetBrains Mono。',
+        usage: '打造「宋标 + 黑文 + 等宽数」三阶字体气质，彻底告别办公文档感，且数字滚动零跳宽。',
+        why: '字体决定 50% 的东方气韵——一枚干净的思源宋体大标题配极细正文，瞬间自带画册出版级书卷味。',
+        steps: [
+          '标题大胆用思源宋体（Noto Serif SC）配适当字距（0.04em–0.1em），正文字号与行高留足呼吸感（1.7+）。',
+          '所有跳动数字与时间码一律开启 font-variant-numeric: tabular-nums。'
+        ],
+        prompt: '排版采用「思源宋体大标 + 思源黑体正文 + JetBrains Mono 等宽数字」东方画册三阶字系，行高 ≥1.7，开启 tabular-nums。'
+      }
+    ];
+
+    const CN_ORD = ['策一','策二','策三','策四','策五','策六','策七','策八','策九','策十','策十一','策十二','策十三','策十四','策十五'];
+    const MATRIX_15 = [
+      { title: '流程与结构', def: 'React + SVG + pchipTrack', up: '动态对象极密出现实测瓶颈再升 Canvas / PixiJS；绝不另起时钟', links: [{ t: 'Remotion', u: 'https://www.remotion.dev/' }, { t: 'PixiJS', u: 'https://pixijs.com/' }] },
+      { title: '手绘白板', def: 'SVG 路径描边动画', up: '需强手绘草图质感时用 Rough.js，锁死随机种子预生成按帧揭示', links: [{ t: 'Rough.js', u: 'https://roughjs.com/' }] },
+      { title: '水彩与蜡笔', def: '按镜旁路不进默认包', up: '用 p5.brush 离线烘焙单镜序列，防依赖上一帧的笔触拖帧漂移', links: [{ t: 'p5.brush', u: 'https://github.com/acamposuribe/p5.brush' }] },
+      { title: '字幕与动态标题', def: 'React 排字 + 遮罩/弹簧曲线', up: '特殊字形才拆 SVG 路径；配合思源可变字体轴做字重节奏', links: [{ t: 'Google Fonts', u: 'https://fonts.google.com/' }] },
+      { title: '软件与网页实操', def: '真机录屏 / 2× 真页抓取 + React 标注', up: '操作证据与演示分开，点击须有前后态；严禁手画假 UI 冒充真界面', links: [{ t: 'Shotcraft', u: 'https://github.com/Vincentwei1021/video-shotcraft' }] },
+      { title: '基础数据图表', def: 'M12 / M13 / E02 叠纸柱或手写 SVG', up: '标准图型高频复用再评估 Chart.js（务必关闭其异步默认动画）', links: [{ t: 'Chart.js', u: 'https://www.chartjs.org/' }] },
+      { title: '网络拓扑与树图', def: 'D3 仅算布局，SVG/React 绘制', up: '力导向图锁死初始坐标和迭代数，保证乱序寻帧完全确定', links: [{ t: 'D3.js', u: 'https://d3js.org/' }] },
+      { title: '地理路线与地图', def: '简路线直接用 SVG 路径生长', up: '需真地理投影、瓦片底图或分级缩放再升 MapLibre（锁版本与署名）', links: [{ t: 'MapLibre', u: 'https://maplibre.org/' }] },
+      { title: '2.5D 分层视差', def: '多层独立相机位移与景深', up: '只要露出侧面厚度或真实地面斜向投影，立刻升真 Three.js 几何', links: [{ t: 'Three.js', u: 'https://threejs.org/' }] },
+      { title: '写实产品演示', def: 'Three.js PBR 轻展台', up: '复杂金属反射、焦散或精密机械结构用 Blender Python API 离线回传', links: [{ t: 'Blender API', u: 'https://docs.blender.org/api/current/' }] },
+      { title: '浏览器实时 3D', def: 'Three.js 无影弧幕 + 倒角厚板 + 真阴影', up: '复用本库 stackBar3d / Puzzle3D / StandUpCard 原语，重渲染交 Blender', links: [{ t: 'Three.js', u: 'https://threejs.org/' }] },
+      { title: '数学与算法推导', def: '简单公式用 SVG / KaTeX', up: '需连续公式变形与几何证明时用 Manim 固定帧率渲染回传', links: [{ t: 'Manim', u: 'https://www.manim.community/' }] },
+      { title: '大量粒子与群集', def: '2D Canvas（先测渲染耗时）', up: '超高密度精灵群才升 PixiJS；粒子装饰绝不能冒充画面有效信息变化', links: [{ t: 'PixiJS', u: 'https://pixijs.com/' }] },
+      { title: '实拍合成与交付', def: 'Remotion 编排 + FFmpeg 封装', up: '抠像与跟踪按单镜出独立前景；交付走 deliver.py 三版分轨', links: [{ t: 'FFmpeg Skill', u: 'https://github.com/kajisho5/ffmpeg-skill' }] },
+      { title: '音频驱动与卡点', def: '显式词锚点 marks.ts + PCM 离线特征', up: '30fps 每帧读 1,600 个 48kHz 样本算包络；口播节奏仍以词锚点为准', links: [{ t: 'Freesound', u: 'https://freesound.org/' }] }
+    ];
+
+    const BOOKS = [
+      {
+        vol: '藏书卷壹 · 动画十二法则',
+        title: '《生命的幻象》（The Illusion of Life）',
+        points: [
+          '<strong>Staging（演出布局）铁律</strong>：同一瞬间画面里只允许 1 个绝对视觉中心；写口播稿每句下面直接打括号写清脑海里的唯一画面，别丢纯文字给 AI 吐平铺 PPT。',
+          '<strong>三拍物理运动</strong>：任何重要动作都应具备「预备 → 撞击落位 → 回稳」，告别关键帧速度归零的机械卡顿。',
+          '<strong>持续空间逻辑</strong>：让同一实体对象跨镜头延续变形或推拉，远比不断硬切新卡片更让观众跟得住。'
+        ]
+      },
+      {
+        vol: '藏书卷贰 · 剪辑六要素',
+        title: '《眨眼之间》（In the Blink of an Eye）',
+        points: [
+          '<strong>剪辑权重金字塔</strong>：情绪（51%）> 故事（23%）> 节奏（10%）> 视线与空间连贯（合计 16%）。',
+          '<strong>破除工具焦虑</strong>：全网 90% 教程都在拿最后 16% 的花哨工具制造焦虑；脑中有画面、耳中有节拍，比囤十几个复杂工作台管用十倍。',
+          '<strong>读稳与呼吸</strong>：关键信息给 0.85s–1.65s 停稳阅读，不为“必须动”晃走文字，也不让画面连续僵死超过 1 秒。'
+        ]
+      },
+      {
+        vol: '藏书卷叁 · 东方留白与审美工程',
+        title: '老坛视觉弹药库 · 日常四步修炼',
+        points: [
+          '<strong>一 · 宣纸留白减法</strong>：学栀白视觉与芥末设计，先删掉一切多余边框、杂色标签与硬线条，让材质肌理、字号反差与 60%+ 留白自己说话。',
+          '<strong>二 · 白模拆骨不抄皮</strong>：学一页枝鸥，刷到爆款动效剥离色彩只留运动骨架，再穿进自己的宣纸/黑金指纹。',
+          '<strong>三 · 三方案静帧先拍板</strong>：做定制新镜前，先让 AI 用 5 分钟出 3 套物理隐喻静帧对比，选中再写逐帧动画。',
+          '<strong>四 · 极简三件套闭环</strong>：每期只建 <code>脚本.md</code>（带括号画面指令）+ <code>口播/</code> + <code>参考/</code>，出片用 VS Code 审片插件画框返修。'
+        ]
+      }
+    ];
+
+    const ICONS = {
+      feather: '<path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/>',
+      mountain: '<path d="m8 3 4 8 5-5 5 15H2L8 3z"/>',
+      sparkles: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/>',
+      layout: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/>',
+      sliders: '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/>',
+      layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+      palette: '<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>',
+      'book-open': '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+      zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+      film: '<rect x="2" y="2" width="20" height="20" rx="2.5"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/>',
+      award: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+      camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+      compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+      play: '<polygon points="6 4 20 12 6 20 6 4"/>',
+      type: '<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>',
+      cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
+      'volume-2': '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+      workflow: '<rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M9 6h6a3 3 0 0 1 3 3v6"/>',
+      video: '<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2.5"/>',
+      box: '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+      'check-square': '<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+      'git-branch': '<line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/>',
+      terminal: '<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>',
+      copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+      globe: '<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+      database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
+      music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+      headphones: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
+      image: '<rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',
+      grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>'
+    };
+
+    const STORAGE_LEARNED = 'laotan_atlas_learned_v2';
+    const STORAGE_THEME = 'laotan_atlas_theme_v2';
+
+    const state = {
+      creator: 'all',
+      cat: 'all',
+      query: '',
+      onlyUnread: false,
+      learned: new Set(JSON.parse(localStorage.getItem(STORAGE_LEARNED) || '[]'))
+    };
+
+    function saveLearned() {
+      localStorage.setItem(STORAGE_LEARNED, JSON.stringify([...state.learned]));
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const done = ITEMS.filter(i => state.learned.has(i.id)).length;
+      document.getElementById('progressMini').innerHTML = `已阅 <b>${done}</b> / ${ITEMS.length}`;
+      document.getElementById('ledgerTotal').textContent = ITEMS.length;
+    }
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem(STORAGE_THEME, theme);
+      document.getElementById('themeLabel').textContent = theme === 'xuan' ? '墨韵奔月' : '栀白宣纸';
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    function renderCreators() {
+      document.getElementById('creatorRibbon').innerHTML = CREATORS.map(c => {
+        const cnt = c.id === 'all' ? ITEMS.length : ITEMS.filter(i => i.bloggers.includes(c.id)).length;
+        return `<button class="creator-pill ${state.creator === c.id ? 'active' : ''}" data-creator="${c.id}" type="button">
+          <span>${c.name}</span><span class="n">${cnt}</span>
+        </button>`;
+      }).join('');
+
+      const letter = document.getElementById('creatorLetter');
+      if (state.creator !== 'all') {
+        const c = CREATORS.find(x => x.id === state.creator);
+        letter.innerHTML = `
+          <div>
+            <div class="letter-head">
+              <span class="letter-name">${c.name}</span>
+              <span class="letter-sub">${c.sub}</span>
+            </div>
+            <p class="letter-core">${c.core}</p>
+            <p class="letter-note">${c.note}</p>
+          </div>
+          <button class="soft-btn" id="resetCreatorBtn" type="button">回看全卷</button>
+        `;
+        letter.classList.add('visible');
+        document.getElementById('resetCreatorBtn').onclick = () => {
+          state.creator = 'all';
+          render();
+        };
+      } else {
+        letter.classList.remove('visible');
+      }
+    }
+
+    function filteredItems() {
+      const q = state.query.trim().toLowerCase();
+      return ITEMS.filter(item => {
+        if (state.creator !== 'all' && !item.bloggers.includes(state.creator)) return false;
+        if (state.cat !== 'all' && state.cat !== 'matrix' && state.cat !== 'mindset' && item.cat !== state.cat) return false;
+        if (state.onlyUnread && state.learned.has(item.id)) return false;
+        if (q) {
+          const hay = [item.title, item.domain, item.summary, item.usage, item.why, ...item.bloggers].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('folioGrid');
+      const matrixPanel = document.getElementById('matrixPanel');
+      const mindsetPanel = document.getElementById('mindsetPanel');
+      const counter = document.getElementById('resultCounter');
+
+      if (state.cat === 'matrix') {
+        grid.style.display = 'none';
+        mindsetPanel.classList.remove('visible');
+        matrixPanel.classList.add('visible');
+        counter.textContent = '十五策 · 画面渲染器物谱';
+        return;
+      }
+      if (state.cat === 'mindset') {
+        grid.style.display = 'none';
+        matrixPanel.classList.remove('visible');
+        mindsetPanel.classList.add('visible');
+        counter.textContent = '藏书阁 · 三卷导演心法';
+        return;
+      }
+
+      matrixPanel.classList.remove('visible');
+      mindsetPanel.classList.remove('visible');
+      grid.style.display = 'grid';
+
+      const list = filteredItems();
+      counter.textContent = `当前展卷 ${list.length} 品`;
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-folio">此间留白，未寻得匹配藏品——可清空检索词或切回全卷。</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => {
+        const isLearned = state.learned.has(item.id);
+        const t = ICON_TONES[item.tone] || ICON_TONES.cinnabar;
+        const iconPath = ICONS[item.icon] || ICONS.sparkles;
+        return `
+          <article class="folio-card ${isLearned ? 'learned' : ''}" data-id="${item.id}">
+            <div class="folio-head">
+              <div class="folio-lead">
+                <div class="tactile-icon" style="--icon-a:${t.a};--icon-b:${t.b};--icon-ink:${t.ink}" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${iconPath}</svg>
+                </div>
+                <div style="min-width:0">
+                  <h3 class="folio-title">${item.title}</h3>
+                  <div class="folio-meta">
+                    <span class="folio-domain">${item.domain}</span>
+                    ${item.stars ? `<span class="folio-star">· ${item.stars}</span>` : ''}
+                  </div>
+                </div>
+              </div>
+              <button class="seal-check" data-toggle="${item.id}" type="button" title="${isLearned ? '撤销已阅印记' : '盖上已阅印记'}">
+                ${isLearned ? '已阅' : '待阅'}
+              </button>
+            </div>
+
+            <p class="folio-summary">${item.summary}</p>
+
+            <div class="folio-note">
+              <b>取法</b>${item.usage}
+            </div>
+
+            <div class="folio-foot">
+              <div class="folio-source">
+                <span class="source-dot">${item.bloggers[0]}</span>
+                ${item.absorbed ? '<span class="absorbed-mark">已入库</span>' : ''}
+              </div>
+              <div class="folio-links">
+                <button class="text-action" data-open="${item.id}" type="button">手记</button>
+                <a class="visit-action" href="${item.url}" target="_blank" rel="noopener noreferrer">
+                  <span>直达</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderStaticPanels() {
+      document.getElementById('matrixGrid').innerHTML = MATRIX_15.map((m, idx) => `
+        <article class="matrix-folio">
+          <div class="matrix-top">
+            <span class="matrix-name">${m.title}</span>
+            <span class="matrix-ord">${CN_ORD[idx]}</span>
+          </div>
+          <div class="matrix-line"><b>默认底座：</b>${m.def}</div>
+          <div class="matrix-line"><b>升阶旁路：</b>${m.up}</div>
+          <div class="matrix-tools">
+            ${m.links.map(l => `<a class="tool-chip" href="${l.u}" target="_blank" rel="noopener noreferrer">${l.t} ↗</a>`).join('')}
+          </div>
+        </article>
+      `).join('');
+
+      document.getElementById('bookGrid').innerHTML = BOOKS.map(b => `
+        <article class="book-folio">
+          <div class="book-vol">${b.vol}</div>
+          <h3>${b.title}</h3>
+          <ul class="book-points">
+            ${b.points.map(p => `<li>${p}</li>`).join('')}
+          </ul>
+        </article>
+      `).join('');
+    }
+
+    function openSheet(id) {
+      const item = ITEMS.find(x => x.id === id);
+      if (!item) return;
+      const isLearned = state.learned.has(id);
+
+      document.getElementById('sheetTitle').textContent = item.title;
+      const u = document.getElementById('sheetUrl');
+      u.textContent = item.url;
+      u.href = item.url;
+
+      const cnStep = ['壹', '贰', '叁'];
+      const canTryIframe = !/github\.com|xhslink\.com|xiaohongshu\.com/i.test(item.url);
+
+      document.getElementById('sheetBody').innerHTML = `
+        <div class="sheet-jade-row">
+          <div>
+            <div style="font-size:12px;color:var(--ink-3);margin-bottom:7px;">举荐来源：${item.bloggers.join(' · ')} ${item.stars ? '｜ ' + item.stars : ''}</div>
+            <div class="jade-dots">
+              ${item.palette.map(col => `<span class="jade" style="background:${col}" title="${col}"></span>`).join('')}
+              <span style="font-size:12px;color:var(--ink-2);margin-left:4px;">${item.absorbed ? '精髓已吸收进 video-style-kit' : '外部藏品直查'}</span>
+            </div>
+          </div>
+          <a class="visit-action" href="${item.url}" target="_blank" rel="noopener noreferrer">
+            <span>新页展开</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+
+        <div class="sheet-sec">
+          <h4>为何收录此品</h4>
+          <p>${item.why}</p>
+        </div>
+
+        <div class="sheet-sec">
+          <h4>展卷精读三步</h4>
+          <ol class="sheet-steps">
+            ${item.steps.map((s, i) => `<li><span class="step-cn">${cnStep[i] || (i + 1)}</span><span>${s}</span></li>`).join('')}
+          </ol>
+        </div>
+
+        <div class="sheet-sec">
+          <h4>一键取用指令 / 提示词</h4>
+          <div class="prompt-scroll">${item.prompt}</div>
+          <button class="mini-btn" id="copyPromptBtn" type="button">复制给 AI 或终端</button>
+        </div>
+
+        <div class="sheet-sec" id="embedSection">
+          <h4>卷内快速预览</h4>
+          ${canTryIframe
+            ? `<button class="mini-btn" id="loadPreviewBtn" type="button">尝试卷内加载原站（若对方站点限制嵌入，请点上方「新页展开」）</button>`
+            : `<p style="font-size:13px;color:var(--ink-3);">该平台启用了防嵌入安全头，请直接点击右上角「新页展开」浏览完整画面与源码。</p>`
+          }
+        </div>
+      `;
+
+      document.getElementById('sheetFoot').innerHTML = `
+        <button class="soft-btn ${isLearned ? 'cinnabar' : ''}" id="sheetLearnBtn" type="button">
+          ${isLearned ? '✓ 已落「已阅」朱砂印' : '落印标记为已阅'}
+        </button>
+        <button class="soft-btn" id="sheetCloseBtn" type="button">合卷</button>
+      `;
+
+      document.getElementById('copyPromptBtn').onclick = () => {
+        navigator.clipboard.writeText(item.prompt).then(() => showToast('已复制至剪贴板'));
+      };
+      const loadBtn = document.getElementById('loadPreviewBtn');
+      if (loadBtn) {
+        loadBtn.onclick = () => {
+          document.getElementById('embedSection').innerHTML = `
+            <h4>卷内实时预览</h4>
+            <div class="embed-box">
+              <iframe src="${item.url}" sandbox="allow-scripts allow-same-origin allow-popups" referrerpolicy="no-referrer"></iframe>
+              <div class="embed-note">若此处空白或拒绝连接，表明原站禁止 iframe 内嵌，请点上方「新页展开」。</div>
+            </div>
+          `;
+        };
+      }
+      document.getElementById('sheetLearnBtn').onclick = () => {
+        toggleLearned(id);
+        openSheet(id);
+      };
+      document.getElementById('sheetCloseBtn').onclick = closeSheet;
+
+      document.getElementById('drawerMask').classList.add('open');
+      document.getElementById('drawerSheet').classList.add('open');
+      document.getElementById('drawerSheet').setAttribute('aria-hidden', 'false');
+    }
+
+    function closeSheet() {
+      document.getElementById('drawerMask').classList.remove('open');
+      document.getElementById('drawerSheet').classList.remove('open');
+      document.getElementById('drawerSheet').setAttribute('aria-hidden', 'true');
+    }
+
+    function toggleLearned(id) {
+      if (state.learned.has(id)) {
+        state.learned.delete(id);
+        showToast('已撤回「已阅」印记');
+      } else {
+        state.learned.add(id);
+        showToast('已落「已阅」朱砂印');
+      }
+      saveLearned();
+      renderGrid();
+    }
+
+    function render() {
+      renderCreators();
+      renderGrid();
+      updateProgress();
+    }
+
+    document.getElementById('creatorRibbon').addEventListener('click', e => {
+      const pill = e.target.closest('[data-creator]');
+      if (!pill) return;
+      state.creator = pill.dataset.creator;
+      if (state.cat === 'matrix' || state.cat === 'mindset') {
+        state.cat = 'all';
+        document.querySelectorAll('.volume-tab').forEach(t => t.classList.toggle('active', t.dataset.cat === 'all'));
+      }
+      render();
+    });
+
+    document.getElementById('volumeTabs').addEventListener('click', e => {
+      const tab = e.target.closest('.volume-tab');
+      if (!tab) return;
+      state.cat = tab.dataset.cat;
+      document.querySelectorAll('.volume-tab').forEach(t => t.classList.toggle('active', t === tab));
+      renderGrid();
+    });
+
+    document.getElementById('folioGrid').addEventListener('click', e => {
+      const toggle = e.target.closest('[data-toggle]');
+      if (toggle) {
+        toggleLearned(toggle.dataset.toggle);
+        return;
+      }
+      if (e.target.closest('a')) return;
+      const openBtn = e.target.closest('[data-open]');
+      if (openBtn) {
+        openSheet(openBtn.dataset.open);
+        return;
+      }
+      const card = e.target.closest('.folio-card[data-id]');
+      if (card) openSheet(card.dataset.id);
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.query = e.target.value;
+      if (state.cat === 'matrix' || state.cat === 'mindset') {
+        state.cat = 'all';
+        document.querySelectorAll('.volume-tab').forEach(t => t.classList.toggle('active', t.dataset.cat === 'all'));
+      }
+      renderGrid();
+    });
+
+    document.getElementById('unreadToggle').addEventListener('click', e => {
+      state.onlyUnread = !state.onlyUnread;
+      e.currentTarget.classList.toggle('active', state.onlyUnread);
+      renderGrid();
+    });
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme');
+      setTheme(cur === 'xuan' ? 'ink' : 'xuan');
+    });
+
+    document.getElementById('sheetClose').addEventListener('click', closeSheet);
+    document.getElementById('drawerMask').addEventListener('click', closeSheet);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeSheet();
+      if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        document.getElementById('searchInput').focus();
+      }
+    });
+
+    setTheme(localStorage.getItem(STORAGE_THEME) || 'xuan');
+    renderStaticPanels();
+    render();
+  </script>
+</body>
+</html>
