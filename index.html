@@ -615,10 +615,10 @@
       background: var(--cinnabar-soft);
     }
 
-    /* 宣纸浮雕画廊卡片网格（宽松留白 × 芥末轻质感卡片） */
+    /* 宣纸浮雕画廊卡片网格（宽松留白 × 16:10 视觉图录卡片） */
     .folio-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(368px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(348px, 1fr));
       gap: 24px;
     }
 
@@ -626,13 +626,14 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      padding: 26px 26px 22px;
+      padding: 0;
       border-radius: 20px;
       background: var(--bg-card);
       border: 1px solid var(--border-hair);
       box-shadow: var(--shadow-relief);
       cursor: pointer;
-      transition: transform 260ms var(--ease), box-shadow 260ms var(--ease), border-color 240ms ease, background 240ms ease;
+      overflow: hidden;
+      transition: transform 280ms var(--ease), box-shadow 280ms var(--ease), border-color 240ms ease, background 240ms ease;
     }
     .folio-card:hover {
       transform: translateY(-4px);
@@ -644,46 +645,67 @@
       border-color: var(--cinnabar-border);
     }
 
-    /* 轻质感微立体图标（致敬芥末设计图1轻质感 Icon） */
+    /* 顶部 16:10 满幅画幅（全站 39 张统一数字网站/作品站首屏风格，零多余遮挡） */
+    .folio-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--bg-paper-deep);
+      border-bottom: 1px solid var(--border-hair);
+    }
+    .folio-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 520ms var(--ease), filter 280ms ease;
+    }
+    .folio-card:hover .folio-media img {
+      transform: scale(1.032);
+    }
+    [data-theme="ink"] .folio-media img {
+      filter: brightness(0.92) contrast(1.02);
+    }
+    [data-theme="ink"] .folio-card:hover .folio-media img {
+      filter: brightness(0.99) contrast(1.01);
+    }
+    .folio-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 1px rgba(255, 253, 249, 0.24);
+    }
+    [data-theme="ink"] .folio-media::after {
+      box-shadow: inset 0 0 0 1px rgba(255, 245, 228, 0.08);
+    }
+
+    .folio-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 18px 22px 18px;
+    }
+
     .folio-head {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 10px;
     }
     .folio-lead {
       display: flex;
-      align-items: center;
-      gap: 14px;
+      align-items: flex-start;
+      gap: 10px;
       min-width: 0;
-    }
-    .tactile-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      position: relative;
-      background: linear-gradient(145deg, var(--icon-a, #f9f5ee), var(--icon-b, #ebe2d3));
-      color: var(--icon-ink, var(--cinnabar));
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.85),
-        inset 0 -2px 4px rgba(120, 92, 60, 0.08),
-        0 6px 14px -4px rgba(84, 62, 38, 0.14);
-    }
-    [data-theme="ink"] .tactile-icon {
-      background: linear-gradient(145deg, rgba(255, 245, 228, 0.11), rgba(255, 245, 228, 0.03));
-      box-shadow:
-        inset 0 1px 0 rgba(255, 248, 236, 0.16),
-        0 8px 18px rgba(0, 0, 0, 0.35);
-      color: var(--ochre);
     }
     .folio-title {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: 17.5px;
+      font-size: 17px;
       font-weight: 700;
       line-height: 1.32;
       color: var(--ink-1);
@@ -692,27 +714,31 @@
     .folio-meta {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       margin-top: 4px;
       font-size: 11.5px;
       color: var(--ink-3);
+      min-width: 0;
     }
     .folio-domain {
       font-family: var(--font-mono);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      max-width: 195px;
+      flex: 0 1 auto;
+      min-width: 0;
     }
     .folio-star {
       color: var(--ochre);
       font-family: var(--font-mono);
       font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* 右上角朱砂阅讫小印 */
     .seal-check {
-      padding: 4px 8px;
+      padding: 3.5px 8px;
       border-radius: 6px;
       border: 1px solid var(--border-hair);
       font-family: var(--font-serif);
@@ -734,33 +760,21 @@
       font-weight: 600;
     }
 
+    /* 卡片正面瘦身：仅留 2 行精炼看点，详述取法收进右侧侧卷 */
     .folio-summary {
       margin: 0 0 16px;
-      font-size: 13.8px;
+      font-size: 13.4px;
       color: var(--ink-2);
-      line-height: 1.72;
-    }
-
-    /* 极克制的用法批注（宣纸微凹感，零生硬色块） */
-    .folio-note {
-      padding: 12px 15px;
-      border-radius: 12px;
-      background: var(--bg-well);
-      font-size: 12.8px;
-      color: var(--ink-1);
-      line-height: 1.65;
-      margin-bottom: 18px;
-    }
-    .folio-note b {
-      font-family: var(--font-serif);
-      color: var(--cinnabar);
-      font-weight: 600;
-      margin-right: 6px;
+      line-height: 1.66;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .folio-foot {
       margin-top: auto;
-      padding-top: 14px;
+      padding-top: 13px;
       border-top: 1px solid var(--border-hair);
       display: flex;
       align-items: center;
@@ -1035,8 +1049,39 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
       flex: 1;
+    }
+    .sheet-cover {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-hair);
+      background: var(--bg-paper-deep);
+      box-shadow: var(--shadow-relief);
+      flex-shrink: 0;
+    }
+    .sheet-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .sheet-usage {
+      padding: 14px 17px;
+      border-radius: 14px;
+      background: var(--bg-well);
+      border-left: 3px solid var(--cinnabar);
+      font-size: 13.8px;
+      color: var(--ink-1);
+      line-height: 1.72;
+    }
+    .sheet-usage strong {
+      font-family: var(--font-serif);
+      color: var(--cinnabar);
+      margin-right: 6px;
     }
     .sheet-jade-row {
       display: flex;
@@ -2375,47 +2420,46 @@
         return;
       }
 
-      grid.innerHTML = list.map(item => {
+      grid.innerHTML = list.map((item, idx) => {
         const isLearned = state.learned.has(item.id);
-        const t = ICON_TONES[item.tone] || ICON_TONES.cinnabar;
-        const iconPath = ICONS[item.icon] || ICONS.sparkles;
+        const coverSrc = `./assets/cards/${item.id}.webp`;
+        const loadingAttr = idx < 6 ? 'eager' : 'lazy';
         return `
           <article class="folio-card ${isLearned ? 'learned' : ''}" data-id="${item.id}">
-            <div class="folio-head">
-              <div class="folio-lead">
-                <div class="tactile-icon" style="--icon-a:${t.a};--icon-b:${t.b};--icon-ink:${t.ink}" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${iconPath}</svg>
-                </div>
-                <div style="min-width:0">
-                  <h3 class="folio-title">${item.title}</h3>
-                  <div class="folio-meta">
-                    <span class="folio-domain">${item.domain}</span>
-                    ${item.stars ? `<span class="folio-star">· ${item.stars}</span>` : ''}
+            <div class="folio-media">
+              <img src="${coverSrc}" alt="${item.title}" width="800" height="500" loading="${loadingAttr}" decoding="async" />
+            </div>
+
+            <div class="folio-body">
+              <div class="folio-head">
+                <div class="folio-lead">
+                  <div style="min-width:0">
+                    <h3 class="folio-title">${item.title}</h3>
+                    <div class="folio-meta">
+                      <span class="folio-domain">${item.domain}</span>
+                      ${item.stars ? `<span class="folio-star">· ${item.stars}</span>` : ''}
+                    </div>
                   </div>
                 </div>
+                <button class="seal-check" data-toggle="${item.id}" type="button" title="${isLearned ? '撤销已阅印记' : '盖上已阅印记'}">
+                  ${isLearned ? '已阅' : '待阅'}
+                </button>
               </div>
-              <button class="seal-check" data-toggle="${item.id}" type="button" title="${isLearned ? '撤销已阅印记' : '盖上已阅印记'}">
-                ${isLearned ? '已阅' : '待阅'}
-              </button>
-            </div>
 
-            <p class="folio-summary">${item.summary}</p>
+              <p class="folio-summary">${item.summary}</p>
 
-            <div class="folio-note">
-              <b>取法</b>${item.usage}
-            </div>
-
-            <div class="folio-foot">
-              <div class="folio-source">
-                <span class="source-dot">${item.bloggers[0]}</span>
-                ${item.absorbed ? '<span class="absorbed-mark">已入库</span>' : ''}
-              </div>
-              <div class="folio-links">
-                <button class="text-action" data-open="${item.id}" type="button">手记</button>
-                <a class="visit-action" href="${item.url}" target="_blank" rel="noopener noreferrer">
-                  <span>直达</span>
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7 17 17 7M7 7h10v10"/></svg>
-                </a>
+              <div class="folio-foot">
+                <div class="folio-source">
+                  <span class="source-dot">${item.bloggers[0]}</span>
+                  ${item.absorbed ? '<span class="absorbed-mark">已入库</span>' : ''}
+                </div>
+                <div class="folio-links">
+                  <button class="text-action" data-open="${item.id}" type="button">手记</button>
+                  <a class="visit-action" href="${item.url}" target="_blank" rel="noopener noreferrer">
+                    <span>直达</span>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7 17 17 7M7 7h10v10"/></svg>
+                  </a>
+                </div>
               </div>
             </div>
           </article>
@@ -2463,6 +2507,10 @@
       const canTryIframe = !/github\.com|xhslink\.com|xiaohongshu\.com/i.test(item.url);
 
       document.getElementById('sheetBody').innerHTML = `
+        <div class="sheet-cover">
+          <img src="./assets/cards/${item.id}.webp" alt="${item.title}" width="800" height="500" />
+        </div>
+
         <div class="sheet-jade-row">
           <div>
             <div style="font-size:12px;color:var(--ink-3);margin-bottom:7px;">举荐来源：${item.bloggers.join(' · ')} ${item.stars ? '｜ ' + item.stars : ''}</div>
@@ -2475,6 +2523,10 @@
             <span>新页展开</span>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M7 17 17 7M7 7h10v10"/></svg>
           </a>
+        </div>
+
+        <div class="sheet-usage">
+          <strong>核心取法</strong>${item.usage}
         </div>
 
         <div class="sheet-sec">
