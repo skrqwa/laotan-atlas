@@ -1288,16 +1288,16 @@
         <div class="hero-kicker">丙午藏卷 · 审美弹药库</div>
         <h1 class="hero-title">工作流定筋骨，<br/><em>审美与藏图</em>定气象</h1>
         <p class="hero-desc">
-          辑录 <strong>一页枝鸥、浙大猫学长、VibeLearning AI、光郡、阿杜导演、老萨、秋实KL、nana</strong> 与小红书东方视觉博主 <strong>栀白视觉、语图、芥末设计</strong> 提及的全部美学网站、运镜图鉴、开源动效项目与合规素材源。点开任意册页可阅精读手记、一键复制复用指令并落印打卡。
+          辑录 <strong>一页枝鸥、浙大猫学长、VibeLearning AI、光郡、阿杜导演、老萨、秋实KL、nana、斯乌苏（AI版）</strong> 与小红书东方视觉博主 <strong>栀白视觉、语图、芥末设计</strong> 提及的全部美学网站、交互灵感站、运镜图鉴、开源动效项目与合规素材源。点开任意册页可阅精读手记、一键复制复用指令并落印打卡。
         </p>
         <div class="hero-ledger">
           <div class="ledger-item">
-            <span class="ledger-num" id="ledgerTotal">39</span>
+            <span class="ledger-num" id="ledgerTotal">49</span>
             <span class="ledger-label">精选藏品</span>
           </div>
           <div class="ledger-sep"></div>
           <div class="ledger-item">
-            <span class="ledger-num">11</span>
+            <span class="ledger-num">12</span>
             <span class="ledger-label">标杆博主来源</span>
           </div>
           <div class="ledger-sep"></div>
@@ -1315,7 +1315,7 @@
           <div class="v-text">观象于纸 · 留白生韵</div>
           <div class="v-stamp">宜阅图鉴</div>
         </div>
-        <div class="progress-badge-mini" id="progressMini">已阅 <b id="progressCount">0</b> / 39</div>
+        <div class="progress-badge-mini" id="progressMini">已阅 <b id="progressCount">0</b> / 49</div>
       </div>
     </section>
 
@@ -1323,7 +1323,7 @@
     <section class="filter-block">
       <div class="filter-caption">
         <span>按博主与视觉来源寻览 · 点击展开名家手札</span>
-        <span id="resultCounter">共收录 39 品</span>
+        <span id="resultCounter">共收录 49 品</span>
       </div>
       <div class="creator-ribbon" id="creatorRibbon"></div>
       <div class="creator-letter" id="creatorLetter"></div>
@@ -1383,9 +1383,10 @@
 
   <script>
     const CREATORS = [
-      { id: 'all', name: '全卷藏品', sub: '11 位标杆博主 × 美学基建', core: '整合小红书东方美学与极简 UI 标杆、全球设计灵感站、博主开源动效框架与合规素材源。', note: '先按卷一刷眼光定气象，再按卷二查专业运镜画风词，最后用卷三与卷四落盘成片。' },
+      { id: 'all', name: '全卷藏品', sub: '12 组标杆博主 × 美学基建', core: '整合小红书东方美学与极简 UI 标杆、全球设计灵感站、高阶网页交互样本、博主开源动效框架与合规素材源。', note: '先按卷一刷眼光定气象，再按卷二查专业运镜画风词，最后用卷三与卷四落盘成片。' },
       { id: '东方视觉与UI', name: '东方视觉与UI', sub: '栀白视觉 × 语图 × 芥末设计', core: '将宣纸浮雕、山水留白、朱砂印章与现代低饱和轻质感 UI 融合，彻底打破冰冷工程师模板感。', note: '重点学纸本触感、克制低饱和配色、呼吸留白与轻质感微立体控件。' },
       { id: '五大美学网站', name: '五大美学网站', sub: 'Awwwards × Minimal × MotionSites × KittenJam × Radix', core: '把工作室级高级感拆解为网格、APCA 12 阶色板、脱色动效词典与弹簧参数契约。', note: '开工前刷 5 分钟，专治前 3 秒跳出、廉价高饱和配色与无物理惯性的 PPT 感。' },
+      { id: '斯乌苏（AI版）', name: '斯乌苏（AI版）', sub: '10 个高级感交互网页 × Vibe Coding 灵感', core: '专治 AI 做个人网站“长一个样”的审美疲劳，按 10 种高辨识度前端微交互（3D 翻转/滚动叙事/3D 透视/物理碰撞/音效/惯性拖拽/悬停预览）拆解小众高审美站点。', note: '做个人主页、作品集或产品落地页前先刷这 10 个案例，直接复制对应复刻提示词给 AI。' },
       { id: '一页枝鸥', name: '一页枝鸥', sub: '白模骨架 × 风格混搭 × Overlay Studio', core: 'A-roll（透明口播叠层）与 B-roll（全屏动画）分治；动作白模化、风格两两混搭裂变、搭建可视化参考图鉴。', note: '她反复强调「工作流只占 40%，剩下 60% 靠风格库、动效白模库与专业运镜词库」。' },
       { id: '浙大猫学长', name: '浙大猫学长', sub: 'vibe-motion × 迪士尼12法则 × 真实拟音', core: '用持续空间逻辑（persistent objects）串联镜头因果，并用 Sound Skill 将真实材质拟音精确卡到撞击峰值帧。', note: '开源了 vibe-motion/skills、sound 与 auto-motion，是连贯叙事动效的直接标杆。' },
       { id: 'VibeLearning AI', name: 'VibeLearning AI', sub: '单一画廊桌面 × 真页证据抓取 × 15工具路由', core: '整片待在同一张暖白画廊桌面，用双态口播画中画 + 2×真页荧光笔 + 3D叠纸柱与物理可视化讲透概念。', note: '第 7 期完整梳理了设计资源总目录、FFmpeg 四步门禁与 15 类渲染工具升级路线。' },
@@ -1652,6 +1653,218 @@
         prompt: '按 TryJuice × VibeLearning AI 连续画廊风格编排本段讲解：单一温润暖白桌面 + 右下角口播画中画 + 2×真实网页抓取荧光笔高亮。'
       },
 
+      /* ---- 斯乌苏（AI版）· 10 个高级感交互网页设计 ---- */
+      {
+        id: 'mana-yerba-mate',
+        cat: 'aesthetics',
+        tone: 'ochre',
+        title: 'MANA Yerba Mate · 3D 饮料罐翻转交互',
+        domain: 'manayerbamate.com',
+        url: 'https://manayerbamate.com/',
+        bloggers: ['斯乌苏（AI版）'],
+        stars: '01 · 3D翻转',
+        palette: ['#9DC97A', '#E6522C', '#1D5B34', '#F8E390'],
+        icon: 'box',
+        absorbed: false,
+        summary: '加拿大冷泡马黛茶品牌官网：页面滚动时居中的 3D 饮料罐跟随旋转，点击切换口味（如 Melon & Mint）时罐身弹性翻面，并同步切换周围手绘果蔬插画与整屏底色。',
+        usage: '做产品展示页、硬件/工具单品发布页或视频开场 3D 主角展示时，直接借鉴「居中 3D 主体 + 滚动旋转 + 切态翻面联动背景」结构。',
+        why: '把乏味的电商多图轮播改成了“实体物件在画布中央随手势翻转”的轻游戏体验，色彩明快却靠手绘插画和留白拉开了高级感。',
+        steps: [
+          '分别测试「向下滚动」与「点击左右切换口味」，观察罐身旋转惯性与背景色/手绘贴纸退场进场的错峰时序。',
+          '记录其 Three.js / WebGL 材质打光方式：柔和高光 + 低反光罐身贴图，避免生硬金属刺眼反光。'
+        ],
+        prompt: '复刻 MANA Yerba Mate 的 3D 产品翻转首屏：使用 Three.js + GSAP ScrollTrigger，居中放置随滚动平滑自转的 3D 产品主模型；底部提供主题/口味切换胶囊，切换时模型做带欠阻尼弹性回弹的 360° 翻面，同时联动整页底色与四周扁平插画的视差退入场。'
+      },
+      {
+        id: 'unifiers-of-japan',
+        cat: 'aesthetics',
+        tone: 'cinnabar',
+        title: 'Unifiers of Japan · 悬停与滚动变身切换',
+        domain: 'unifiersofjapan.framer.website',
+        url: 'https://unifiersofjapan.framer.website/',
+        bloggers: ['斯乌苏（AI版）'],
+        stars: '02 · 悬停切换',
+        palette: ['#E20E47', '#141214', '#FFFFFF', '#4D1220'],
+        icon: 'layers',
+        absorbed: false,
+        summary: 'Framer 打造的高对比度红黑海报风历史人物站（织田信长等日本战国三英杰）：下滑时居中肖像平滑变形为穿戴盔甲的武士形态，底部人物卡支持悬停即时丝滑切换状态与主题色块。',
+        usage: '做人物专栏、多角色对比、版本演进或故事章节首屏时，极适合借鉴「巨幅海报字 + 居中矢量肖像滚动变形 + 底部卡片悬停切态」。',
+        why: '证明了不靠重型 WebGL，仅凭极高对比度红黑配色、精准矢量分层与丝滑悬停切态，就能在首屏瞬间建立过目难忘的视觉冲击力。',
+        steps: [
+          '慢慢上下滚动首屏，看织田信长脸部与头盔/盔甲图层如何按滚动进度同步位移与显现，同时背后巨幅标题错位退场。',
+          '将鼠标依次扫过底部人物导航卡，体会动效零卡顿的即时形态与色块切换节奏。'
+        ],
+        prompt: '复刻 Unifiers of Japan 的悬停与滚动切换首屏：采用高对比度红黑海报构图与超大衬托字底，居中人物肖像随页面滚动通过 Framer Motion / GSAP 平滑变形为第二形态，背景巨幅标题错位退场并顺势带出资料卡；底部人物导航条支持鼠标悬停即时丝滑切换视觉状态与色板。'
+      },
+      {
+        id: 'santioni-spirits',
+        cat: 'aesthetics',
+        tone: 'ink',
+        title: 'Santioni Spirits · 版画绘本滚动叙事',
+        domain: 'santionispirits.com',
+        url: 'https://santionispirits.com/',
+        bloggers: ['斯乌苏（AI版）'],
+        stars: '03 · 滚动叙事',
+        palette: ['#F2EFEA', '#1B1917', '#8E1E1E', '#A88E65'],
+        icon: 'book-open',
+        absorbed: false,
+        summary: '顶级创意工作室 Active Theory 打造的 Awwwards 月度大奖站：将用户滚动进度直接映射为动画时间轴，以黑白版画配克制暗红的绘本笔触推进前景人物与远景台阶，宛如翻阅一部可交互电影绘本。',
+        usage: '做品牌故事页、深度长图文、历史/科普叙事专题或年度回顾页时，用「滚动即播放分镜」彻底取代枯燥的图文排版。',
+        why: '把网页滚动条变成了电影胶片摇柄——读者每拨一下滚轮都在亲手推进画面叙事，沉浸感远超普通图文加淡入动效。',
+        steps: [
+          '通过年龄确认页后慢速连续滚动，观察前景人物姿态变化、台阶与远景红色门洞的不同视差推进倍率。',
+          '注意其极克制的配色（米白纸底 + 墨黑版画线 + 局部暗红点缀），极易迁移到东方叙事与视频绘本转场中。'
+        ],
+        prompt: '制作 Santioni Spirits 风格的版画绘本滚动叙事页：以米白纸本底与黑白版画线稿为主视觉、克制点缀一抹深红；用 GSAP ScrollTrigger 将页面滚动进度直接映射为分镜时间轴，前景人物随滚动逐帧行进，中远景建筑按不同视差倍率推进并浮现极简台词框。'
+      },
+      {
+        id: 'shopify-editions-fall26',
+        cat: 'aesthetics',
+        tone: 'slate',
+        title: 'Shopify Editions Fall \'26 · 3D 透视空间地图',
+        domain: 'shopify.com/editions/fall2026',
+        url: 'https://www.shopify.com/editions/fall2026',
+        bloggers: ['斯乌苏（AI版）'],
+        stars: '04 · 3D透视',
+        palette: ['#071EC8', '#090B10', '#FFFFFF', '#5974FF'],
+        icon: 'compass',
+        absorbed: false,
+        summary: 'Shopify 2026 秋季「Exponential / Agentic」版本发布页：点击左下角切换视图后，整个平面网页会瞬间折叠展开成一条深邃克莱因蓝 3D 透视高速公路，随滚轮向前穿行纵览 150+ 功能节点。',
+        usage: '做功能全景更新日志、技术架构图谱、AI Agent 能力矩阵或知识库总览页时，用「2D 精读 ↔ 3D 空间鸟瞰」一键切换解决信息太多不好逛的痛点。',
+        why: '它不是为了炫 3D 而 3D，而是把“150 项更新的平铺目录”变成了一张可俯瞰、可向前飞驰穿行的立体星图，空间记忆点极强。',
+        steps: [
+          '点击页面左下角 3D 视角切换按钮，观察 2D 详情页过渡到 3D 透视斜面的丝滑相机俯仰变换。',
+          '在 3D 模式下滚动穿梭，研究其如何用清晰的坐标刻度线、发光连线与极简深蓝高对比度维持可读性。'
+        ],
+        prompt: '复刻 Shopify Editions Fall \'26 的 2D/3D 透视切换体验：页面默认展示清晰的模块化信息流，左下角放置视角切换器；点击后通过 CSS 3D 透视或 Three.js 相机倾角将平面展板展开为深蓝坐标星图空间，支持滚轮沿 Z 轴向前穿行并在悬停节点时高亮连线与卡片。'
+      },
+      {
+        id: 'superlocal-design',
+        cat: 'aesthetics',
+        tone: 'slate',
+        title: 'Superlocal (SPRLCL) · 几何缩放无痕转场',
+        domain: 'superlocaldesign.com',
+        url: 'https://www.superlocaldesign.com/',
+        bloggers: ['斯乌苏（AI版）'],
+        stars: '05 · 缩放转场',
+        palette: ['#1370E8', '#F28B1D', '#F5F2E8', '#1A1918'],
+        icon: 'zap',
+        absorbed: false,
+        summary: '乌拉圭国际设计节官网（Reset Type Studio 操刀）：首屏以高冲击力蓝白橙放射太阳图形配合巨幅日期数字，向下滑动时中心图形无痕缩放铺满视口，顺势丝滑切入下一页暖白编辑风文字排版。',
+        usage: '做活动官网、主题发布页、视频章节开场时，极适合用「强图形首屏 → 中心缩放穿镜 → 极简编辑排版页」完成视觉情绪落地。',
+        why: '一动一静的节奏反差拿捏极准：前 2 秒靠几何与高对比撞色瞬间吸睛，缩放转场后立刻切到极致克制的编辑风留白排版让人安心读字。',
+        steps: [
+          '缓慢向下滚动观察首屏蓝橙放射图形如何围绕中心文字持续放大直至充满全屏，无缝承接下一页暖米白底色。',
+          '细看下一页的字号比例、极简左上角缩写标识 `sprlcl` 与超大留白秩序。'
+        ],
+        prompt: '复刻 Superlocal 的几何缩放无痕转场：首屏构建强辨识度几何放射图形与不对称巨幅日期/标题排版；用户向下滚动时，通过 GSAP ScrollTrigger 将中心几何视窗平滑对数放大至充满全屏，无缝过渡为暖米白底色、克制无衬线编排的编辑风正文页。'
+      },
+      {
+        id: 'ponpon-mania',
+        cat: 'aesthetics',
+        tone: 'cinnabar',
+        title: 'Ponpon Mania · 3D 立体唱片封面轮播',
+        domain: 'ponpon-mania.com',
+        url: 'https://ponpon-mania.com/',
+        bloggers: ['斯乌苏（AI版）'],
+        stars: '06 · 3D轮播',
+        palette: ['#A99CF2', '#F8D44C', '#F28DB2', '#231C35'],
+        icon: 'film',
+        absorbed: false,
+        summary: '插画师 Justine Soulié 与创意开发者 Patrick Heng 打造的交互式 WebGL 手绘漫画站：各章节封面像黑胶唱片般在 3D 弧形空间排开，滑动浏览时当前焦点封面优雅转正放大，配合丝滑自定义 Shader 转场。',
+        usage: '做多期专栏目录、播客/视频合集页、个人作品集选单时，用「立体唱片架 3D 弧形轮播」替代千篇一律的横向卡片滑动条。',
+        why: '把选目录做成了“逛唱片店翻实体专辑封面”的仪式感，低饱和紫粉黄配色 + 立体透视倾角，高级且充满玩趣。',
+        steps: [
+          '左右滑动章节列表，仔细看每个封面从侧倾 3D 视角转正、抬升放大的缓动曲线与景深层次。',
+          '点进某一章节观察漫画分镜如何像音乐播放器的曲目轨道一样组织切换。'
+        ],
+        prompt: '复刻 Ponpon Mania 的 3D 立体唱片轮播导航：在柔和渐变画布中央横向排布作品/章节卡片，借助 Three.js 或 CSS 3D 透视让非激活卡片按距离呈现自然侧倾与缩放衰减；滚轮或拖拽切换时，中心焦点卡片带轻弹簧惯性优雅转正放大，点击后顺势展开详情页。'
+      },
+      {
+        id: 'lusion-studio',
+        cat: 'aesthetics',
+        tone: 'ink',
+        title: 'Lusion · 3D 实时物理碰撞与换色',
+        domain: 'lusion.co',
+        url: 'https://lusion.co/',
+        bloggers: ['斯乌苏（AI版）'],
+        stars: '07 · 物理碰撞',
+        palette: ['#111216', '#2135E8', '#E5E7EB', '#8A3FFC'],
+        icon: 'sparkles',
+        absorbed: false,
+        summary: '全球顶尖实时 3D 互动工作室 Lusion 官网：极简留白头部下方嵌入实时物理引擎舞台，扫动鼠标即可像拨开积木一样撞开满屏 3D 磨砂十字几何体，点击还能实时切换整组雕塑的材质与配色方案。',
+        usage: '做个人技术名片、创意工作室首页或 AI 互动实验室 Hero 区，让访客一进页面忍不住用鼠标玩上十秒钟。',
+        why: '上半屏极致冷静极简（白底 + 一句清晰定位），下半屏高密度实时 3D 物理碰撞，形成“理性排版 × 感性触觉玩具”的教科书级平衡。',
+        steps: [
+          '移动鼠标快速扫过暗色 3D 画布，观察光标引力/排斥力推动几何体碰撞旋转的真实物理阻尼。',
+          '点击画布体验整套几何体的色彩与材质切换，学习其暗背景配纯白+电光蓝/电光紫的极简撞色策略。'
+        ],
+        prompt: '复刻 Lusion 官网首页的 3D 实时物理碰撞 Hero 区：上方保持极简浅灰白排版（左 Logo + 中段核心定位 + 右侧 CTA），下方为圆角暗黑 WebGL 舞台（React Three Fiber + Rapier 物理引擎），在中心引力场聚集数十个圆角磨砂 3D 几何体；光标移入时产生真实物理碰撞排斥，点击舞台平滑切换材质配色组。'
+      },
+      {
+        id: 'michael-kolesidis',
+        cat: 'aesthetics',
+        tone: 'ochre',
+        title: 'Michael Kolesidis · 3D 小黄鸭声音反馈',
+        domain: 'michaelkolesidis.com',
+        url: 'https://michaelkolesidis.com/',
+        bloggers: ['斯乌苏（AI版）'],
+        stars: '08 · 声音反馈',
+        palette: ['#82A8FF', '#FFD016', '#141414', '#FFFFFF'],
+        icon: 'volume-2',
+        absorbed: false,
+        summary: '前端工程师 Michael Kolesidis 的个人趣味粗野主义（Frivobrutalist）作品集：致敬程序员“小黄鸭调试法”，中央一只 Three.js 3D 橡胶小黄鸭会随光标转动张望，每次点击都会触发清脆音效与按压回弹。',
+        usage: '做个人主页、独立开发者介绍页或创意彩蛋模块时，用「1 个有记忆点的 3D 吉祥物 + 微音效反馈」把陌生访客瞬间变成粉丝。',
+        why: '绝大多数网页都是“静音”的，恰到好处的一声轻快拟音 + Q 弹视觉反馈，加上黑边硬框拼贴风排版，让个人辨识度直接拉满。',
+        steps: [
+          '打开声音后移动光标并连续点击 3D 小黄鸭，体会视觉挤压形变与 Web Audio 拟音毫秒级同步带来的爽感。',
+          '观察页面外框的 90 年代贴纸排版、跑马灯顶条与现代极净留白蓝底的趣味混搭。'
+        ],
+        prompt: '复刻 Michael Kolesidis 的趣味互动与声音反馈个人站：采用粗黑描边模块网格 + 清爽天蓝主画布 + 顶部细跑马灯条；中央用 Three.js 放置一个跟随光标朝向的 3D 主题吉祥物，点击时通过 Web Audio API 触发清脆轻快音效并伴随弹性挤压回弹动画，默认提供清晰音效开关。'
+      },
+      {
+        id: 'wildy-riftian',
+        cat: 'aesthetics',
+        tone: 'ink',
+        title: 'Wildy Riftian · 3D 挂件物理惯性拖拽',
+        domain: 'wildyriftian.com',
+        url: 'https://www.wildyriftian.com/',
+        bloggers: ['斯乌苏（AI版）'],
+        stars: '09 · 拖拽交互',
+        palette: ['#080808', '#F2E527', '#E5E7EB', '#7A838E'],
+        icon: 'sliders',
+        absorbed: false,
+        summary: '跨学科视觉设计师 Wildy Riftian 个人作品集（Awwwards SOTD）：极简纯黑背景正中央垂挂着一串逼真的 3D 金属亚克力钥匙扣（对应 Branding / Editorial / Motion 作品分类），鼠标可直接抓着拉动，松手后带着物理惯性与阻尼晃回原位。',
+        usage: '做个人作品集入口、导航菜单或实体潮玩/硬件展示页时，把乏味的文字导航栏变成「一串可把玩的 3D 物理挂件」。',
+        why: '纯黑大留白把全部注意力锁定在中央这串质感拉满的 3D 钥匙扣上，金属挂环高光、半透明亚克力折射与弹性拖拽回摆一气呵成。',
+        steps: [
+          '用鼠标直接按住不同形状的吊牌往各个方向拉扯后松手，感受弹簧约束、碰撞微颤与自然归位阻尼。',
+          '点击具体吊牌进入分类页，体会「主导航即互动艺术装置」的作品集构思方式。'
+        ],
+        prompt: '复刻 Wildy Riftian 的 3D 悬挂物理拖拽导航：纯黑极简画布四周仅留极细导航与版权字样，正中央悬挂一组用金属环串联的 3D 亚克力/磨砂吊牌（每个吊牌对应一个作品分类）；用 Three.js + 弹簧物理约束实现光标直接抓取拖拽、松手带真实重力惯性与阻尼晃回，点击吊牌丝滑跳转对应作品集。'
+      },
+      {
+        id: 'igma-portfolio',
+        cat: 'aesthetics',
+        tone: 'ochre',
+        title: 'Igor Mahr (igma.im) · 列表悬停插画预览',
+        domain: 'igma.im',
+        url: 'https://igma.im/',
+        bloggers: ['斯乌苏（AI版）'],
+        stars: '10 · 悬停预览',
+        palette: ['#FFFFFF', '#F59B42', '#7090F8', '#1F2329'],
+        icon: 'image',
+        absorbed: false,
+        summary: '设计师兼开发者 Igor Mahr 的极简个人站：项目列表采用极致干净的浅底细线表格（年份 / 项目名 / 角色标签），当鼠标悬停到任意一行时，对应的手绘感 3D 彩色立体插画贴纸会轻巧弹出浮动预览。',
+        usage: '做项目归档清单、作品列表、文章目录或产品案例索引页时，既保留极高信息扫描效率，又用悬停弹出的高颜值预览彻底消除表格的沉闷感。',
+        why: '在 10 个案例里落地成本最低、实用性最高——不需要重型全屏 WebGL，只靠干净表格节奏 + 悬停弹性浮出插画，立刻做出高级设计师品位。',
+        steps: [
+          '鼠标从上到下依次扫过 Kryptex Pool、Quarks、Otskok 等列表行，留意插画弹出的弹簧曲线、微倾角度与多件元素错落排布。',
+          '对比「无悬停时的极致克制留白」与「悬停时的灵动惊喜」，学习克制与趣味的尺度平衡。'
+        ],
+        prompt: '复刻 igma.im 的列表悬停插画预览交互：主体采用纯白极简细线列表（左等宽年份 + 中项目名称 + 右圆角胶囊标签），平时保持高扫描效率的清爽留白；鼠标悬停任意行时，该行背景轻染柔和淡色，同时在光标附近以欠阻尼弹簧动画弹出专属彩色立体插画/缩略图组并轻微跟随鼠标微偏转。'
+      },
+
       /* ========== 卷二 · 运镜与画风图鉴 ========== */
       {
         id: 'motion-prompt',
@@ -1664,7 +1877,7 @@
         stars: '中文词典',
         palette: ['#F2EFE8', '#2C3842', '#3F5D70', '#A67B43'],
         icon: 'camera',
-        absorbed: true,
+        absorbed: false,
         summary: 'Shohei Ohtaki 维护的 192 种电影运镜（Dolly Zoom / Rack Focus / Match Cut 等）、光照与物理动效中英日标准图鉴。',
         usage: '写口播脚本括号画面指令时用来精确查词，彻底告别“镜头推一下”这种含糊指令。',
         why: '电影工业术语是与 AI 沟通镜头语言的最高效密码——词准了，景别、透视和焦平面变化才会稳。',
@@ -1898,7 +2111,7 @@
         stars: '1.2k ★',
         palette: ['#F5EFE7', '#231E1A', '#B23A2A', '#A67B43'],
         icon: 'box',
-        absorbed: true,
+        absorbed: false,
         summary: '阿杜导演全系仓库（含 3d-motion-video、MEP 协作协议）：提出「宏场景镜头组」「3D 表面口播时钟 u(t)」「乱序寻帧与 A→B→A 恢复验证」。',
         usage: '精读 3d-motion-video 的 PRINCIPLES.md 和 CHECKS.md，掌握工业级 3D 口播空间与确定性验收标准。',
         why: '零散单卡拼不出成片气质，按叙事段落打包的宏场景 + 镜头绕飞不丢口型的时钟公式，才是真壁垒。',
