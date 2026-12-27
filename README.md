@@ -3,6 +3,7 @@
 面向视频创作者、动效工程与 AI 视觉设计的开源审美灵感图录与学习工作台。
 
 - **在线预览**：https://skrqwa.github.io/laotan-atlas/
+- **内置 Park Studio 动效素材库（2,656 款）**：https://skrqwa.github.io/laotan-atlas/park-studio/
 - **配套动效展示台**：https://skrqwa.github.io/video-style-kit-community/
 
 ## 收录内容
