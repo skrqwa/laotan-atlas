@@ -1,17 +1,14 @@
-import { loadCatalog, kinds, count, esc, isOpen, fill, promptFor } from './catalog.js';
-import { preview, watchPreviews } from './previews.js';
+import { loadWall } from "../assets/collection.js";
+import { kinds, count, esc, isOpen, fill, promptFor } from './catalog.js';
+import { preview, watchPreviews, sizesReady } from './previews.js';
 import { prepareSearch, search } from './search.js';
-import { openDetail, copyText } from './detail.js';
+import { openDetail, openFolio, copyText } from './detail.js';
 
 const $ = id => document.getElementById(id);
-const PAGE_SIZE = 72;
-const params = new URLSearchParams(location.search);
-const state = {
-  kind: Object.hasOwn(kinds, params.get('kind')) ? params.get('kind') : (params.get('q') || params.get('filter') ? 'all' : 'featured'),
-  q: (params.get('q') || '').trim(),
-  filter: [...$('filterMode').options].find(x => x.value === params.get('filter'))?.value || 'all',
-  topic: '', cat: '', page: 0
-};
+const PAGE_SIZE = 80;
+const state = {topic: ''};
+const input = $('searchIn');
+let debounce, editing = false;
 let db;
 let onPage = new Map();
 const copyIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>';
@@ -28,20 +25,20 @@ function setLayout(value) {
 
 function card(item) {
   const {id, name} = item;
-  const media = preview(item, false, state.density !== 'large');
+  const media = preview(item, false, state.density === 'thumb');
   if (state.density === 'thumb') {
     return `<article class="card">
-      <button class="media" data-view="${esc(id)}" aria-label="查看${esc(name)}详情">
+      <button class="media${item.pan ? ' pan' : ''}" data-view="${esc(id)}" aria-label="查看${esc(name)}详情">
         ${media}<span class="hover-title">${esc(name)}</span>
       </button>
     </article>`;
   }
-  const action = item.prompt
+  const action = item.entry ? `<button class="copy" data-view="${esc(id)}">看手记 ↗</button>` : item.prompt
     ? `<button type="button" class="copy" data-copy="${esc(id)}">${copyIcon}复制提示词</button>`
     : `<a class="copy" href="${esc(item.url)}" target="_blank" rel="noopener">看原帖 ↗</a>`;
-  const type = ['all', 'featured'].includes(state.kind) ? kinds[item.kind] : item.cat;
+  const type = item.entry ? item.sum : ['all', 'featured'].includes(state.kind) ? kinds[item.kind] : item.cat;
   return `<article class="card">
-    <button class="media" data-view="${esc(id)}" aria-label="查看${esc(name)}详情">${media}</button>
+    <button class="media${item.pan ? ' pan' : ''}" data-view="${esc(id)}" aria-label="查看${esc(name)}详情">${media}</button>
     <div class="card-body">
       <button class="name" title="${esc(name)}" data-view="${esc(id)}">${esc(name)}</button>
       <div class="bottom"><small>${esc(type)}</small>${action}</div>
@@ -65,7 +62,6 @@ function guideCard({id, label, phrase}) {
 
 function renderGuide() {
   const group = Object.hasOwn(db.words, state.q) && db.words[state.q];
-  $('heading').hidden = Boolean(group);
   $('guide').hidden = !group;
   $('guide').innerHTML = group ? `<div class="guide-head">
     <h1 id="guideTitle">你说的<em>「${esc(state.q)}」</em>，可能是这几种</h1>
@@ -99,7 +95,14 @@ function renderControls() {
 }
 
 function renderGrid() {
-  const results = search(db.groups[state.kind], state, db.words);
+  // 浏览首屏不用全文索引，首次搜索或按许可筛选时再建。
+  if ((state.q || state.filter === 'open_lic') && !db.indexed) {
+    for (const item of db.searchable) item.open = isOpen(item);
+    prepareSearch(db.searchable);
+    db.indexed = true;
+  }
+  const scope = state.kind === 'all' && state.q ? db.searchable : db.groups[state.kind];
+  const results = search(scope, state, db.words);
   const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   state.page = Math.min(pages - 1, state.page);
   const first = state.page * PAGE_SIZE;
@@ -107,6 +110,10 @@ function renderGrid() {
   onPage = new Map(current.map(item => [item.id, item]));
   $('statTxt').textContent = (state.q ? '“' + state.q + '” 的搜索结果　' : '') + '共 ' + count(results.length) + ' 条';
   $('statTxt').hidden = !state.q && !state.cat && state.filter === 'all';
+  if (state.kind === 'methods' && !state.q && state.filter === 'all' && !state.cat) {
+    $('statTxt').hidden = false;
+    $('statTxt').textContent = db.notes + ' 篇手记 · ' + (results.length - db.notes) + ' 份方法藏品';
+  }
   $('grid').innerHTML = current.length ? current.map(card).join('') :
     '<div class="empty">没找到相符的素材。<button class="copy" id="reset">清空筛选，浏览全部</button></div>';
   $('pager').innerHTML = pages === 1 ? '' : `
@@ -116,125 +123,150 @@ function renderGrid() {
   watchPreviews();
 }
 
-function render({guide = true, position = ''} = {}) {
-  if (guide) renderGuide();
-  renderControls();
-  renderGrid();
-  const url = new URL(location.href);
-  for (const key of ['kind', 'q', 'filter']) {
-    if (state[key] && !(key === 'filter' && state.filter === 'all')) url.searchParams.set(key, state[key]);
-    else url.searchParams.delete(key);
-  }
-  if (position) url.hash = '';
-  history.replaceState(null, '', url);
-  if (position === 'top') scrollTo(0, 0);
-  if (position === 'results') $('results').scrollIntoView({behavior: 'instant'});
+
+function restore() {
+  const params = new URLSearchParams(location.search);
+  state.q = (params.get('q') || '').trim();
+  state.kind = Object.hasOwn(kinds, params.get('kind')) ? params.get('kind') :
+    state.q || params.get('filter') ? 'all' : 'featured';
+  state.filter = [...$('filterMode').options].find(o => o.value === params.get('filter'))?.value || 'all';
+  state.cat = params.get('cat') || '';
+  state.page = Math.max(0, (parseInt(params.get('page'), 10) || 1) - 1);
+  input.value = state.q;
 }
 
-function runQuery(value) {
-  state.q = value.trim();
-  state.kind = state.q ? 'all' : 'featured';
-  state.cat = '';
-  state.page = 0;
-  state.filter = 'all';
-  render({position: 'top'});
+function focusWall() {
+  const anchor = state.q && !$('guide').hidden ? $('words') : $('results');
+  anchor.scrollIntoView({behavior: 'instant', block: 'start'});
+}
+
+function render() {
+  renderGuide();
+  renderControls();
+  renderGrid();
+}
+
+// 连续输入算一次检索。保存切换前的滚动位置，返回时恢复原来看到的格子。
+function navigate(changes, replace = false) {
+  clearTimeout(debounce);
+  if (!replace) history.replaceState({y: scrollY}, '', location.href);
+  Object.assign(state, {cat: '', page: 0}, changes);
+  if (input.value.trim() !== state.q) input.value = state.q;
+  const url = new URL(location.href);
+  url.hash = '';
+  url.search = '';
+  if (!state.q || state.kind !== 'all') url.searchParams.set('kind', state.kind);
+  if (state.q) url.searchParams.set('q', state.q);
+  if (state.filter !== 'all') url.searchParams.set('filter', state.filter);
+  if (state.cat) url.searchParams.set('cat', state.cat);
+  if (state.page) url.searchParams.set('page', state.page + 1);
+  history[replace || url.href === location.href ? 'replaceState' : 'pushState']({}, '', url);
+  render();
+  focusWall();
+  editing = false;
+}
+
+function query(q, replace) {
+  navigate({q, kind: q ? 'all' : 'featured', filter: 'all'}, replace);
+}
+
+function inspect(item, trigger) {
+  if (item.entry) openFolio(item.entry, item, trigger, state);
+  else openDetail(item, state, trigger);
 }
 
 function listen() {
-  let timer;
-  const input = $('searchIn');
-  input.addEventListener('input', event => {
-    clearTimeout(timer);
-    if (!event.isComposing) timer = setTimeout(() => runQuery(input.value), 160);
+  history.scrollRestoration = 'manual';
+  window.addEventListener('popstate', e => {
+    clearTimeout(debounce);
+    editing = false;
+    if ($('modalBox').open) $('modalBox').close();
+    restore();
+    render();
+    if (Number.isFinite(e.state?.y)) scrollTo(0, e.state.y);
+    else if (location.search || location.hash) focusWall();
+    else scrollTo(0, 0);
   });
+  input.addEventListener('input', e => {
+    clearTimeout(debounce);
+    if (!e.isComposing) debounce = setTimeout(() => {
+      query(input.value.trim(), editing);
+      editing = true;
+    }, 220);
+  });
+  input.addEventListener('blur', () => { editing = false; });
   $('catalogForm').onsubmit = e => {
     e.preventDefault();
-    clearTimeout(timer);
-    runQuery(input.value);
+    query(input.value.trim(), editing);
     input.blur();
   };
   $('wordList').onclick = e => {
-    const link = e.target.closest('a');
-    if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const a = e.target.closest('a');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    clearTimeout(timer);
-    input.value = link.textContent;
-    runQuery(input.value);
+    query(a.textContent);
+  };
+  document.querySelector('.hero-ledger').onclick = e => {
+    const a = e.target.closest('a');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const params = new URL(a.href).searchParams;
+    navigate({kind: params.get('kind'), filter: params.get('filter') || 'all', q: ''});
   };
   $('kindSeg').onclick = e => {
     const button = e.target.closest('[data-kind]');
-    if (!button) return;
-    clearTimeout(timer);
-    state.kind = button.dataset.kind;
-    state.cat = '';
-    state.page = 0;
-    const reset = state.kind === 'featured';
-    if (reset) {
-      state.q = input.value = '';
-      state.filter = 'all';
-    }
-    render({guide: reset, position: reset ? 'top' : ''});
+    if (button) navigate({kind: button.dataset.kind, q: '', filter: 'all'});
   };
-  $('category').onchange = e => {
-    state.cat = e.target.value;
-    state.page = 0;
-    render({guide: false});
-  };
-  $('filterMode').onchange = e => {
-    state.filter = e.target.value;
-    state.page = 0;
-    render({guide: false});
-  };
+  $('category').onchange = e => navigate({cat: e.target.value});
+  $('filterMode').onchange = e => navigate({filter: e.target.value, cat: state.cat});
   $('density').onclick = e => {
     const value = e.target.closest('[data-density]')?.dataset.density;
     if (!value || value === state.density) return;
     setLayout(value);
-    try { localStorage.setItem(densityKey, value); } catch { /* 禁用存储时本页继续生效。 */ }
+    try { localStorage.setItem(densityKey, value); } catch { /* 禁用存储时只保留本次选择。 */ }
     renderGrid();
   };
   $('pager').onclick = e => {
     if (!e.target.dataset.page) return;
-    state.page += Number(e.target.dataset.page);
-    render({guide: false, position: 'results'});
+    navigate({page: state.page + Number(e.target.dataset.page), cat: state.cat});
     $('grid').querySelector('button')?.focus({preventScroll: true});
   };
   document.querySelector('main').addEventListener('click', e => {
     const button = e.target.closest('button');
     if (!button) return;
     const {view, copy, phrase} = button.dataset;
-    if (view) openDetail(onPage.get(view) || db.byId.get(view), state, button);
+    if (view) inspect(onPage.get(view) || db.byId.get(view), button);
     if (copy) {
       const item = onPage.get(copy);
       copyText(button, fill(promptFor(item, item.initialVariant), state.topic));
     }
     if (phrase) copyText(button, phrase);
-    if (button.id === 'reset') {
-      input.value = state.q = state.cat = '';
-      state.kind = state.filter = 'all';
-      render({position: 'top'});
-    }
+    if (button.id === 'reset') query('');
   });
 }
 
 try {
-  db = await loadCatalog();
-  for (const item of db.groups.all) item.open = isOpen(item);
-  prepareSearch(db.groups.all);
-  $('overview').textContent = count(db.groups.all.length) + ' 条素材 · ' + count(db.prompts) + ' 条可复制提示词';
+  [db] = await Promise.all([loadWall(), sizesReady]);
+  const {groups, prompts, words} = db;
+  const totals = {Total: groups.all.length, Image: groups.image.length, Motion: groups.motion.length, Prompts: prompts};
+  for (const [key, value] of Object.entries(totals)) $('stock' + key).textContent = count(value);
   $('kindSeg').innerHTML = Object.entries(kinds).map(([key, label]) =>
-    `<button data-kind="${key}">${label} <span>${count(db.groups[key].length)}</span></button>`
+    `<button data-kind="${key}">${label}<span>${count(groups[key].length)}</span></button>`
   ).join('');
-  $('wordList').innerHTML = Object.keys(db.words).map(word =>
+  $('wordList').innerHTML = Object.keys(words).map(word =>
     `<a href="?q=${encodeURIComponent(word)}">${esc(word)}</a>`
   ).join('');
-  $('searchIn').value = state.q;
   let preferred;
-  try { preferred = localStorage.getItem(densityKey); } catch { /* 使用默认的缩略图墙。 */ }
+  try { preferred = localStorage.getItem(densityKey); } catch { /* 默认使用缩略图。 */ }
   setLayout(preferred);
+  restore();
   listen();
   render();
-  const item = onPage.get(params.get('item')) || db.byId.get(params.get('item'));
-  if (item) openDetail(item, state, $('searchIn'));
+  const id = new URLSearchParams(location.search).get('item');
+  const item = onPage.get(id) || db.byId.get(id);
+  if (location.search || location.hash) focusWall();
+  if (item) inspect(item, input);
 } catch (err) {
-  $('grid').textContent = '无法打开素材目录，请使用本地 HTTP 服务。' + err.message;
+  $('grid').textContent = '无法读取藏图录，请通过本地 HTTP 服务打开。' + err.message;
+  console.error(err);
 }

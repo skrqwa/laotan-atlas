@@ -5,9 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>老坛藏图录 · 东方留白与当代视觉弹药库</title>
   <link rel="icon" href="data:," />
+  <link rel="preload" href="./assets/navigation.js" as="script" />
   <link rel="stylesheet" href="./assets/atlas.css" />
+  <link rel="stylesheet" href="./park-studio/library.css" />
   <link rel="stylesheet" href="./assets/detail.css" />
   <link rel="stylesheet" href="./assets/home.css" />
+  <link rel="modulepreload" href="./park-studio/library.js" />
 </head>
 <body>
   <header class="topbar" data-page="home"><script src="./assets/navigation.js"></script></header>
@@ -18,18 +21,18 @@
       <div class="hero-left">
         <div class="hero-kicker">丙午藏卷 · 审美弹药库</div>
         <h1 class="hero-title">工作流定筋骨，<br/><em>审美与藏图</em>定气象</h1>
-        <p class="hero-desc">做网页、视频、动效，先挑喜欢的画面。<br>换成你的内容，复制提示词发给 AI。</p>
-        <div class="hero-ledger" aria-label="素材库统计">
-          <a href="./park-studio/?kind=all"><b id="stockTotal">—</b>素材总数</a>
-          <a href="./park-studio/?kind=image"><b id="stockImage">—</b>图片风格</a>
-          <a href="./park-studio/?kind=motion"><b id="stockMotion">—</b>动效与运镜</a>
-          <a href="./park-studio/?kind=all&amp;filter=prompt_only"><b id="stockPrompts">—</b>可复制提示词</a>
+        <p class="hero-desc">做网页、视频、动效，先挑喜欢的画面，换成你的内容，复制提示词发给 AI。</p>
+        <div class="hero-ledger" aria-label="全站收录">
+          <a href="?kind=all"><b id="stockTotal">—</b>收录总数</a>
+          <a href="?kind=image"><b id="stockImage">—</b>图片风格</a>
+          <a href="?kind=motion"><b id="stockMotion">—</b>动效与运镜</a>
+          <a href="?kind=all&amp;filter=prompt_only"><b id="stockPrompts">—</b>可复制提示词</a>
         </div>
       </div>
 
       <!-- 博物馆级宣纸纸本浮雕新月远山画幅 -->
       <div class="hero-artwork" aria-hidden="true">
-        <img src="./assets/hero-xuan-relief.jpg" alt="" loading="eager" />
+        <img src="./assets/hero-xuan-relief.jpg" alt="" loading="eager" fetchpriority="high" />
         <div class="vertical-colophon">
           <div class="v-text">观象于纸 · 留白生韵</div>
           <div class="v-stamp">宜阅图鉴</div>
@@ -37,32 +40,45 @@
       </div>
     </section>
 
-    <section class="entrance" aria-label="素材库入口">
-      <div class="word-row">
-        <strong>说不清想要什么？先挑一个词</strong>
-        <div class="word-list" id="wordList"></div>
+    <div class="word-row" id="words">
+      <strong>说不清想要什么？先挑一个词</strong>
+      <div class="word-list" id="wordList"></div>
+    </div>
+    <section id="guide" aria-labelledby="guideTitle" hidden></section>
+    <section id="results" tabindex="-1" aria-label="浏览素材">
+      <div class="tools">
+        <nav id="kindSeg" class="h-scroll" aria-label="素材分类"></nav>
+        <div class="filters">
+          <select id="category" aria-label="细分分类" hidden></select>
+          <select id="filterMode" aria-label="按内容筛选">
+            <option value="all">全部条目</option>
+            <option value="video_only">本地样片</option>
+            <option value="prompt_only">可复制提示词</option>
+            <option value="open_lic">明确开源</option>
+          </select>
+          <div id="density" role="group" aria-label="画面大小">
+            <button type="button" data-density="thumb" aria-label="缩略图" title="缩略图">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="4" height="4" rx="0.8"/><rect x="1" y="7" width="4" height="4" rx="0.8"/><rect x="1" y="13" width="4" height="4" rx="0.8"/><rect x="1" y="19" width="4" height="4" rx="0.8"/><rect x="7" y="1" width="4" height="4" rx="0.8"/><rect x="7" y="7" width="4" height="4" rx="0.8"/><rect x="7" y="13" width="4" height="4" rx="0.8"/><rect x="7" y="19" width="4" height="4" rx="0.8"/><rect x="13" y="1" width="4" height="4" rx="0.8"/><rect x="13" y="7" width="4" height="4" rx="0.8"/><rect x="13" y="13" width="4" height="4" rx="0.8"/><rect x="13" y="19" width="4" height="4" rx="0.8"/><rect x="19" y="1" width="4" height="4" rx="0.8"/><rect x="19" y="7" width="4" height="4" rx="0.8"/><rect x="19" y="13" width="4" height="4" rx="0.8"/><rect x="19" y="19" width="4" height="4" rx="0.8"/></svg><span>缩略图</span>
+            </button>
+            <button type="button" data-density="compact" aria-label="标准" title="标准">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="0.8"/><rect x="1" y="9" width="6" height="6" rx="0.8"/><rect x="1" y="17" width="6" height="6" rx="0.8"/><rect x="9" y="1" width="6" height="6" rx="0.8"/><rect x="9" y="9" width="6" height="6" rx="0.8"/><rect x="9" y="17" width="6" height="6" rx="0.8"/><rect x="17" y="1" width="6" height="6" rx="0.8"/><rect x="17" y="9" width="6" height="6" rx="0.8"/><rect x="17" y="17" width="6" height="6" rx="0.8"/></svg><span>标准</span>
+            </button>
+            <button type="button" data-density="large" aria-label="大图" title="大图">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="0.8"/><rect x="1" y="13" width="10" height="10" rx="0.8"/><rect x="13" y="1" width="10" height="10" rx="0.8"/><rect x="13" y="13" width="10" height="10" rx="0.8"/></svg><span>大图</span>
+            </button>
+          </div>
+        </div>
       </div>
-      <div class="intro-head">
-        <h2><a href="./park-studio/">素材库</a></h2>
-        <span>点开画面，复制提示词</span>
-        <a class="more" href="./park-studio/">进入素材库 →</a>
-      </div>
-      <div class="reel" id="reel"></div>
+      <div class="result-info" id="statTxt" role="status"></div>
+      <div class="grid" id="grid"><p class="empty">正在翻开藏图录…</p></div>
+      <nav id="pager" aria-label="翻页"></nav>
     </section>
-
-    <section id="collection" aria-labelledby="collectionTitle">
-      <div class="intro-head">
-        <h2 id="collectionTitle">精选藏品</h2>
-        <span id="collectionCount"></span>
-        <input id="searchInput" type="search" placeholder="搜藏品、用途或工具…" aria-label="搜索精选藏品" autocomplete="off">
-      </div>
-      <nav id="purpose" class="h-scroll" aria-label="按用途浏览"></nav>
-      <div class="folio-grid" id="folioGrid"></div>
-      <p id="emptyCollection" hidden>没有找到相符的内容。<button type="button">清空筛选</button></p>
-    </section>
-    <footer class="site-foot"><a href="./credits.html">致谢与许可 ↗</a><a href="#collection">回到精选藏品 ↑</a></footer>
+    <footer id="credits" class="site-foot">
+      <span>收录自 <a href="https://github.com/zinan92/park-studio" target="_blank" rel="noopener">Park Studio</a> 与上游项目</span>
+      <a href="./credits.html">致谢与许可 ↗</a>
+    </footer>
   </main>
   <dialog id="modalBox" aria-labelledby="modalTitle"></dialog>
-  <script type="module" src="./assets/home.js"></script>
+  <script type="module" src="./park-studio/library.js"></script>
 </body>
 </html>

@@ -50,6 +50,7 @@ mark { background: var(--cinnabar-soft); color: var(--cinnabar-deep); font-weigh
 .primary:hover, .primary.copied { background: #912e20; color: #fffdf9; }
 .copy-buffer { position: fixed; left: 0; top: 0; opacity: 0; pointer-events: none; }
 
+@media (min-width: 781px) { .detail-content { height: var(--reading-height, auto); } }
 @media (max-width: 1020px) {
   .detail-content { grid-template-columns: 1fr 1fr; gap: 20px; }
   .detail { padding: 20px; }

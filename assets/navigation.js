@@ -1,31 +1,26 @@
 // 在首屏绘制前应用两页共用的主题。导航相对站点子目录跳转。
 (() => {
   const header = document.currentScript.parentElement;
-  const library = header.dataset.page === 'library';
-  const home = library ? '../' : './';
-  const catalog = library ? './' : './park-studio/';
   const key = 'laotan_atlas_theme_v2';
   const root = document.documentElement;
   header.innerHTML = `
     <div class="topbar-inner">
-      <a class="brand" href="${home}">
+      <a class="brand" href="./">
         <span class="seal" aria-hidden="true">坛</span>
         <span><span class="brand-name">老坛藏图录</span>
           <span class="brand-en">Oriental Minimalism · Visual Atlas</span>
         </span>
       </a>
-      <nav class="site-nav" aria-label="主导航">
-        <a href="${home}" ${header.dataset.page === 'home' ? 'aria-current="page"' : ''}>首页</a>
-        <a href="${catalog}" ${library ? 'aria-current="page"' : ''}>素材库</a>
-        <a href="https://skrqwa.github.io/video-style-kit-community/" target="_blank" rel="noopener noreferrer">动效工作台<span aria-hidden="true"> ↗</span></a>
-      </nav>
-      <form class="search-pill" role="search" id="catalogForm" action="${catalog}">
+      <form class="search-pill" role="search" id="catalogForm" action="./">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <circle cx="11" cy="11" r="7.5"/><path d="m17 17 4 4"/>
         </svg>
-        <input id="searchIn" type="search" name="q" aria-label="搜索素材库" placeholder="搜素材，试试高级感、推镜头…" autocomplete="off" enterkeyhint="search">
+        <input id="searchIn" type="search" name="q" aria-label="全站搜索" placeholder="搜画风、运镜、网站或工具，试试「高级感」" autocomplete="off" enterkeyhint="search">
         <span class="search-kbd">/</span>
       </form>
+      <nav class="site-nav" aria-label="创作工具">
+        <a href="https://skrqwa.github.io/video-style-kit-community/" target="_blank" rel="noopener noreferrer">动效工作台<span aria-hidden="true"> ↗</span></a>
+      </nav>
       <button id="themeToggle" type="button" title="切换栀白宣纸 / 墨韵奔月">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>

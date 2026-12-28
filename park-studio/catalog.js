@@ -1,9 +1,9 @@
-// 首页与素材库共用同一份目录和复制口径。资源相对本模块寻址，兼容 Pages 子目录。
+// 页面共用同一份目录和复制口径。资源相对本模块寻址，兼容 Pages 子目录。
 const file = path => new URL(path, import.meta.url).href;
 const repoUrl = name => name ? 'https://github.com/' + name : '';
 const count = n => n.toLocaleString('zh-CN');
 export { count };
-export const kinds = { featured: '精选', image: '图片风格', motion: '动效与运镜', video: '视频模板', cases: '视频案例', all: '全部' };
+export const kinds = { featured: '精选', image: '图片风格', motion: '动效与运镜', video: '视频模板', cases: '视频案例', sites: '网站灵感', tools: '工具和素材', methods: '方法', all: '全部' };
 export const placeholder = '【换成你的内容】';
 export const slot = /\{(?:script|topic)\}/gi;
 export const fill = (text, topic) => text.replace(slot, () => topic.trim() || placeholder);
@@ -34,11 +34,11 @@ function motionCard(x, source) {
   }));
   return {
     id: 'card-' + x.name, kind: 'motion', cat: source.categories[x.category]?.zh || x.category,
-    name: x.zh, en: x.name, sum: x.summary, fit: x.use || x.intention,
+    name: x.zh, en: x.name, sum: x.summary, fit: (x.use || x.intention)?.replace('素材库/', '图库/'),
     repo: 'Vincentwei1021/video-shotcraft', url: source.source_url, lic: 'Apache-2.0',
     preview: variants[0].preview, video: variants[0].video, variants,
     prompt: '围绕「{script}」制作一段「' + x.zh + '」动效。\n' + x.summary +
-      '\n时长：' + x.duration + '\n节奏：' + x.energy + '\n适用：' + x.use
+      '\n时长：' + x.duration + '\n节奏：' + x.energy + '\n适用：' + x.use.replace('素材库/', '图库/')
   };
 }
 
@@ -65,12 +65,12 @@ function videoCase(x) {
   const title = x.title || x.en;
   const prefix = title.split('：', 1)[0].toLowerCase();
   const signed = title.includes('：') && [x.author, x.author_name].some(a => a?.toLowerCase() === prefix);
-  const name = caseNames[x.id] || (signed ? title.slice(title.indexOf('：') + 1) : title);
+  const name = caseNames[x.id] || (signed ? title.slice(title.indexOf('：') + 1) : title).replace('广告素材库动效实验', '广告画面动效实验');
   // partial 和 brief 含发帖感想、工具名等，保留节选供查阅，不当成提示词。
   const original = x.prompt_kind === 'original' && cleanPrompt(x.prompt);
   return {
     id: x.id, kind: 'cases', cat: x.cat, name, originalName: title, en: x.en, sum: x.sum || x.sum_en,
-    url: x.post, preview: x.cover, repo: x.via.join('、'), lic: '外链案例（无统一授权）',
+    url: x.post, preview: x.cover, coverHd: x.coverHd, repo: x.via.join('、'), lic: '外链案例（无统一授权）',
     author: x.author, by: [x.author_name || x.author, x.model, x.secs && x.secs + 's'].filter(Boolean).join(' · '),
     excerpt: original ? '' : x.prompt,
     prompt: original ? original.replace('{Paper/Link/Screenshot, Optional}', '可附论文、链接或截图')
@@ -107,6 +107,6 @@ export async function loadCatalog() {
   const all = [...new Set([...featured, ...items])].sort(videosFirst);
   return {
     groups: {featured, image, motion, video, cases: examples, all}, byId, words,
-    strip: picks.strip.map(id => byId.get(id)), prompts: all.filter(item => item.prompt).length
+    prompts: all.filter(item => item.prompt).length
   };
 }

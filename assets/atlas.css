@@ -112,7 +112,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 /* 公共导航沿用首页的方印和宣纸色，视口收窄后让搜索独占一行。 */
 .topbar { position: sticky; top: 0; z-index: 40; background: var(--bg-paper); border-bottom: 1px solid var(--border-hair); }
 .topbar-inner, .page-shell { width: min(89%, 1480px); margin-inline: auto; }
-.topbar-inner { min-height: 74px; display: flex; align-items: center; gap: clamp(22px, 3vw, 58px); }
+.topbar-inner { min-height: 66px; display: flex; align-items: center; gap: clamp(22px, 3vw, 58px); }
 .brand { display: flex; gap: 12px; align-items: center; white-space: nowrap; }
 .seal {
   display: grid; place-items: center; width: 37px; height: 37px; border-radius: 6px;
@@ -123,11 +123,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .brand-en { display: block; font-size: 9px; color: var(--ink-2); letter-spacing: .15em; text-transform: uppercase; margin-top: 2px; }
 .site-nav { display: flex; align-items: center; gap: clamp(18px, 2.35vw, 44px); white-space: nowrap; }
 .site-nav a { position: relative; font-size: 16px; padding-block: 9px; color: var(--ink-2); }
-.site-nav a[aria-current], .site-nav a:hover, #themeToggle:hover { color: var(--cinnabar); }
-.site-nav a[aria-current] { font-weight: 600; }
-.site-nav a[aria-current]::after { content: ''; position: absolute; inset: auto 0 0; height: 2px; background: currentColor; }
+.site-nav a:hover, #themeToggle:hover { color: var(--cinnabar); }
 .site-nav a span { font-size: .85em; }
-.search-pill { position: relative; margin-left: auto; flex: 0 1 360px; min-width: 0; }
+.search-pill { position: relative; margin-left: auto; flex: 0 1 560px; min-width: 0; }
 .search-pill svg, .search-kbd { position: absolute; top: 50%; transform: translateY(-50%); color: var(--ink-2); pointer-events: none; }
 .search-pill svg { left: 14px; }
 .search-kbd { right: 14px; font: 13px var(--font-mono); }
@@ -151,7 +149,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .word-list a:hover, .word-list a[aria-current] { background: var(--cinnabar-soft); color: var(--cinnabar); }
 .word-list a[aria-current] { font-weight: 600; }
 .media { display: block; position: relative; overflow: hidden; background: var(--bg-paper-deep); }
-.media img, .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.media img, .media video, .media canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .media video[data-src] { opacity: 0; }
 .media video.ready { opacity: 1; }
 .h-scroll { display: flex; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }

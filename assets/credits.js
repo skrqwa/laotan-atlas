@@ -5,7 +5,7 @@ const repo = name => link('https://github.com/' + name, name);
 
 function resource(entry) {
   const links = (entry.links || []).map(x => link(x.url, x.label));
-  if (entry.sample) links.push(link('./park-studio/?item=' + encodeURIComponent(entry.sample), entry.sampleNote || '样片与署名'));
+  if (entry.sample) links.push(link('./?item=' + encodeURIComponent(entry.sample), entry.sampleNote || '样片与署名'));
   return `<article id="${esc(entry.id)}">
     <strong>${esc(entry.name)}</strong>
     <div>${[link(entry.url, entry.source), ...links].join('　')}</div>
@@ -17,6 +17,7 @@ function credit(item) {
   const links = [];
   if (item.kind === 'cases') {
     links.push(link(item.url, '原帖'), link(item.preview, '原封面'), ...item.repo.split('、').map(repo));
+    if (item.coverHd) links.push(link(item.coverHd[0], '大图封面'));
   } else {
     links.push(link(item.url, item.repo || '来源'));
     if (item.page && item.page !== item.url) links.push(link(item.page, '模板页'));

@@ -1,60 +1,17 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="xuan">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>老坛藏图录 · 素材库</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../assets/atlas.css">
-  <link rel="stylesheet" href="./library.css">
-  <link rel="stylesheet" href="../assets/detail.css">
+  <title>老坛藏图录</title>
+  <script>
+    // 保留所有旧查询参数，只替换路径，后退时不会再经过中转页。
+    const next = new URL('../', location.href);
+    next.search = location.search;
+    if (!next.searchParams.has('q')) next.hash = 'results';
+    location.replace(next);
+  </script>
 </head>
-<body>
-  <header class="topbar" data-page="library"><script src="../assets/navigation.js"></script></header>
-  <main class="page-shell">
-    <div class="heading" id="heading">
-      <h1>老坛藏图录 <span>·</span> 素材库</h1>
-      <p id="overview"></p>
-    </div>
-    <div class="word-row">
-      <strong>说不清想要什么？先挑一个词</strong>
-      <div class="word-list" id="wordList"></div>
-    </div>
-    <section id="guide" aria-labelledby="guideTitle" hidden></section>
-    <section id="results" aria-label="浏览素材">
-      <div class="tools">
-        <nav id="kindSeg" class="h-scroll" aria-label="素材分类"></nav>
-        <div class="filters">
-          <select id="category" aria-label="细分分类" hidden></select>
-          <select id="filterMode" aria-label="按内容筛选">
-            <option value="all">全部条目</option>
-            <option value="video_only">本地样片</option>
-            <option value="prompt_only">可复制提示词</option>
-            <option value="open_lic">明确开源</option>
-          </select>
-          <div id="density" role="group" aria-label="画面大小">
-            <button type="button" data-density="thumb" aria-label="缩略图" title="缩略图">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="4" height="4" rx="0.8"/><rect x="1" y="7" width="4" height="4" rx="0.8"/><rect x="1" y="13" width="4" height="4" rx="0.8"/><rect x="1" y="19" width="4" height="4" rx="0.8"/><rect x="7" y="1" width="4" height="4" rx="0.8"/><rect x="7" y="7" width="4" height="4" rx="0.8"/><rect x="7" y="13" width="4" height="4" rx="0.8"/><rect x="7" y="19" width="4" height="4" rx="0.8"/><rect x="13" y="1" width="4" height="4" rx="0.8"/><rect x="13" y="7" width="4" height="4" rx="0.8"/><rect x="13" y="13" width="4" height="4" rx="0.8"/><rect x="13" y="19" width="4" height="4" rx="0.8"/><rect x="19" y="1" width="4" height="4" rx="0.8"/><rect x="19" y="7" width="4" height="4" rx="0.8"/><rect x="19" y="13" width="4" height="4" rx="0.8"/><rect x="19" y="19" width="4" height="4" rx="0.8"/></svg><span>缩略图</span>
-            </button>
-            <button type="button" data-density="compact" aria-label="标准" title="标准">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="0.8"/><rect x="1" y="9" width="6" height="6" rx="0.8"/><rect x="1" y="17" width="6" height="6" rx="0.8"/><rect x="9" y="1" width="6" height="6" rx="0.8"/><rect x="9" y="9" width="6" height="6" rx="0.8"/><rect x="9" y="17" width="6" height="6" rx="0.8"/><rect x="17" y="1" width="6" height="6" rx="0.8"/><rect x="17" y="9" width="6" height="6" rx="0.8"/><rect x="17" y="17" width="6" height="6" rx="0.8"/></svg><span>标准</span>
-            </button>
-            <button type="button" data-density="large" aria-label="大图" title="大图">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="0.8"/><rect x="1" y="13" width="10" height="10" rx="0.8"/><rect x="13" y="1" width="10" height="10" rx="0.8"/><rect x="13" y="13" width="10" height="10" rx="0.8"/></svg><span>大图</span>
-            </button>
-          </div>
-        </div>
-      </div>
-      <div class="result-info" id="statTxt" role="status"></div>
-      <div class="grid" id="grid"><p class="empty">正在翻开素材库…</p></div>
-      <nav id="pager" aria-label="翻页"></nav>
-    </section>
-    <footer id="credits" class="site-foot">
-      <span>收录自 <a href="https://github.com/zinan92/park-studio" target="_blank" rel="noopener">Park Studio</a> 与上游项目</span>
-      <a href="../credits.html">致谢与许可 ↗</a>
-    </footer>
-  </main>
-  <dialog id="modalBox" aria-labelledby="modalTitle"></dialog>
-  <script type="module" src="./library.js"></script>
-</body>
+<body><a href="../#results">打开老坛藏图录</a></body>
 </html>

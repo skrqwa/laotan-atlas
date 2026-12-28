@@ -57,6 +57,32 @@ function sources(item) {
   return `<div class="sources">${parts.join('　')}<br>许可 · ${esc(item.lic || '未注明许可')}</div>`;
 }
 
+function topicField(state) {
+  return `<label for="topicIn">你要做的内容</label>
+    <input type="text" id="topicIn" value="${esc(state.topic)}" autocomplete="off" placeholder="比如，一家开在山里的咖啡店">`;
+}
+
+function bindTopic(state, updatePrompt) {
+  const input = box.querySelector('#topicIn');
+  if (!input) return;
+  input.onfocus = () => {
+    // 主题变短时，避免提示词少了一行导致弹窗和复制按钮跟着跳动。
+    const content = box.querySelector('.detail-content');
+    content.style.setProperty('--reading-height', content.clientHeight + 'px');
+  };
+  input.oninput = () => { state.topic = input.value; updatePrompt(); };
+}
+
+function present(id, init) {
+  box.querySelector('#closeModal').onclick = () => box.close();
+  box.showModal();
+  init();
+  showDetail(box);
+  const url = new URL(location.href);
+  url.searchParams.set('item', id);
+  history.replaceState(history.state, '', url);
+}
+
 export function openDetail(item, state, trigger) {
   opener = trigger;
   const multi = item.variants?.length > 1;
@@ -83,8 +109,7 @@ export function openDetail(item, state, trigger) {
       </div>
       <div class="writing">
         ${item.prompt ? `
-          ${hasSlot ? `<label for="topicIn">你要做的内容</label>
-          <input type="text" id="topicIn" value="${esc(state.topic)}" autocomplete="off" placeholder="比如，一家开在山里的咖啡店">` : ''}
+          ${hasSlot ? topicField(state) : ''}
           <h3>${label}</h3>
           <div class="prompt" id="promptText" tabindex="0" aria-label="${label}"></div>` :
           `<h3>关于这条案例</h3>
@@ -101,7 +126,6 @@ export function openDetail(item, state, trigger) {
 
   const copy = box.querySelector('#modalCopy');
   const output = box.querySelector('#promptText');
-  const input = box.querySelector('#topicIn');
   const buttons = box.querySelectorAll('[data-variant]');
   function updatePrompt() {
     if (!copy) return;
@@ -120,24 +144,19 @@ export function openDetail(item, state, trigger) {
     const current = item.variants[i];
     box.querySelector('#variantDesc').textContent = current.desc;
     const video = box.querySelector('video');
-    if (video.src !== current.video) {
+    if (video.getAttribute('src') !== current.video) {
       video.pause();
-      video.poster = current.preview;
-      video.src = current.video;
+      video.parentElement.innerHTML = preview({...item, ...current}, true);
       showDetail(box);
     }
     updatePrompt();
   }
   buttons.forEach((b, i) => b.onclick = () => select(i));
-  if (input) input.oninput = () => { state.topic = input.value; updatePrompt(); };
-  box.querySelector('#closeModal').onclick = () => box.close();
-  box.showModal();
-  if (multi) select(item.initialVariant || 0);
-  else updatePrompt();
-  showDetail(box);
-  const url = new URL(location.href);
-  url.searchParams.set('item', item.id);
-  history.replaceState(null, '', url);
+  bindTopic(state, updatePrompt);
+  present(item.id, () => {
+    if (multi) select(item.initialVariant || 0);
+    else updatePrompt();
+  });
 }
 
 box.addEventListener('click', e => {
@@ -149,15 +168,15 @@ box.addEventListener('close', () => {
   opener?.focus({preventScroll: true});
   const url = new URL(location.href);
   url.searchParams.delete('item');
-  history.replaceState(null, '', url);
+  history.replaceState(history.state, '', url);
 });
 
 
 // 藏品和素材共用同一个原生弹窗。完整手记、来源和指令只在打开时创建。
-export function openFolio(entry, media, trigger) {
+export function openFolio(entry, media, trigger, state) {
   opener = trigger;
   const links = entry.links || [];
-  const direct = entry.url || links[0]?.url || './park-studio/?item=' + encodeURIComponent(entry.sample);
+  const direct = entry.url || links[0]?.url || './?item=' + encodeURIComponent(entry.sample);
   const sample = media.sample;
   const samplePage = sample?.page && sample.page !== sample.url ? '　' + link(sample.page, '模板页') : '';
   const info = sample ? `<br>样片　${link(sample.url, sample.name)}${samplePage} · ${esc(sample.repo)} · ${esc(sample.lic)}` : '';
@@ -182,6 +201,7 @@ export function openFolio(entry, media, trigger) {
         ${entry.usage ? '<p>' + esc(entry.usage) + '</p>' : ''}
         ${entry.why ? '<p>' + esc(entry.why) + '</p>' : ''}
         ${entry.steps ? '<ul>' + entry.steps.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : ''}
+        ${entry.prompt.includes(placeholder) ? topicField(state) : ''}
         <h3>可复制指令</h3>
         <div id="promptText" class="prompt" tabindex="0">${esc(entry.prompt)}</div>
       </div>
@@ -192,8 +212,13 @@ export function openFolio(entry, media, trigger) {
     </div>
   </div>`;
   const copy = box.querySelector('#modalCopy');
-  copy.onclick = () => copyText(copy, entry.prompt);
-  box.querySelector('#closeModal').onclick = () => box.close();
-  box.showModal();
-  showDetail(box);
+  const output = box.querySelector('#promptText');
+  function updateInstruction() {
+    resetFeedback(copy);
+    const topic = state.topic.trim() || placeholder;
+    output.innerHTML = entry.prompt.split(placeholder).map(esc).join('<mark>' + esc(topic) + '</mark>');
+    copy.onclick = () => copyText(copy, output.textContent);
+  }
+  bindTopic(state, updateInstruction);
+  present(entry.id, updateInstruction);
 }
