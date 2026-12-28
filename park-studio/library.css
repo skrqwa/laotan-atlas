@@ -110,6 +110,12 @@ small { color: var(--ink-2); font-size: 13px; text-overflow: ellipsis; overflow:
   padding: 6px 11px; font-size: 14px; color: var(--ink-2); min-width: 38px;
 }
 #density button:focus-visible { outline-offset: -3px; }
+#stillToggle {
+  padding: 6px 11px; font-size: 14px; color: var(--ink-2); white-space: nowrap; flex-shrink: 0;
+  border: 1px solid var(--border-soft); border-radius: 5px; background: var(--bg-card);
+}
+#stillToggle[hidden] { display: none; }
+#stillToggle:hover { color: var(--cinnabar); background: var(--cinnabar-soft); }
 #density button + button { border-left: 1px solid var(--border-hair); }
 #density button:hover, #density [aria-pressed=true] { color: var(--cinnabar); background: var(--cinnabar-soft); }
 #density [aria-pressed=true] { font-weight: 600; }

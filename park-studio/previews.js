@@ -1,7 +1,26 @@
 import { esc } from './catalog.js';
 import { enterCase, leaveCase, updateCases } from './case-previews.js';
 
+// 素材本身就是会动的画面，默认都播。系统关了动画效果的人，多给一个暂停按钮，选择会记住。
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let still = false;
+try { still = localStorage.getItem('laotan_atlas_still') === '1'; } catch { /* 禁用存储时照常播放。 */ }
+const stopped = () => reduced.matches && still;
+const stillButton = document.createElement('button');
+stillButton.type = 'button';
+stillButton.id = 'stillToggle';
+document.getElementById('density')?.before(stillButton);
+function labelStill() {
+  stillButton.hidden = !reduced.matches;
+  stillButton.textContent = still ? '播放动态' : '暂停动态';
+}
+labelStill();
+stillButton.addEventListener('click', () => {
+  still = !still;
+  try { localStorage.setItem('laotan_atlas_still', still ? '1' : '0'); } catch { /* 只在这次浏览里生效。 */ }
+  labelStill();
+  update();
+});
 const asset = path => new URL('./static/' + path, import.meta.url).href;
 let sizes;
 export const sizesReady = fetch(new URL('./catalog/preview-sizes.json', import.meta.url))
@@ -162,7 +181,7 @@ let pendingStart;
 function update() {
   cancelAnimationFrame(pendingStart);
   const queue = [];
-  const pause = document.hidden || reduced.matches;
+  const pause = document.hidden || stopped();
   if (pause) detail?.querySelector('video')?.pause();
   const freeze = pause || detail || fast;
   // 高分屏一屏可见上百路解码器。慢滚时隔列保留动态，其他画面停在当前帧。
@@ -276,9 +295,9 @@ export function showDetail(dialog) {
   if (!detail) return;
   loadCover(dialog.querySelector('.media'));
   const video = detail.querySelector('video');
-  if (video && !reduced.matches && !document.hidden) play(video);
+  if (video && !stopped() && !document.hidden) play(video);
 }
 
 document.addEventListener('visibilitychange', update);
-reduced.addEventListener('change', update);
+reduced.addEventListener('change', () => { labelStill(); update(); });
 window.addEventListener('pageshow', update);
