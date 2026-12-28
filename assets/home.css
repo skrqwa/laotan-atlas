@@ -25,7 +25,6 @@
 }
 
 .hero-left {
-  container-type: inline-size;
   position: relative;
   z-index: 2;
   padding: 24px 12px 24px 38px;
@@ -53,14 +52,12 @@
 .hero-title {
   margin: 0 0 10px;
   font-family: var(--font-serif);
-  /* 长标题按左栏实际可用宽度缩排，保留纸雕画幅和原有字号上限。 */
-  font-size: min(7.25cqi, clamp(30px, 3.1vw, 48px));
+  font-size: clamp(30px, 3.1vw, 48px);
   font-weight: 700;
   line-height: 1.24;
   letter-spacing: 0.04em;
   color: var(--ink-1);
 }
-.hero-title :is(span, em) { white-space: nowrap; }
 .hero-title em {
   font-style: normal;
   color: var(--cinnabar);
@@ -170,7 +167,7 @@
   .hero-scroll { grid-template-columns: 1fr; margin-bottom: 10px; border-radius: 15px; }
   .hero-left { padding: 21px 18px 0; }
   .hero-kicker { margin-bottom: 9px; font-size: 11px; }
-  .hero-title { font-size: min(7.25cqi, 36px); line-height: 1.32; margin-bottom: 10px; }
+  .hero-title { font-size: clamp(27px, 7.5vw, 36px); line-height: 1.32; margin-bottom: 10px; }
   .hero-desc { font-size: clamp(13px, 3.8vw, 16px); line-height: 1.75; margin-bottom: 14px; }
   .hero-ledger { padding-top: 10px; }
   .hero-ledger > :is(a, .motion-total) { font-size: clamp(10px, 3vw, 14px); gap: 4px; }
