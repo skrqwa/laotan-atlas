@@ -1,5 +1,7 @@
 // 案例的地址只在首次看到案例时才读取。播放器不参与本地视频的预加载队列。
-const MAX_PLAYING = 24;
+// 滚动时只放中间 24 路。停下来看的时候逐步加到 72 路，帧率吃紧就退回去。
+const BUSY = 24, CALM = 72, STEP = 8;
+let limit = BUSY, strain = 0, ramp, hovered;
 const visible = new Map();
 const active = new Map();
 const unavailable = new Set();
@@ -82,6 +84,34 @@ function start(cell, id) {
   video.play().catch(fail);
 }
 
+function settle(delay = 250) {
+  clearTimeout(ramp);
+  if (frozen || moving || navigator.connection?.saveData) return;
+  ramp = setTimeout(() => {
+    let n = 0, first;
+    requestAnimationFrame(function tick(t) {
+      first ??= t;
+      if (frozen || moving) return;
+      if (++n <= 20) return requestAnimationFrame(tick);
+      const gap = (t - first) / 20;
+      // 新开的都出了画，才继续加。
+      const ready = [...active.values()].filter(x => x.video.classList.contains('ready')).length;
+      if (gap > 24) {
+        // 可能只是正在加载，歇一会儿再试。连着四次都吃力，就停在这一档。
+        limit = Math.max(BUSY, limit - STEP);
+        schedule();
+        if (++strain < 4) settle(1500);
+        return;
+      }
+      if (connected && limit < CALM && ready >= active.size - 4 && active.size >= limit) {
+        limit = Math.min(CALM, limit + STEP);
+        schedule();
+      }
+      if (limit < CALM && visible.size > limit) settle();
+    });
+  }, delay);
+}
+
 function reconcile() {
   frame = 0;
   if (frozen || !navigator.onLine || !visible.size) return;
@@ -98,12 +128,12 @@ function reconcile() {
     if (!index[id] || unavailable.has(id)) continue;
     const b = cell.getBoundingClientRect();
     if (!b.width || b.bottom <= top || b.top >= innerHeight) continue;
-    const dist = (b.left + b.width / 2 - centerX) ** 2 + (b.top + b.height / 2 - centerY) ** 2;
+    const dist = cell === hovered ? -1 : (b.left + b.width / 2 - centerX) ** 2 + (b.top + b.height / 2 - centerY) ** 2;
     ranked.push({cell, id, dist});
   }
   ranked.sort((a, b) => a.dist - b.dist);
   // 先回收再分批起播。慢滚保持中心区域播放，快速掠过时由外层切回封面。
-  const best = ranked.slice(0, MAX_PLAYING);
+  const best = ranked.slice(0, limit);
   const keep = new Set(best.map(x => x.cell));
   for (const [cell, {video}] of active) {
     if (!keep.has(cell)) release(cell);
@@ -131,12 +161,27 @@ export function leaveCase(cell) {
 export function updateCases(pause, scrolling, inset, scrollFrame) {
   paintFrame = scrollFrame;
   frozen = !!pause;
+  if (scrolling || frozen) {
+    limit = BUSY;
+    strain = 0;
+  }
   moving = scrolling;
   top = inset;
   if (frozen || !navigator.onLine) {
     for (const cell of active.keys()) release(cell);
-  } else schedule();
+  } else {
+    schedule();
+    settle();
+  }
 }
+
+// 指到哪张，哪张一定在动。
+addEventListener('pointerover', e => {
+  const cell = e.target.closest?.('a[data-case]');
+  if (cell === hovered) return;
+  hovered = visible.has(cell) ? cell : null;
+  if (hovered && !active.has(hovered)) schedule();
+}, {passive: true});
 
 addEventListener('offline', () => {
   for (const cell of active.keys()) release(cell);
