@@ -17,7 +17,8 @@ function cleanPrompt(text) {
 
 function local(x, kind, dir) {
   const base = file('static/' + dir + '/' + encodeURIComponent(x.id));
-  const prompt = cleanPrompt(x.prompt);
+  // 上游用 FE-013 这类内部编号指代风格，AI 认不出，换成风格名
+  const prompt = cleanPrompt(x.prompt).replace(/^风格\s*[:：]\s*[A-Z]{1,4}-?\d+/, () => '风格：' + x.name);
   return {
     ...x, kind, preview: base + '.webp', video: kind === 'image' ? '' : base + '.mp4',
     cat: x.cat || x.use || x.group, fit: x.fit || x.how, url: x.url || repoUrl(x.repo),
