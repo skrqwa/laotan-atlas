@@ -48,11 +48,28 @@ export function promptFor(item, variant = 0) {
   return item.prompt + '\n本次选用 ' + v.key + '：' + v.desc;
 }
 
+// 部分原帖以账号作占位标题，墙面改用对应原帖所描述的作品，原始作者仍放在详情中。
+const caseNames = {
+  '2108716642540691517': '雾中的金门大桥',
+  '2108709764817408244': '可交互的相机镜头',
+  '2108550549532483865': '拆开涡扇发动机',
+  '2107985027254378670': '三维心脏模型',
+  '2106447666519384517': '一镜走过未来三十年',
+  '2105833401127157886': '果冻骰子',
+  '2110391303842488804': '随鼓点变化的品牌字效',
+  '2104905279515320796': '产品发布短片',
+  '2105231699407986785': '代码编辑工具宣传片'
+};
+
 function videoCase(x) {
+  const title = x.title || x.en;
+  const prefix = title.split('：', 1)[0].toLowerCase();
+  const signed = title.includes('：') && [x.author, x.author_name].some(a => a?.toLowerCase() === prefix);
+  const name = caseNames[x.id] || (signed ? title.slice(title.indexOf('：') + 1) : title);
   // partial 和 brief 含发帖感想、工具名等，保留节选供查阅，不当成提示词。
   const original = x.prompt_kind === 'original' && cleanPrompt(x.prompt);
   return {
-    id: x.id, kind: 'cases', cat: x.cat, name: x.title || x.en, en: x.en, sum: x.sum || x.sum_en,
+    id: x.id, kind: 'cases', cat: x.cat, name, originalName: title, en: x.en, sum: x.sum || x.sum_en,
     url: x.post, preview: x.cover, repo: x.via.join('、'), lic: '外链案例（无统一授权）',
     author: x.author, by: [x.author_name || x.author, x.model, x.secs && x.secs + 's'].filter(Boolean).join(' · '),
     excerpt: original ? '' : x.prompt,
@@ -84,8 +101,10 @@ export async function loadCatalog() {
   for (const [id, percent] of Object.entries(picks.focusY)) {
     if (byId.has(id)) byId.get(id).focusY = percent;
   }
-  const featured = picks.featured.map(id => byId.get(id));
-  const all = [...new Set([...featured, ...items])];
+  // 稳定排序让动态样片先出现，同时保持策划好的组内次序。
+  const videosFirst = (a, b) => Number(!!b.video) - Number(!!a.video);
+  const featured = picks.featured.map(id => byId.get(id)).sort(videosFirst);
+  const all = [...new Set([...featured, ...items])].sort(videosFirst);
   return {
     groups: {featured, image, motion, video, cases: examples, all}, byId, words,
     strip: picks.strip.map(id => byId.get(id)), prompts: all.filter(item => item.prompt).length

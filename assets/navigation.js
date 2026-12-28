@@ -15,7 +15,7 @@
         </span>
       </a>
       <nav class="site-nav" aria-label="主导航">
-        <a href="${home}" ${library ? '' : 'aria-current="page"'}>首页</a>
+        <a href="${home}" ${header.dataset.page === 'home' ? 'aria-current="page"' : ''}>首页</a>
         <a href="${catalog}" ${library ? 'aria-current="page"' : ''}>素材库</a>
         <a href="https://skrqwa.github.io/video-style-kit-community/" target="_blank" rel="noopener noreferrer">动效工作台<span aria-hidden="true"> ↗</span></a>
       </nav>

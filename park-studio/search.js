@@ -39,8 +39,8 @@ for (const [word, group] of Object.entries(synonyms)) {
 
 export function prepareSearch(items) {
   for (const it of items) {
-    it.title = normalize([it.name, it.en, it.cat].join(' '));
-    it.keywords = normalize([it.sum, it.repo, it.by, it.fit, it.group, it.id, it.use, it.author,
+    it.title = normalize([it.name, it.en?.includes('@') ? '' : it.en, it.cat].join(' '));
+    it.keywords = normalize([it.sum, it.fit, it.group, it.id, it.use,
       ...(it.variants || []).map(v => v.key + ' ' + v.desc)].join(' '));
   }
 }

@@ -7,13 +7,14 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../assets/atlas.css">
   <link rel="stylesheet" href="./library.css">
+  <link rel="stylesheet" href="../assets/detail.css">
 </head>
 <body>
   <header class="topbar" data-page="library"><script src="../assets/navigation.js"></script></header>
   <main class="page-shell">
     <div class="heading" id="heading">
       <h1>老坛藏图录 <span>·</span> 素材库</h1>
-      <p>收录自 <a href="https://github.com/zinan92/park-studio" target="_blank" rel="noopener">Park Studio</a> 与<a href="#credits">上游项目</a>　<span id="overview"></span></p>
+      <p id="overview"></p>
     </div>
     <div class="word-row">
       <strong>说不清想要什么？先挑一个词</strong>
@@ -31,31 +32,26 @@
             <option value="prompt_only">可复制提示词</option>
             <option value="open_lic">明确开源</option>
           </select>
-          <select id="density" aria-label="画面大小">
-            <option value="large">大图</option>
-            <option value="compact" selected>标准</option>
-            <option value="ultra">紧凑</option>
-          </select>
+          <div id="density" role="group" aria-label="画面大小">
+            <button type="button" data-density="thumb" aria-label="缩略图" title="缩略图">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="4" height="4" rx="0.8"/><rect x="1" y="7" width="4" height="4" rx="0.8"/><rect x="1" y="13" width="4" height="4" rx="0.8"/><rect x="1" y="19" width="4" height="4" rx="0.8"/><rect x="7" y="1" width="4" height="4" rx="0.8"/><rect x="7" y="7" width="4" height="4" rx="0.8"/><rect x="7" y="13" width="4" height="4" rx="0.8"/><rect x="7" y="19" width="4" height="4" rx="0.8"/><rect x="13" y="1" width="4" height="4" rx="0.8"/><rect x="13" y="7" width="4" height="4" rx="0.8"/><rect x="13" y="13" width="4" height="4" rx="0.8"/><rect x="13" y="19" width="4" height="4" rx="0.8"/><rect x="19" y="1" width="4" height="4" rx="0.8"/><rect x="19" y="7" width="4" height="4" rx="0.8"/><rect x="19" y="13" width="4" height="4" rx="0.8"/><rect x="19" y="19" width="4" height="4" rx="0.8"/></svg><span>缩略图</span>
+            </button>
+            <button type="button" data-density="compact" aria-label="标准" title="标准">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="0.8"/><rect x="1" y="9" width="6" height="6" rx="0.8"/><rect x="1" y="17" width="6" height="6" rx="0.8"/><rect x="9" y="1" width="6" height="6" rx="0.8"/><rect x="9" y="9" width="6" height="6" rx="0.8"/><rect x="9" y="17" width="6" height="6" rx="0.8"/><rect x="17" y="1" width="6" height="6" rx="0.8"/><rect x="17" y="9" width="6" height="6" rx="0.8"/><rect x="17" y="17" width="6" height="6" rx="0.8"/></svg><span>标准</span>
+            </button>
+            <button type="button" data-density="large" aria-label="大图" title="大图">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="10" height="10" rx="0.8"/><rect x="1" y="13" width="10" height="10" rx="0.8"/><rect x="13" y="1" width="10" height="10" rx="0.8"/><rect x="13" y="13" width="10" height="10" rx="0.8"/></svg><span>大图</span>
+            </button>
+          </div>
         </div>
       </div>
       <div class="result-info" id="statTxt" role="status"></div>
       <div class="grid" id="grid"><p class="empty">正在翻开素材库…</p></div>
       <nav id="pager" aria-label="翻页"></nav>
     </section>
-    <footer id="credits">
-      <p>数据与样片整理自 <a href="https://github.com/zinan92/park-studio" target="_blank" rel="noopener">zinan92/park-studio</a>
-        （<a href="./LICENSE-PARK-STUDIO.txt">MIT</a>） · <a href="https://xuanti.park-ai-intel.com/demo/" target="_blank" rel="noopener">Park Studio 官网演示 ↗</a></p>
-      <p>图片风格　<a href="https://github.com/yang0/handraw-style">yang0/handraw-style</a>（MIT，须署名） ·
-        <a href="https://github.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts">EvoLinkAI/awesome-gpt-image-2-API-and-Prompts</a>（CC0-1.0）</p>
-      <p>动效与运镜　<a href="https://github.com/Vincentwei1021/video-shotcraft">Vincentwei1021/video-shotcraft</a>（<a href="./static/motion/LICENSE">Apache-2.0</a>） ·
-        <a href="https://github.com/gongnyang/awesome-ai-motion">gongnyang/awesome-ai-motion</a>（MIT，见仓库 LICENSE） ·
-        <a href="https://github.com/Vincentwei1021/mg-styles-15">Vincentwei1021/mg-styles-15</a>（MIT） ·
-        <a href="https://github.com/alchaincyf/huashu-art-motion">alchaincyf/huashu-art-motion</a>（MIT）</p>
-      <p>视频模板　<a href="https://github.com/lemomo-ai/lemo-opuscar">lemomo-ai/lemo-opuscar</a>（MIT · CC BY 4.0） ·
-        <a href="https://motiongit.com/">MotionGit</a> / <a href="https://github.com/motiontemplates">motiontemplates</a>（部分仓库未公开或未注明许可，逐条见详情）</p>
-      <p>案例索引　<a href="https://github.com/guanmo-ai/awesome-ai-motion">guanmo-ai/awesome-ai-motion</a> ·
-        <a href="https://github.com/yihui-dev/awesome-opus5-5-videos">yihui-dev/awesome-opus5-5-videos</a>（原帖无统一授权）</p>
-      <p>模板提示词由老坛藏图录依据样片整理。使用素材前请核对来源、署名要求和具体许可。　<a href="../">返回首页 ↑</a></p>
+    <footer id="credits" class="site-foot">
+      <span>收录自 <a href="https://github.com/zinan92/park-studio" target="_blank" rel="noopener">Park Studio</a> 与上游项目</span>
+      <a href="../credits.html">致谢与许可 ↗</a>
     </footer>
   </main>
   <dialog id="modalBox" aria-labelledby="modalTitle"></dialog>

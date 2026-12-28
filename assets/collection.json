@@ -1,0 +1,1598 @@
+{
+  "groups": [
+    "全部",
+    "逛灵感",
+    "网页交互",
+    "动效与运镜",
+    "画风",
+    "配色字体",
+    "做视频的工具",
+    "声音和素材",
+    "方法"
+  ],
+  "items": [
+    {
+      "id": "michael-kolesidis",
+      "group": "网页交互",
+      "name": "会回应的小黄鸭",
+      "line": "给点击设计动作和声音",
+      "source": "Michael Kolesidis · 3D 小黄鸭声音反馈",
+      "via": [
+        "斯乌苏（AI版）"
+      ],
+      "url": "https://michaelkolesidis.com/",
+      "links": [],
+      "summary": "前端工程师 Michael Kolesidis 的个人趣味粗野主义（Frivobrutalist）作品集：致敬程序员“小黄鸭调试法”，中央一只 Three.js 3D 橡胶小黄鸭会随光标转动张望，每次点击都会触发清脆音效与按压回弹。",
+      "usage": "做个人主页、独立开发者介绍页或创意彩蛋模块时，用「1 个有记忆点的 3D 吉祥物 + 微音效反馈」把陌生访客瞬间变成粉丝。",
+      "why": "绝大多数网页都是“静音”的，恰到好处的一声轻快拟音 + Q 弹视觉反馈，加上黑边硬框拼贴风排版，让个人辨识度直接拉满。",
+      "steps": [
+        "打开声音后移动光标并连续点击 3D 小黄鸭，体会视觉挤压形变与 Web Audio 拟音毫秒级同步带来的爽感。",
+        "观察页面外框的 90 年代贴纸排版、跑马灯顶条与现代极净留白蓝底的趣味混搭。"
+      ],
+      "prompt": "复刻 Michael Kolesidis 的趣味互动与声音反馈个人站：采用粗黑描边模块网格 + 清爽天蓝主画布 + 顶部细跑马灯条；中央用 Three.js 放置一个跟随光标朝向的 3D 主题吉祥物，点击时通过 Web Audio API 触发清脆轻快音效并伴随弹性挤压回弹动画，默认提供清晰音效开关。",
+      "keywords": "3D 小黄鸭",
+      "recording": true
+    },
+    {
+      "id": "huashu-art-motion",
+      "group": "画风",
+      "name": "会动的绘画",
+      "line": "选笔触和知识解说的节奏",
+      "source": "huashu-art-motion · 35种艺术画风×9种解说语法",
+      "via": [
+        "秋实KL",
+        "老萨 OpenVibe"
+      ],
+      "url": "https://github.com/alchaincyf/huashu-art-motion",
+      "links": [],
+      "summary": "涵盖岩画、浮世绘、梵高、水墨到扁平插画 35 种艺术画风，更珍贵的是总结出 9 种知识解说视觉语法与成片审片门禁。",
+      "usage": "做硬核科普、历史演进或概念长卷时，翻它的「9 种解说语法」摆脱呆板信息卡。",
+      "why": "比画风更值钱的是“怎么用视觉结构讲清因果/拆解/对比”的 9 套语法，及 480px 小屏可读性检验思路。",
+      "steps": [
+        "打开 README 与 SKILL.md，重点看「9 种解说语法」与参考片脚本结构。",
+        "遇抽象概念讲不清时，从这 9 种语法里挑一种物理隐喻替代纯文字罗列。"
+      ],
+      "prompt": "用 huashu-art-motion 的「9 种解说语法」思路重构这段科普口播：不要用圆角文字卡片，请给出 3 种不同的视觉隐喻方案。",
+      "sample": "hs-monet",
+      "keywords": "huashu-art-motion"
+    },
+    {
+      "id": "unifiers-of-japan",
+      "group": "网页交互",
+      "name": "人物变身海报",
+      "line": "用滚动接起造型的变化",
+      "source": "Unifiers of Japan · 悬停与滚动变身切换",
+      "via": [
+        "斯乌苏（AI版）"
+      ],
+      "url": "https://unifiersofjapan.framer.website/",
+      "links": [],
+      "summary": "Framer 打造的高对比度红黑海报风历史人物站（织田信长等日本战国三英杰）：下滑时居中肖像平滑变形为穿戴盔甲的武士形态，底部人物卡支持悬停即时丝滑切换状态与主题色块。",
+      "usage": "做人物专栏、多角色对比、版本演进或故事章节首屏时，极适合借鉴「巨幅海报字 + 居中矢量肖像滚动变形 + 底部卡片悬停切态」。",
+      "why": "证明了不靠重型 WebGL，仅凭极高对比度红黑配色、精准矢量分层与丝滑悬停切态，就能在首屏瞬间建立过目难忘的视觉冲击力。",
+      "steps": [
+        "慢慢上下滚动首屏，看织田信长脸部与头盔/盔甲图层如何按滚动进度同步位移与显现，同时背后巨幅标题错位退场。",
+        "将鼠标依次扫过底部人物导航卡，体会动效零卡顿的即时形态与色块切换节奏。"
+      ],
+      "prompt": "复刻 Unifiers of Japan 的悬停与滚动切换首屏：采用高对比度红黑海报构图与超大衬托字底，居中人物肖像随页面滚动通过 Framer Motion / GSAP 平滑变形为第二形态，背景巨幅标题错位退场并顺势带出资料卡；底部人物导航条支持鼠标悬停即时丝滑切换视觉状态与色板。",
+      "keywords": "Unifiers of Japan",
+      "recording": true
+    },
+    {
+      "id": "motionsites",
+      "group": "逛灵感",
+      "name": "动态网页灵感",
+      "line": "找能照着描述的页面动效",
+      "source": "MotionSites · 动效硬规格契约参考",
+      "via": [
+        "五大美学网站"
+      ],
+      "url": "https://motionsites.ai/",
+      "links": [],
+      "summary": "把抽象的“高级感”写成 AI 必须服从的硬工程规格书：精确锁死弹簧刚度/阻尼、错峰帧数、字距与边距。",
+      "usage": "专治“AI 自由发挥变廉价”，学习把主观审美翻译成可复现的物理常数。",
+      "why": "告诉 AI “要高级”没用；给它明确弹簧刚度、停稳时长与边距契约，画面立刻沉稳克制。",
+      "steps": [
+        "看案例中如何把一个微交互拆成弹簧物理常数、延迟错峰与缩放比例。",
+        "把最顺眼的节奏常数沉淀进自己的风格皮肤与母版预设里。"
+      ],
+      "prompt": "按 MotionSites 硬规格契约编写动效：显式锁死弹簧 stiffness/damping、错峰帧数与安全留白，禁止自行叠加装饰性动画。",
+      "keywords": "MotionSites",
+      "recording": true
+    },
+    {
+      "id": "ponpon-mania",
+      "group": "网页交互",
+      "name": "唱片封面轮播",
+      "line": "把作品集排成一圈唱片",
+      "source": "Ponpon Mania · 3D 立体唱片封面轮播",
+      "via": [
+        "斯乌苏（AI版）"
+      ],
+      "url": "https://ponpon-mania.com/",
+      "links": [],
+      "summary": "插画师 Justine Soulié 与创意开发者 Patrick Heng 打造的交互式 WebGL 手绘漫画站：各章节封面像黑胶唱片般在 3D 弧形空间排开，滑动浏览时当前焦点封面优雅转正放大，配合丝滑自定义 Shader 转场。",
+      "usage": "做多期专栏目录、播客/视频合集页、个人作品集选单时，用「立体唱片架 3D 弧形轮播」替代千篇一律的横向卡片滑动条。",
+      "why": "把选目录做成了“逛唱片店翻实体专辑封面”的仪式感，低饱和紫粉黄配色 + 立体透视倾角，高级且充满玩趣。",
+      "steps": [
+        "左右滑动章节列表，仔细看每个封面从侧倾 3D 视角转正、抬升放大的缓动曲线与景深层次。",
+        "点进某一章节观察漫画分镜如何像音乐播放器的曲目轨道一样组织切换。"
+      ],
+      "prompt": "复刻 Ponpon Mania 的 3D 立体唱片轮播导航：在柔和渐变画布中央横向排布作品/章节卡片，借助 Three.js 或 CSS 3D 透视让非激活卡片按距离呈现自然侧倾与缩放衰减；滚轮或拖拽切换时，中心焦点卡片带轻弹簧惯性优雅转正放大，点击后顺势展开详情页。",
+      "keywords": "Ponpon Mania",
+      "recording": true
+    },
+    {
+      "id": "shopify-editions-fall26",
+      "group": "网页交互",
+      "name": "立体更新地图",
+      "line": "用星图串起一批新功能",
+      "source": "Shopify Editions Fall '26 · 3D 透视空间地图",
+      "via": [
+        "斯乌苏（AI版）"
+      ],
+      "url": "https://www.shopify.com/editions/fall2026",
+      "links": [],
+      "summary": "Shopify 2026 秋季「Exponential / Agentic」版本发布页：点击左下角切换视图后，整个平面网页会瞬间折叠展开成一条深邃克莱因蓝 3D 透视高速公路，随滚轮向前穿行纵览 150+ 功能节点。",
+      "usage": "做功能全景更新日志、技术架构图谱、AI Agent 能力矩阵或知识库总览页时，用「2D 精读 ↔ 3D 空间鸟瞰」一键切换解决信息太多不好逛的痛点。",
+      "why": "它不是为了炫 3D 而 3D，而是把“150 项更新的平铺目录”变成了一张可俯瞰、可向前飞驰穿行的立体星图，空间记忆点极强。",
+      "steps": [
+        "点击页面左下角 3D 视角切换按钮，观察 2D 详情页过渡到 3D 透视斜面的丝滑相机俯仰变换。",
+        "在 3D 模式下滚动穿梭，研究其如何用清晰的坐标刻度线、发光连线与极简深蓝高对比度维持可读性。"
+      ],
+      "prompt": "复刻 Shopify Editions Fall '26 的 2D/3D 透视切换体验：页面默认展示清晰的模块化信息流，左下角放置视角切换器；点击后通过 CSS 3D 透视或 Three.js 相机倾角将平面展板展开为深蓝坐标星图空间，支持滚轮沿 Z 轴向前穿行并在悬停节点时高亮连线与卡片。",
+      "keywords": "Shopify Editions",
+      "recording": true
+    },
+    {
+      "id": "lemo-opuscar",
+      "group": "画风",
+      "name": "电影画风图册",
+      "line": "用同一段故事试不同画风",
+      "source": "lemo-opuscar · 99种纯代码电影画风图册",
+      "via": [
+        "秋实KL",
+        "一页枝鸥"
+      ],
+      "url": "https://github.com/lemomo-ai/lemo-opuscar",
+      "links": [],
+      "summary": "99 种纯代码电影画风百科（含中国水墨、档案灯箱、瑞士动态平面、版画等），每套配 STYLE.md 三层边界与纯代码短片。",
+      "usage": "当作灵感翻页书与高价值片头风格库，精学其「安全可改 / 改变气质 / 绝不可改本质」三层风格契约。",
+      "why": "单支耗时高不适合日常长口播，但它的风格定义颗粒度是全网教科书级参考。",
+      "steps": [
+        "浏览 README 里的 99 种画风列表，挑出 5 种与老坛东方/极简调性相合的画风。",
+        "精读 styles/_template/STYLE.md，学习如何用三层红线防 AI 改跑偏。"
+      ],
+      "prompt": "参考 lemo-opuscar 的 STYLE.md 三层边界结构，帮我沉淀一套新视觉皮肤（写清安全可改槽位、可微调参数、绝不可改的核心气质）。",
+      "sample": "lemo-cel-anime-80s",
+      "keywords": "lemo-opuscar"
+    },
+    {
+      "id": "radix-colors",
+      "group": "配色字体",
+      "name": "十二阶界面配色",
+      "line": "为背景、边线和文字选色",
+      "source": "Radix Colors · 12阶科学对比度色板",
+      "via": [
+        "五大美学网站"
+      ],
+      "url": "https://www.radix-ui.com/colors",
+      "links": [],
+      "summary": "基于 APCA 感知对比度的 12 阶语义色板，严格区分纸底、卡片、细线、印章实色、次字与墨黑主字。",
+      "usage": "自建东方暖纸或深墨皮肤时的防发灰神器，确保 480px 手机小屏下字迹清朗可读。",
+      "why": "低饱和配色最容易踩的坑是“字发灰看不清”或“边框发脏”。按 Radix 1–12 阶定对比度，既温润又清晰。",
+      "steps": [
+        "查阅 Understanding the Scale，记住 1–2 底色、3–5 卡片、6–8 细线、9–10 焦点实色、11–12 文字的层级。",
+        "参考 Sand 暖灰配合低饱和朱红/赭石/石青，避开刺眼荧光绿。"
+      ],
+      "prompt": "按 Radix Colors 12 阶语义对比度原则生成一套东方低饱和色板（宣纸暖底或澄泥墨底），确保 Step 11/12 文本清晰可读。",
+      "keywords": "Radix Colors 色板",
+      "recording": true
+    },
+    {
+      "id": "mana-yerba-mate",
+      "group": "网页交互",
+      "name": "随滚动翻转的饮料罐",
+      "line": "让产品转身时换一套配色",
+      "source": "MANA Yerba Mate · 3D 饮料罐翻转交互",
+      "via": [
+        "斯乌苏（AI版）"
+      ],
+      "url": "https://manayerbamate.com/",
+      "links": [],
+      "summary": "加拿大冷泡马黛茶品牌官网：页面滚动时居中的 3D 饮料罐跟随旋转，点击切换口味（如 Melon & Mint）时罐身弹性翻面，并同步切换周围手绘果蔬插画与整屏底色。",
+      "usage": "做产品展示页、硬件/工具单品发布页或视频开场 3D 主角展示时，直接借鉴「居中 3D 主体 + 滚动旋转 + 切态翻面联动背景」结构。",
+      "why": "把乏味的电商多图轮播改成了“实体物件在画布中央随手势翻转”的轻游戏体验，色彩明快却靠手绘插画和留白拉开了高级感。",
+      "steps": [
+        "分别测试「向下滚动」与「点击左右切换口味」，观察罐身旋转惯性与背景色/手绘贴纸退场进场的错峰时序。",
+        "记录其 Three.js / WebGL 材质打光方式：柔和高光 + 低反光罐身贴图，避免生硬金属刺眼反光。"
+      ],
+      "prompt": "复刻 MANA Yerba Mate 的 3D 产品翻转首屏：使用 Three.js + GSAP ScrollTrigger，居中放置随滚动平滑自转的 3D 产品主模型；底部提供主题/口味切换胶囊，切换时模型做带欠阻尼弹性回弹的 360° 翻面，同时联动整页底色与四周扁平插画的视差退入场。",
+      "keywords": "MANA Yerba Mate 3D",
+      "recording": true
+    },
+    {
+      "id": "superlocal-design",
+      "group": "网页交互",
+      "name": "几何缩放转场",
+      "line": "让一枚图形带出下一屏",
+      "source": "Superlocal (SPRLCL) · 几何缩放无痕转场",
+      "via": [
+        "斯乌苏（AI版）"
+      ],
+      "url": "https://www.superlocaldesign.com/",
+      "links": [],
+      "summary": "乌拉圭国际设计节官网（Reset Type Studio 操刀）：首屏以高冲击力蓝白橙放射太阳图形配合巨幅日期数字，向下滑动时中心图形无痕缩放铺满视口，顺势丝滑切入下一页暖白编辑风文字排版。",
+      "usage": "做活动官网、主题发布页、视频章节开场时，极适合用「强图形首屏 → 中心缩放穿镜 → 极简编辑排版页」完成视觉情绪落地。",
+      "why": "一动一静的节奏反差拿捏极准：前 2 秒靠几何与高对比撞色瞬间吸睛，缩放转场后立刻切到极致克制的编辑风留白排版让人安心读字。",
+      "steps": [
+        "缓慢向下滚动观察首屏蓝橙放射图形如何围绕中心文字持续放大直至充满全屏，无缝承接下一页暖米白底色。",
+        "细看下一页的字号比例、极简左上角缩写标识 `sprlcl` 与超大留白秩序。"
+      ],
+      "prompt": "复刻 Superlocal 的几何缩放无痕转场：首屏构建强辨识度几何放射图形与不对称巨幅日期/标题排版；用户向下滚动时，通过 GSAP ScrollTrigger 将中心几何视窗平滑对数放大至充满全屏，无缝过渡为暖米白底色、克制无衬线编排的编辑风正文页。",
+      "keywords": "Superlocal",
+      "recording": true
+    },
+    {
+      "id": "awwwards",
+      "group": "逛灵感",
+      "name": "全球获奖网页",
+      "line": "看工作室怎样做首屏",
+      "source": "Awwwards · 全球互动设计风向标",
+      "via": [
+        "五大美学网站"
+      ],
+      "url": "https://www.awwwards.com/",
+      "links": [],
+      "summary": "全球顶流设计工作室作品榜，重点看 Kinetic Typography（动效字体即主角）、可变字重演变与克制的物理惯性揭示。",
+      "usage": "刷「前 3 秒大字开场」与「章节转场」节奏，配合本机思源可变字体轴直接做出电影片头质感。",
+      "why": "知识类视频最缺“前 3 秒停手力”。只看 SOTD 获奖页首屏前 3 秒的文字进场方式，能瞬间拉开和普通 PPT 视频的代差。",
+      "steps": [
+        "打开 Sites of the Day，只看首屏前 3 秒的文字与图片揭示方式，不被复杂整站分散注意力。",
+        "观察大字如何用遮罩裁切（clip-path）、字距收放与弹簧落位进场，而非廉价慢淡入。",
+        "遇到惊艳节奏录 3 秒屏放入参考夹，拆成白模骨架复用。"
+      ],
+      "prompt": "参考 Awwwards 极简 Kinetic Typography 风格：大留白 + 巨幅宋体/黑体通过水平遮罩裁切与欠阻尼弹簧揭示，禁用透明度慢淡入与廉价发光。",
+      "keywords": "Awwwards",
+      "recording": true
+    },
+    {
+      "id": "mg-styles-15",
+      "group": "动效与运镜",
+      "name": "图形动画样片",
+      "line": "看图形怎样入场和变形",
+      "source": "mg-styles-15 · 15种 MG 动效风格与代码配乐",
+      "via": [
+        "秋实KL",
+        "老萨 OpenVibe"
+      ],
+      "url": "https://github.com/Vincentwei1021/mg-styles-15",
+      "links": [],
+      "summary": "15 种 10 秒 MG 动画样片（扁平矢量、单线稿、等轴测、赛璐珞手绘抖动、剪报拼贴等），开源完整 Prompt、源码与代码配乐。",
+      "usage": "做片头、转场、轻量概念动画时翻 prompts/ 看材质、线宽与抖动节拍公式。",
+      "why": "每支仅 10 秒且源码全开，拆起来极轻快，很适合给知识讲解点缀手绘线稿或拼贴过场。",
+      "steps": [
+        "直奔 prompts/ 目录，重点看 02-line-art、05-cel-boil 与 06-collage 的质感描述。",
+        "顺手翻一眼 lib/audio/README.md，了解如何用代码合成干净克制的节拍提示音。"
+      ],
+      "prompt": "借鉴 mg-styles-15 的单线稿/拼贴节奏，为这段 6 秒概念转场设计一个单主角、宣纸留白的紧凑过场。",
+      "sample": "mg-isometric",
+      "keywords": "mg-styles-15"
+    },
+    {
+      "id": "wildy-riftian",
+      "group": "网页交互",
+      "name": "重力挂件",
+      "line": "让拖动的物件自然回摆",
+      "source": "Wildy Riftian · 3D 挂件物理惯性拖拽",
+      "via": [
+        "斯乌苏（AI版）"
+      ],
+      "url": "https://www.wildyriftian.com/",
+      "links": [],
+      "summary": "跨学科视觉设计师 Wildy Riftian 个人作品集（Awwwards SOTD）：极简纯黑背景正中央垂挂着一串逼真的 3D 金属亚克力钥匙扣（对应 Branding / Editorial / Motion 作品分类），鼠标可直接抓着拉动，松手后带着物理惯性与阻尼晃回原位。",
+      "usage": "做个人作品集入口、导航菜单或实体潮玩/硬件展示页时，把乏味的文字导航栏变成「一串可把玩的 3D 物理挂件」。",
+      "why": "纯黑大留白把全部注意力锁定在中央这串质感拉满的 3D 钥匙扣上，金属挂环高光、半透明亚克力折射与弹性拖拽回摆一气呵成。",
+      "steps": [
+        "用鼠标直接按住不同形状的吊牌往各个方向拉扯后松手，感受弹簧约束、碰撞微颤与自然归位阻尼。",
+        "点击具体吊牌进入分类页，体会「主导航即互动艺术装置」的作品集构思方式。"
+      ],
+      "prompt": "复刻 Wildy Riftian 的 3D 悬挂物理拖拽导航：纯黑极简画布四周仅留极细导航与版权字样，正中央悬挂一组用金属环串联的 3D 亚克力/磨砂吊牌（每个吊牌对应一个作品分类）；用 Three.js + 弹簧物理约束实现光标直接抓取拖拽、松手带真实重力惯性与阻尼晃回，点击吊牌丝滑跳转对应作品集。",
+      "keywords": "3D 挂件 拖拽",
+      "recording": true
+    },
+    {
+      "id": "igma-portfolio",
+      "group": "网页交互",
+      "name": "列表悬停看图",
+      "line": "不离开目录就能挑作品",
+      "source": "Igor Mahr (igma.im) · 列表悬停插画预览",
+      "via": [
+        "斯乌苏（AI版）"
+      ],
+      "url": "https://igma.im/",
+      "links": [],
+      "summary": "设计师兼开发者 Igor Mahr 的极简个人站：项目列表采用极致干净的浅底细线表格（年份 / 项目名 / 角色标签），当鼠标悬停到任意一行时，对应的手绘感 3D 彩色立体插画贴纸会轻巧弹出浮动预览。",
+      "usage": "做项目归档清单、作品列表、文章目录或产品案例索引页时，既保留极高信息扫描效率，又用悬停弹出的高颜值预览彻底消除表格的沉闷感。",
+      "why": "在 10 个案例里落地成本最低、实用性最高——不需要重型全屏 WebGL，只靠干净表格节奏 + 悬停弹性浮出插画，立刻做出高级设计师品位。",
+      "steps": [
+        "鼠标从上到下依次扫过 Kryptex Pool、Quarks、Otskok 等列表行，留意插画弹出的弹簧曲线、微倾角度与多件元素错落排布。",
+        "对比「无悬停时的极致克制留白」与「悬停时的灵动惊喜」，学习克制与趣味的尺度平衡。"
+      ],
+      "prompt": "复刻 igma.im 的列表悬停插画预览交互：主体采用纯白极简细线列表（左等宽年份 + 中项目名称 + 右圆角胶囊标签），平时保持高扫描效率的清爽留白；鼠标悬停任意行时，该行背景轻染柔和淡色，同时在光标附近以欠阻尼弹簧动画弹出专属彩色立体插画/缩略图组并轻微跟随鼠标微偏转。",
+      "keywords": "列表 悬停",
+      "recording": true
+    },
+    {
+      "id": "kittenjam",
+      "group": "动效与运镜",
+      "name": "交互动效词典",
+      "line": "按控件查动作和触发方式",
+      "source": "KittenJam · 脱色结构化动效词典",
+      "via": [
+        "五大美学网站"
+      ],
+      "url": "https://kittenjam-motion-library.vercel.app/",
+      "links": [],
+      "summary": "按「9类元件 × 7类时机 × 9类情境」三维交叉索引，首创“脱色（Color-Agnostic）结构化动效提示词”——只讲动作机制不绑死颜色。",
+      "usage": "直接对标我们「白模骨架 × 任意皮肤解耦」思路，卡壳时按情境维度翻牌找动效解法。",
+      "why": "把颜色从动作中彻底剥离，同一个物理动效就能无缝穿进宣纸风、黑金风或杂志风而不串味。",
+      "steps": [
+        "按触发时机（Trigger）和使用情境（Scenario）筛选，看同一语义的克制微动解法。",
+        "精读其脱色 Prompt 结构：如何精准描述路径、遮罩与阻尼而不带颜色词。"
+      ],
+      "prompt": "输出一段脱色（Color-Agnostic）动效描述：仅定义物理位移、遮罩揭示时机、弹簧阻尼与读稳时长，不绑定任何具体颜色。",
+      "keywords": "KittenJam",
+      "recording": true
+    },
+    {
+      "id": "tryjuice",
+      "group": "逛灵感",
+      "name": "网页设计试验场",
+      "line": "比较同一需求的多种版式",
+      "source": "TryJuice · 反“审美坍缩”标杆站",
+      "via": [
+        "VibeLearning AI"
+      ],
+      "url": "https://tryjuice.ai/",
+      "links": [],
+      "summary": "VibeLearning AI 爆款拆解期主角：前 Anthropic 设计师打造的审美模型，专治大模型“蓝紫渐变 + 三卡片”均值坍缩。",
+      "usage": "体验极净暖白画廊 + 单一暖色重点强调 + 零多余装饰的现代数字审美基准。",
+      "why": "配合 VibeLearning AI 拆解片一起看，能彻底理解为什么单一连续暖白桌面比花哨转场高级十倍。",
+      "steps": [
+        "细看官网的字体粗细反差、超大呼吸留白与克制暖橙点缀比例。",
+        "对照我们已落地的 E01–E04 讲解母版，保持全片单一画廊空间的连贯感。"
+      ],
+      "prompt": "按 TryJuice × VibeLearning AI 连续画廊风格编排本段讲解：单一温润暖白桌面 + 右下角口播画中画 + 2×真实网页抓取荧光笔高亮。",
+      "keywords": "TryJuice",
+      "recording": true
+    },
+    {
+      "id": "xhs-zhibai",
+      "group": "画风",
+      "name": "东方纸本浮雕",
+      "line": "用纸雕和树影做封面",
+      "source": "栀白视觉 · 东方纸本浮雕美学",
+      "via": [
+        "栀白视觉"
+      ],
+      "url": "https://xhslink.com/o/4vTuyEac0uL",
+      "links": [],
+      "summary": "代表作《当东方美学遇上纸本浮雕》《奔月》《如果光有形状》：用极克制的宣纸留白、新月纸雕层次、朱砂红与柔光树影做出顶级东方海报气象。",
+      "usage": "刷封面构图、宣纸材质肌理、红/墨/霁蓝低饱和比例，以及如何用「大留白 + 单一强意象」讲故事。",
+      "why": "她的作品证明了东方美学绝不是土味大红大金或堆满祥云，而是“材质触感 + 光影形状 + 极致留白 + 竖排题跋”的克制高级感。",
+      "steps": [
+        "重点精看置顶《当东方美学遇上纸本浮雕》（1034赞）与《把国庆红放大到像山河一样》（1313赞），拆解纸张边缘的柔光投影。",
+        "观察《奔月》《风的形状》如何用 70% 纯净底色衬托 1 个极具张力的视觉主角。",
+        "做深度/文化/年度盘点类视频片头与封面时，直接提取这种「宣纸底 + 单一雕塑感意象 + 极细衬线题字」结构。"
+      ],
+      "prompt": "采用栀白视觉东方纸本浮雕美学：手工生宣米白底 + 柔和漫反射纸雕层次投影 + 单一核心意象 + 朱砂小印与克制宋体竖排题跋，严禁堆砌繁杂元素。",
+      "keywords": "纸雕 封面 新月",
+      "pan": true
+    },
+    {
+      "id": "video-shotcraft",
+      "group": "动效与运镜",
+      "name": "产品演示镜头",
+      "line": "从界面全景推到操作细节",
+      "source": "video-shotcraft · 产品宣传片与124张镜头卡",
+      "via": [
+        "秋实KL",
+        "老萨 OpenVibe",
+        "nana娜娜呀"
+      ],
+      "url": "https://github.com/Vincentwei1021/video-shotcraft",
+      "links": [],
+      "summary": "2.6 万星 Remotion 宣传片 Skill：自动 2× 真页截图 + `layout.json` 控件坐标 + 124 张实调 3D 运镜卡 + 剪映导出。",
+      "usage": "做独立产品/网站宣传片时翻 124 张镜头卡；其真页 2× 抓取与双轨交付思路已融入本库 capture-page.mjs。",
+      "why": "终结了“用代码画假网页”的廉价历史——真网页抓下来再配 3D 推镜与高亮，说服力拉满。",
+      "steps": [
+        "翻阅 README 与 references/，学习 Hook / Feature / Proof / CTA 四段宣传节奏。",
+        "讲真实网站或工具时坚持先抓 2× 真页 + 坐标，再叠加 E01 荧光笔聚焦。"
+      ],
+      "prompt": "借鉴 video-shotcraft 思路：先用 capture-page 抓目标网站 2× 高清图与控件坐标，再用 E01 做推镜与荧光笔高亮。",
+      "sample": "card-orbit-ring-title-open",
+      "keywords": "Video Shotcraft"
+    },
+    {
+      "id": "remotion-showcase",
+      "group": "逛灵感",
+      "name": "代码视频展厅",
+      "line": "看数据故事和产品短片",
+      "source": "Remotion Official Showcase",
+      "via": [
+        "nana娜娜呀"
+      ],
+      "url": "https://www.remotion.dev/showcase",
+      "links": [],
+      "summary": "Remotion 官方精选画廊，汇集全球代码生成的数据叙事、品牌发布片与知识讲解标杆成片。",
+      "usage": "看清与我们同底座（Remotion）的商业作品天花板，直接挑好镜头结构拆进母版库。",
+      "why": "同一渲染引擎下的顶级案例，看到喜欢的镜头切法几乎 100% 能无损复刻到我们的工作台。",
+      "steps": [
+        "静音看画廊里的高赞片，只盯住“镜头之间怎么自然过渡”和“数据怎么有呼吸感地呈现”。",
+        "挑中 1 个让人眼前一亮的 3–6 秒片段，记下结构发给我复刻成脱色母版。"
+      ],
+      "prompt": "我想把 Remotion Showcase 里看到的这种转场/数据镜头抽成一套脱色白模母版，先出 3 个构图方案给我选。",
+      "keywords": "Remotion Showcase",
+      "recording": true
+    },
+    {
+      "id": "letzai-atlas",
+      "group": "画风",
+      "name": "影像特效年表",
+      "line": "查一幅画的特效叫什么",
+      "source": "LetzAI · VFX Atlas（504种影像风格图鉴）",
+      "via": [
+        "一页枝鸥"
+      ],
+      "url": "https://atlas.letz.ai/",
+      "links": [],
+      "summary": "按影像与艺术史整理的 504 种视觉风格、材质与特效图鉴，带真实参考图与专业英文母题词。",
+      "usage": "一页枝鸥强推的风格弹药源：挑 2 种材质母题两两混搭，裂变出独一无二的视频皮肤。",
+      "why": "给 AI 精确到美术流派与物理介质的母题词（如水墨版画、宣纸浮雕、柯达钨丝暗房），画面质感立刻脱胎换骨。",
+      "steps": [
+        "悬停或点开感兴趣的艺术流派与材质（如 Risograph、Woodblock Print、Editorial Collage、Soft Daylight）。",
+        "选 2 种有反差但和谐的材质母题，组合成新的 FRAME.md 皮肤规范。"
+      ],
+      "prompt": "将这两种视觉母题两两混搭：[母题A] × [母题B]，保持宣纸留白与克制信息层级，禁用荧光绿与斜杠扫光，输出一份风格规范。",
+      "keywords": "LetzAI VFX",
+      "recording": true
+    },
+    {
+      "id": "lusion-studio",
+      "group": "网页交互",
+      "name": "可以拨开的积木",
+      "line": "让鼠标碰出真实的弹跳",
+      "source": "Lusion · 3D 实时物理碰撞与换色",
+      "via": [
+        "斯乌苏（AI版）"
+      ],
+      "url": "https://lusion.co/",
+      "links": [],
+      "summary": "全球顶尖实时 3D 互动工作室 Lusion 官网：极简留白头部下方嵌入实时物理引擎舞台，扫动鼠标即可像拨开积木一样撞开满屏 3D 磨砂十字几何体，点击还能实时切换整组雕塑的材质与配色方案。",
+      "usage": "做个人技术名片、创意工作室首页或 AI 互动实验室 Hero 区，让访客一进页面忍不住用鼠标玩上十秒钟。",
+      "why": "上半屏极致冷静极简（白底 + 一句清晰定位），下半屏高密度实时 3D 物理碰撞，形成“理性排版 × 感性触觉玩具”的教科书级平衡。",
+      "steps": [
+        "移动鼠标快速扫过暗色 3D 画布，观察光标引力/排斥力推动几何体碰撞旋转的真实物理阻尼。",
+        "点击画布体验整套几何体的色彩与材质切换，学习其暗背景配纯白+电光蓝/电光紫的极简撞色策略。"
+      ],
+      "prompt": "复刻 Lusion 官网首页的 3D 实时物理碰撞 Hero 区：上方保持极简浅灰白排版（左 Logo + 中段核心定位 + 右侧 CTA），下方为圆角暗黑 WebGL 舞台（React Three Fiber + Rapier 物理引擎），在中心引力场聚集数十个圆角磨砂 3D 几何体；光标移入时产生真实物理碰撞排斥，点击舞台平滑切换材质配色组。",
+      "keywords": "Lusion 物理 碰撞",
+      "pan": true
+    },
+    {
+      "id": "dashi-animationstyle",
+      "group": "画风",
+      "name": "中文口播画风",
+      "line": "让字和画面跟上说话节奏",
+      "source": "dashi-animationstyle · 7套中文口播风格卡",
+      "via": [
+        "秋实KL"
+      ],
+      "url": "https://github.com/chuspeeism/dashi-animationstyle",
+      "links": [],
+      "summary": "专为中文知识口播打造的 7 套风格卡（复古剪纸、复古报刊、手绘笔记、立体卡通等），主打“说到哪字出哪字”字级卡点与双轨回剪映。",
+      "usage": "其字级卡点与双轨封装已被我们吸收进 plan-talk 与 deliver.py；风格卡极适合参考中文排版约束。",
+      "why": "专门针对中文字形、断句与留白安全区写透了规则，避免英文模板套中文直接排版崩坏。",
+      "steps": [
+        "点开 styles/ 下「复古报刊」「复古剪纸」「手绘笔记」三份风格卡.md 精读。",
+        "观察它如何控制每屏汉字上限与标题/注释字号反差。"
+      ],
+      "prompt": "参考 dashi-animationstyle 中文排版规范：每屏只留核心关键词，并用显式词锚点 mark() 让画面变化精准落在口播发音帧。",
+      "keywords": "dashi-animationstyle",
+      "recording": true
+    },
+    {
+      "id": "park-studio-catalog",
+      "group": "逛灵感",
+      "name": "画面和动效索引",
+      "line": "选好样片再复制提示词",
+      "source": "Park Studio · 2,656款视觉与动效素材库",
+      "via": [
+        "Park Studio"
+      ],
+      "url": "./park-studio/",
+      "links": [
+        {
+          "label": "官网在线演示",
+          "url": "https://xuanti.park-ai-intel.com/demo/"
+        },
+        {
+          "label": "GitHub 源码",
+          "url": "https://github.com/zinan92/park-studio"
+        }
+      ],
+      "summary": "本站直接内置 Park Studio 全量 2,656 款视觉与动效素材库（258 条动效与运镜含 213 段场景卡样片 + 124 视频模板 + 352 图片风格 + 1,922 爆款案例），进入视口自动静音循环播放样片，一键筛选 MIT / Apache-2.0 开源条目与自动替换主题提示词。",
+      "usage": "找镜头灵感、挑动效转场、翻 MG 风格与数据动画样片时的首选站内弹药墙；选好后直接带回 video-style-kit 复刻入白模库。",
+      "why": "把 video-shotcraft、mg-styles-15、awesome-ai-motion 等优质开源动效与爆款结构直接托管到老坛藏图录子页，电脑手机随时秒刷 MP4 样片与多变体细节。",
+      "steps": [
+        "直接点顶栏「素材库」或卡片「直达」打开本站子页 ./park-studio/，可在精选、图片风格、动效与运镜、视频模板和视频案例之间切换。",
+        "选择「明确开源」或按分类（界面登场、转场、虚拟镜头、运动基本功、数据动画、MG 风格）查看自动播放的样片；点开多变体卡片可切换预览全部子动效。",
+        "点开详情，填入你要做的内容，复制替换后的提示词；也可点「官网在线演示」或 GitHub 源码查看上游完整功能。"
+      ],
+      "prompt": "git clone https://github.com/zinan92/park-studio.git && cd park-studio && pip install -e . && park-studio serve",
+      "keywords": "素材库",
+      "recording": true
+    },
+    {
+      "id": "xhs-yutu",
+      "group": "画风",
+      "name": "汉字里的山河",
+      "line": "把诗句藏进山水海报",
+      "source": "语图 · 汉字山河与宣纸海报",
+      "via": [
+        "语图"
+      ],
+      "url": "https://xhslink.com/o/ATYh0sLrmbZ",
+      "links": [],
+      "summary": "代表作《一张纸，藏着10句唐诗》《字里山河》《把13处风景画进雾里》：擅长撕纸层叠、雾中远山、汉字与实景相融的诗意海报叙事。",
+      "usage": "学「撕纸过渡」「文字与风景互融」「磨砂蓝切面」的创意构图，且多数笔记直接附带完整提示词。",
+      "why": "把传统文化符号翻译成了现代人一眼心动的清透画面，非常适合借鉴到「一镜展开新画面」「大字带出实景」的转场设计中。",
+      "steps": [
+        "重点看《一张纸，藏着10句唐诗》的撕纸边缘与宣纸墨色层次，以及《桂林》拍立得破框构图。",
+        "收藏其《11座城的磨砂蓝切面》清透渐变手法，学习如何把冷色调做得干净不发灰。"
+      ],
+      "prompt": "借鉴语图《一张纸藏着唐诗》构图：前层手工宣纸带自然肌理与克制竖排题字，顺撕纸层次柔和显露出后景低饱和实景山水或主体画面。",
+      "keywords": "山水 海报 汉字",
+      "pan": true
+    },
+    {
+      "id": "adu-3d-motion",
+      "group": "做视频的工具",
+      "name": "三维口播舞台",
+      "line": "编排同一空间里的多块屏幕",
+      "source": "adunext · 宏场景镜头组与3D口播协议",
+      "via": [
+        "阿杜导演"
+      ],
+      "url": "https://github.com/adunext/adu-motion-video",
+      "links": [
+        {
+          "label": "3D Motion Video",
+          "url": "https://github.com/adunext/3d-motion-video"
+        }
+      ],
+      "summary": "阿杜导演全系仓库（含 3d-motion-video、MEP 协作协议）：提出「宏场景镜头组」「3D 表面口播时钟 u(t)」「乱序寻帧与 A→B→A 恢复验证」。",
+      "usage": "精读 3d-motion-video 的 PRINCIPLES.md 和 CHECKS.md，掌握工业级 3D 口播空间与确定性验收标准。",
+      "why": "零散单卡拼不出成片气质，按叙事段落打包的宏场景 + 镜头绕飞不丢口型的时钟公式，才是真壁垒。",
+      "steps": [
+        "打开 github.com/adunext/3d-motion-video 精读 PRINCIPLES.md 与 CHECKS.md。",
+        "看 adu-motion-video 如何同时维护原生 16:9 与 9:16 宏场景构图。"
+      ],
+      "prompt": "按阿杜 3d-motion-video 协议验收本段 3D 口播：核对连续 sourceIn 口型时钟、乱序寻帧一致性与 A→B→A 换料复原。",
+      "sample": "mg-304634",
+      "keywords": "3D 口播 舞台",
+      "sampleNote": "同作者的 MotionGit 样片"
+    },
+    {
+      "id": "santioni-spirits",
+      "group": "网页交互",
+      "name": "版画里的故事",
+      "line": "让插画跟着滚轮展开",
+      "source": "Santioni Spirits · 版画绘本滚动叙事",
+      "via": [
+        "斯乌苏（AI版）"
+      ],
+      "url": "https://santionispirits.com/",
+      "links": [],
+      "summary": "顶级创意工作室 Active Theory 打造的 Awwwards 月度大奖站：将用户滚动进度直接映射为动画时间轴，以黑白版画配克制暗红的绘本笔触推进前景人物与远景台阶，宛如翻阅一部可交互电影绘本。",
+      "usage": "做品牌故事页、深度长图文、历史/科普叙事专题或年度回顾页时，用「滚动即播放分镜」彻底取代枯燥的图文排版。",
+      "why": "把网页滚动条变成了电影胶片摇柄——读者每拨一下滚轮都在亲手推进画面叙事，沉浸感远超普通图文加淡入动效。",
+      "steps": [
+        "通过年龄确认页后慢速连续滚动，观察前景人物姿态变化、台阶与远景红色门洞的不同视差推进倍率。",
+        "注意其极克制的配色（米白纸底 + 墨黑版画线 + 局部暗红点缀），极易迁移到东方叙事与视频绘本转场中。"
+      ],
+      "prompt": "制作 Santioni Spirits 风格的版画绘本滚动叙事页：以米白纸本底与黑白版画线稿为主视觉、克制点缀一抹深红；用 GSAP ScrollTrigger 将页面滚动进度直接映射为分镜时间轴，前景人物随滚动逐帧行进，中远景建筑按不同视差倍率推进并浮现极简台词框。",
+      "keywords": "Santioni Spirits",
+      "pan": true
+    },
+    {
+      "id": "vibe-motion-skills",
+      "group": "动效与运镜",
+      "name": "动画十二法则",
+      "line": "练习预备、惯性和回弹",
+      "source": "vibe-motion / skills · 迪士尼12法则与专题动效",
+      "via": [
+        "浙大猫学长",
+        "VibeLearning AI"
+      ],
+      "url": "https://github.com/vibe-motion/skills",
+      "links": [],
+      "summary": "浙大猫学长开源的 17+ 专题动效 Skill：含 disney-animation-rule-skill、fisheye-motion、colorize、perspective-illusion、pixel2motion。",
+      "usage": "必读 disney-animation-rule-skill：把动画法则落为「主动作 → 预备/接触/回稳 → 选曲线」，其余专题按单镜旁路查阅。",
+      "why": "将手绘动画圣经翻译成确定性帧数学，是我们 V01–V09 连贯叙事母版的直接方法论来源。",
+      "steps": [
+        "精读 disney-animation-rule-skill/SKILL.md，掌握预备、接触落位与回稳三拍节奏。",
+        "看 pixel2motion 的末帧对照验收法，确保所有高难度动效经得起逐帧放大查边缘。"
+      ],
+      "prompt": "用 vibe-motion 迪士尼动画原则重构这个动作：标明预备帧、撞击接触帧与过冲回稳帧，用确定性纯帧函数实现。",
+      "keywords": "Vibe Motion Skills",
+      "recording": true
+    },
+    {
+      "id": "xhs-jiemo",
+      "group": "网页交互",
+      "name": "东方留白界面",
+      "line": "给按钮和图标留出呼吸",
+      "source": "芥末设计 · 东方留白与轻质感UI",
+      "via": [
+        "芥末设计"
+      ],
+      "url": "https://xhslink.com/o/1OmUsuJ5Uxe",
+      "links": [],
+      "summary": "代表作《多版古风界面，解锁东方留白美学》《3步解锁轻质感 Icon》《干净通透配色》：专精低饱和、温柔有力量、拒绝模板化的高级网页与 App UI。",
+      "usage": "做工具网页、数据展板、口播信息卡时直接抄作业：学它的通透白瓷卡片、柔和微立体图标与古风竖签「宜读书」留白秩序。",
+      "why": "8 年实战设计师视角，直击“为什么程序员做的界面显廉价”——缺的不是炫技，而是干净的呼吸间距、轻质感高光内描边和低饱和通透配色。",
+      "steps": [
+        "必看《多版古风界面，解锁东方留白美学》：看她如何把传统“宜/忌”竖排、朱砂小印融进极简现代白底界面里。",
+        "必看《3 步解锁轻质感 Icon》（2095赞）与《怎么做渐变配色才高级》，彻底告别扁平死板的深灰硬框。"
+      ],
+      "prompt": "按芥末设计「东方留白 × 轻质感 UI」标准出界面：温润米白底 + 通透微浮雕卡片（细腻内高光+极轻弥散投影）+ 低饱和配色与充裕呼吸留白。",
+      "keywords": "留白 图标 UI",
+      "pan": true
+    },
+    {
+      "id": "emil-great-animations",
+      "group": "网页交互",
+      "name": "动效的快与慢",
+      "line": "调按钮反馈和菜单弹出速度",
+      "source": "Emil Kowalski · Great Animations",
+      "via": [
+        "nana娜娜呀"
+      ],
+      "url": "https://emilkowal.ski/ui/great-animations",
+      "links": [],
+      "summary": "Vercel / Sonner 作者写的交互动效品味圣经：用实时 Demo 讲透为什么顶级动效“快而脆、有物理缘由、绝不黏腻”。",
+      "usage": "10 分钟校准动效手感：学会一眼看出为什么某个动画发呆发木，以及怎么调阻尼与缩放起点。",
+      "why": "优雅不是慢吞吞地飘进来，而是干脆利落的物理落位。文中的黄金准则对 Remotion 视频动效同样百分百适用。",
+      "steps": [
+        "亲自点按文中的交互对比 Demo，感受 180ms 强缓出与拖沓线性缓动的巨大体感差。",
+        "牢记两条铁律：「缩放从 0.92–0.96 起而非 0」「只有焦点变化才动，不为动而动」。"
+      ],
+      "prompt": "按 Emil Kowalski 动效品味优化当前镜头：入场缩放从 0.94 起配合强缓出曲线，砍掉无效拖尾，留足停稳阅读时间。",
+      "keywords": "Great Animations",
+      "recording": true
+    },
+    {
+      "id": "minimal-gallery",
+      "group": "逛灵感",
+      "name": "极简网页画廊",
+      "line": "学大字和留白的比例",
+      "source": "Minimal Gallery · 瑞士极简与负空间标杆",
+      "via": [
+        "五大美学网站"
+      ],
+      "url": "https://minimal.gallery/",
+      "links": [],
+      "summary": "全球最克制的极简网页画廊：严格非对称网格、70%+ 纯净负空间、巨幅字号反差与 1px 极细结构线。",
+      "usage": "专治短视频前 3 秒信息过载与“卡片套卡片”，与东方留白美学异曲同工。",
+      "why": "西方瑞士极简与东方宋代留白在底层完全相通：少即是丰，把所有视觉噪声删光后，唯一主角自然生出高级气场。",
+      "steps": [
+        "按 Grid / Typography 筛选，统计顶级页面一屏究竟只保留了几个信息块（往往仅 1–2 个）。",
+        "学习用 1px 细线与精准对齐建立秩序，而不是给每句话套圆角背景框。"
+      ],
+      "prompt": "采用 Minimal Gallery 极简秩序：单一视觉主角 + 非对称精准网格 + 1px 极细分割线 + 至少 65% 纯净留白。",
+      "keywords": "Minimal Gallery",
+      "pan": true
+    },
+    {
+      "id": "overlay-studio",
+      "group": "做视频的工具",
+      "name": "口播透明叠层",
+      "line": "给真人画面叠上重点词",
+      "source": "Overlay Studio · 口播透明叠层工作台",
+      "via": [
+        "一页枝鸥"
+      ],
+      "url": "https://github.com/jeszhou/overlay-studio",
+      "links": [],
+      "summary": "一页枝鸥开源的 A-roll 透明包装台：25 张高频口播卡，读 SRT 排 JSON，本地微调导出透明通道回剪映，带「学一下」偏好沉淀闭环。",
+      "usage": "学习「AI 排结构 + 人类微调 + 对比 JSON 自动学偏好」的最稳架构（原协议限转售再分发，仅作学习借鉴）。",
+      "why": "彻底解开“为什么不靠顶级模型也能稳出高级口播动效”——把 AI 锁死在最擅长的语义拆解与选卡上。",
+      "steps": [
+        "通读 README 与操作指南，理清「SRT → overlay.json → 微调 → 透明叠层」四步解耦。",
+        "重点吸收她的「学一下」思路：对比改前后 JSON 差异，把审美偏好固化进长期文档。"
+      ],
+      "prompt": "对比我修改后的分镜配置与你初版生成的差异，提炼出 3 条我在密度、留白与配色上的审美偏好并写入规范。",
+      "keywords": "Overlay Studio",
+      "recording": true
+    },
+    {
+      "id": "openverse-unsplash",
+      "group": "声音和素材",
+      "name": "开放摄影与馆藏",
+      "line": "查照片和画作的使用许可",
+      "source": "Openverse & Unsplash · 馆藏摄影与 CC0 配图",
+      "via": [
+        "VibeLearning AI"
+      ],
+      "url": "https://openverse.org/",
+      "links": [
+        {
+          "url": "https://unsplash.com/",
+          "label": "unsplash.com"
+        }
+      ],
+      "summary": "Openverse 可精确按 CC0 / Public Domain 检索全球开放摄影与博物馆藏画；Unsplash（unsplash.com）则是高质感现代摄影宝库。",
+      "usage": "给 V01 特写接全景、V02 3D 木拼图、V05 展台立卡挑高解析实拍图，重点看留白方向与焦平面。",
+      "why": "同一套 3D 展台母版，配廉价网图是地摊感，配一张干净的自然光实拍或馆藏画作瞬间变美术馆级。",
+      "steps": [
+        "在 Openverse 勾 License = CC0 / Public Domain，极适合找博物馆画作、纸本肌理与免署名实拍。",
+        "在 Unsplash 搜 editorial minimal / warm daylight / ceramic studio，挑光影克制的照片。"
+      ],
+      "prompt": "按留白方向与焦平面为当前 3D 展台母版筛选 3 张自然光实拍配图，并核验许可与出处。",
+      "keywords": "Openverse Unsplash",
+      "pan": true
+    },
+    {
+      "id": "video-review-vscode",
+      "group": "做视频的工具",
+      "name": "逐帧审片标注",
+      "line": "在画面上圈出要改的位置",
+      "source": "Video Review for AI · VS Code 有声审片插件",
+      "via": [
+        "光郡"
+      ],
+      "url": "https://github.com/guangjun5952/video-review-vscode",
+      "links": [],
+      "summary": "光郡开源的编辑器内审片插件：边播成片边按 D 画框/画箭头、按 G 写全局意见，一键复制带精确帧号和坐标的返修提示词给 AI。",
+      "usage": "改片再也不用切播放器抄时间码再截图；一键安装并配好本机 FFmpeg 即可有声逐帧审片。",
+      "why": "彻底打通“人类挑刺 → AI 精准改对应代码行 → 覆盖自动重载”的闭环，返修效率翻倍。",
+      "steps": [
+        "终端执行：code --install-extension guangjun.video-review-ai（或去 Releases 下 .vsix）。",
+        "Windows 在插件设置里把 videoReview.ffmpegPath 指向本机完整 ffmpeg.exe 解决无声问题。",
+        "审片用 ←/→ 逐帧定位、D 画框、Ctrl+Shift+C 一键复制 Markdown 返修单贴回对话。"
+      ],
+      "prompt": "code --install-extension guangjun.video-review-ai",
+      "keywords": "VS Code Video Review",
+      "recording": true
+    },
+    {
+      "id": "google-fonts",
+      "group": "配色字体",
+      "name": "宋体与等宽数字",
+      "line": "搭配标题、正文和数据字体",
+      "source": "Google Fonts · 思源宋黑与等宽数字字体",
+      "via": [
+        "VibeLearning AI",
+        "五大美学网站"
+      ],
+      "url": "https://fonts.google.com/",
+      "links": [],
+      "summary": "全免商用字体库：东方书卷/文化标题用思源宋体（Noto Serif SC），清晰正文用思源黑体可变轴（Noto Sans SC），数字配 JetBrains Mono。",
+      "usage": "打造「宋标 + 黑文 + 等宽数」三阶字体气质，彻底告别办公文档感，且数字滚动零跳宽。",
+      "why": "字体决定 50% 的东方气韵——一枚干净的思源宋体大标题配极细正文，瞬间自带画册出版级书卷味。",
+      "steps": [
+        "标题大胆用思源宋体（Noto Serif SC）配适当字距（0.04em–0.1em），正文字号与行高留足呼吸感（1.7+）。",
+        "所有跳动数字与时间码一律开启 font-variant-numeric: tabular-nums。"
+      ],
+      "prompt": "排版采用「思源宋体大标 + 思源黑体正文 + JetBrains Mono 等宽数字」东方画册三阶字系，行高 ≥1.7，开启 tabular-nums。",
+      "keywords": "Google Fonts"
+    },
+    {
+      "id": "xilo-opus-video",
+      "group": "方法",
+      "name": "三版构图对照",
+      "line": "先用静帧定下镜头方向",
+      "source": "xilo-opus-video · 三方案静帧先拍板协议",
+      "via": [
+        "秋实KL"
+      ],
+      "url": "https://github.com/Kianzzz/xilo-opus-video",
+      "links": [],
+      "summary": "通用代码视频防抽卡 Skill：强制先出 3 套差异化视觉构图静帧让人类拍板，确认后写 brief.md 再逐帧渲染。",
+      "usage": "遇到全新定制动画需求时，永远先跑“5 分钟三方案静帧对比”，选中方向再写完整动画。",
+      "why": "与其闷头憋 20 分钟做出来不满意，不如前 5 分钟先看 3 张静帧定调。",
+      "steps": [
+        "阅读 skills/xilo-opus-video/references/brief-template.md 与 craft-rules.md。",
+        "以后做定制新镜先要求 AI 给 3 个不同物理隐喻的静帧小样。"
+      ],
+      "prompt": "先别写整段动画！按 xilo-opus-video 三方案协议，用 3 种不同物理隐喻先出 3 张关键静帧对比，我拍板后再写逐帧动画。",
+      "keywords": "Xilo Opus Video",
+      "recording": true
+    },
+    {
+      "id": "lucide-tabler",
+      "group": "声音和素材",
+      "name": "线框图标",
+      "line": "统一网页控件的线条粗细",
+      "source": "Lucide & Tabler Icons · 克制单色线框图标",
+      "via": [
+        "VibeLearning AI"
+      ],
+      "url": "https://lucide.dev/icons/",
+      "links": [
+        {
+          "url": "https://tabler.io/icons",
+          "label": "tabler.io"
+        }
+      ],
+      "summary": "最克制高级的两大开源 SVG 线性图标库：Lucide（1500+，本库已内置）与 Tabler Icons（5800+ 补全细分概念）。",
+      "usage": "同镜所有图标严格锁定统一线宽（如 1.75px），可按芥末设计法加一层极轻柔米白浮雕底托。",
+      "why": "拒绝杂乱多色剪贴画和 Emoji 轰炸，克制统一的精工线框图标是高级感界面的基础素养。",
+      "steps": [
+        "通用图标优先查 Lucide，冷门行业概念去 https://tabler.io/icons 补齐。",
+        "复制 SVG 统一 stroke-width，真实软件截图中的原按钮不做替换。"
+      ],
+      "prompt": "本镜使用 Lucide / Tabler 单色精工线性图标（stroke-width 统一 1.75），搭配柔和轻质感底托，禁用多色杂乱贴纸。",
+      "keywords": "Lucide Tabler Icons"
+    },
+    {
+      "id": "hyperframes",
+      "group": "做视频的工具",
+      "name": "网页动画转视频",
+      "line": "把网页动效编排成短片",
+      "source": "HyperFrames · OpenMotion · xuan-skills",
+      "via": [
+        "nana娜娜呀",
+        "秋实KL"
+      ],
+      "url": "https://github.com/heygen-com/hyperframes",
+      "links": [
+        {
+          "label": "OpenMotion",
+          "url": "https://github.com/nexu-io/openmotion"
+        }
+      ],
+      "summary": "nana 6-skill 链路生态工具群：HyperFrames（声明式 HTML 视频）、nexu-io/openmotion（一键换品牌视觉）、luoluo-121/xuan-skills（Xuan子口播卡）。",
+      "usage": "作为 Remotion 主底座之外的视野雷达，按需查阅其品牌换肤与声明式编排思路。",
+      "why": "保持对新工具的敏锐度而不盲目换底座——好机制吸收回流我们单一真源即可。",
+      "steps": [
+        "浏览 HeyGen HyperFrames（hyperframes.heygen.com）了解 HTML 声明式时间轴语法。",
+        "查看 github.com/nexu-io/openmotion 了解品牌视觉一键替换方案。"
+      ],
+      "prompt": "对比该外部框架与我们当前 video-style-kit 的差异，只提炼 1–2 个能补短板的机制，不盲目整包引入。",
+      "keywords": "HyperFrames",
+      "recording": true
+    },
+    {
+      "id": "pexels-pixabay-videos",
+      "group": "声音和素材",
+      "name": "实拍空镜",
+      "line": "找城市、山海和日常过场",
+      "source": "Pexels Videos & Pixabay · 4K 实拍空镜",
+      "via": [
+        "VibeLearning AI"
+      ],
+      "url": "https://www.pexels.com/videos/",
+      "links": [
+        {
+          "url": "https://pixabay.com/videos/",
+          "label": "pixabay.com"
+        }
+      ],
+      "summary": "免费高清 4K 实拍空镜库（支持横竖画幅筛选），适合自然光桌面、建筑光影、山海云雾等情绪过场底片。",
+      "usage": "挑「光线干净、单一平稳运动」的实拍空镜做 V01/V08/V09 实景底材；软件操作仍坚持真机录屏。",
+      "why": "在纯图形动画之间穿插 2–3 秒自然光实拍镜头，立刻给整支片子注入呼吸感与电影温度。",
+      "steps": [
+        "搜索加光线词（morning sunlight shadow / minimal tea table / calm architecture），避开蓝紫科技球。",
+        "选镜优先平稳推镜或固定光影，登记入出点与来源页。"
+      ],
+      "prompt": "从 Pexels Videos 筛一段自然光暖调、单一平稳运镜的实拍空镜作为本段过场底片。",
+      "keywords": "Pexels 视频 Pixabay",
+      "pan": true
+    },
+    {
+      "id": "vibe-motion-automotion",
+      "group": "做视频的工具",
+      "name": "字幕自动分镜",
+      "line": "从时间轴排到逐镜检查",
+      "source": "vibe-motion / auto-motion · SRT自动分镜流水线",
+      "via": [
+        "浙大猫学长"
+      ],
+      "url": "https://github.com/vibe-motion/auto-motion",
+      "links": [],
+      "summary": "Codex / Claude Code 驱动的 `SRT → 分镜 → 渲染 → 验收` 端到端自动化样板，重点可参考其 PROMPT.md 阶段契约写法。",
+      "usage": "对照优化我们从定稿字幕到多镜编排的指令拆解，保持分镜拍板与写码严格分离。",
+      "why": "把长流程拆成清晰阶段契约，避免 Agent 一次性闷头写完 5 分钟结果全偏题。",
+      "steps": [
+        "阅读仓库 PROMPT.md，观察分镜规划与代码生成的交接字段。",
+        "结合我们自研的显式词锚点 plan-talk，保证字幕与画面 0ms 漂移。"
+      ],
+      "prompt": "按 auto-motion 阶段分离纪律：先只输出带词锚点与母版选型的分镜 JSON 给我拍板，确认后再进入渲染实现。",
+      "keywords": "自动分镜 SRT",
+      "recording": true
+    },
+    {
+      "id": "ffmpeg-skill",
+      "group": "做视频的工具",
+      "name": "本地视频剪辑",
+      "line": "裁切、转码并检查成片",
+      "source": "ffmpeg-skill · 41工具本地四步验证闭环",
+      "via": [
+        "VibeLearning AI"
+      ],
+      "url": "https://github.com/kajisho5/ffmpeg-skill",
+      "links": [],
+      "summary": "1.6 万星本地 AI 视频剪辑封装：41 个 FFmpeg 工具 + probe→edit→check→verify 机器契约，大幅省 Token 并杜绝流映射写错。",
+      "usage": "学习将后期封装为确定性脚本（我们已按此落地 deliver.py 三版分轨 + film_gate.py 红灯门禁）。",
+      "why": "不让 Agent 每次临时手拼 200 字 FFmpeg 滤镜，而是固定入口、不覆盖原片、哈希复核输出。",
+      "steps": [
+        "看根目录 SKILL.md，学习 probe / edit / check / verify 互不污染原文件的 4 步契约。",
+        "后期换配乐严格走 -c:v copy 零重编码，保原画质一帧不损。"
+      ],
+      "prompt": "后期封装严格走 probe→edit→check→verify 四步：严禁覆盖原片，换音乐走 -c:v copy 零重编码，交付前自动跑 film_gate.py。",
+      "keywords": "ffmpeg",
+      "recording": true
+    },
+    {
+      "id": "motion-prompt",
+      "group": "动效与运镜",
+      "name": "运镜与打光词典",
+      "line": "查镜头移动和光线的说法",
+      "source": "Motion Prompt · 192种电影运镜与打光词典",
+      "via": [
+        "一页枝鸥"
+      ],
+      "url": "https://github.com/showheyohtaki/motion-prompt/blob/main/packs/camera/README.zh-Hans.md",
+      "links": [
+        {
+          "label": "项目主页",
+          "url": "https://github.com/showheyohtaki/motion-prompt"
+        }
+      ],
+      "summary": "Shohei Ohtaki 维护的 192 种电影运镜（Dolly Zoom / Rack Focus / Match Cut 等）、光照与物理动效中英日标准图鉴。",
+      "usage": "写口播脚本括号画面指令时用来精确查词，彻底告别“镜头推一下”这种含糊指令。",
+      "why": "电影工业术语是与 AI 沟通镜头语言的最高效密码——词准了，景别、透视和焦平面变化才会稳。",
+      "steps": [
+        "直接读中文版 packs/camera/README.zh-Hans.md 与 camera2/README.zh-Hans.md。",
+        "记熟高频 6 词：Dolly In（推镜）、Rack Focus（移焦）、Match Cut（匹配剪辑）、Orbit（环绕）、Truck（横移）、Whip Pan（甩镜）。",
+        "写脚本.md 的（画面：…）括号时直接写入标准术语。"
+      ],
+      "prompt": "本镜采用 Motion Prompt 标准镜头语法：先以 Rack Focus 从前景代码虚化移焦到后景真实界面，再缓慢 Dolly In（1.0×→1.25×）。",
+      "keywords": "Motion Prompt",
+      "recording": true
+    },
+    {
+      "id": "vibe-motion-sound",
+      "group": "声音和素材",
+      "name": "动作拟音指南",
+      "line": "把真实碰撞声对准落点",
+      "source": "vibe-motion / sound · AI 拟音筛选与配点法",
+      "via": [
+        "浙大猫学长"
+      ],
+      "url": "https://github.com/vibe-motion/sound",
+      "links": [],
+      "summary": "解决 AI 视频“没声或音效土”的选声指南：给出四站分工、材质检索词公式、评分人数筛选信号与峰值前移对齐法。",
+      "usage": "已独立实现为本库 `npm run sfx` CLI 与工作台右侧 Sound Skill 面板，一键搜 CC0 真实材质拟音。",
+      "why": "同样一段 3D 拼图落位，配上干脆的木块扣合声并把峰值对准接触帧，高级感立刻翻倍。",
+      "steps": [
+        "记住英文词公式：「材质 + 动作 + 质感」（如 wooden puzzle piece click dry / paper slide crisp）。",
+        "筛选信号：★4.4(380评) 远胜 ★4.9(6评)；优先 CC0 且将声音主峰前移对准撞击帧。"
+      ],
+      "prompt": "为当前分镜标出物理声点（帧号 + 英文材质词 + 预期时长），并用 npm run sfx 筛选 CC0 候选。",
+      "keywords": "Vibe Motion Sound SFX"
+    },
+    {
+      "id": "motion-archive",
+      "group": "方法",
+      "name": "动效还原检查",
+      "line": "对照原片查空间和景深",
+      "source": "motion-archive · 复刻质量血泪红线",
+      "via": [
+        "光郡"
+      ],
+      "url": "https://github.com/guangjun5952/motion-archive",
+      "links": [],
+      "summary": "23 套高还原动效模板与极硬核的 docs/replication-quality.md：总结了 3D 压平、伪造景深模糊、SVG 子帧 ID 冲突等血泪避坑指南。",
+      "usage": "每次复刻外部爆款动效前做工程防呆终检（5 条红线已沉淀进我们 AI_MOTION_PLAYBOOK）。",
+      "why": "很多复刻看着“莫名发假或闪烁”，根源就在 preserve-3d 容器误加 overflow/opacity，或子帧 SVG filter ID 撞车。",
+      "steps": [
+        "精读 docs/replication-quality.md，记牢 5 条防伪造视觉红线。",
+        "顺手看同作者 asset-discovery，严格区分 local_only 实录证据与通用 B-roll。"
+      ],
+      "prompt": "复刻前过光郡 motion-archive 5 条红线：参数实测生效、SVG 子帧 ID 唯一、禁压平 preserve-3d 容器、禁全屏径向模糊冒充景深、高速运动查连续帧。",
+      "keywords": "Motion Archive",
+      "recording": true
+    },
+    {
+      "id": "kenney-sfxmint",
+      "group": "声音和素材",
+      "name": "界面轻音效",
+      "line": "给开关和按钮配短音",
+      "source": "Kenney Audio & SFXMint · 克制 UI 轻脆声",
+      "via": [
+        "浙大猫学长",
+        "VibeLearning AI"
+      ],
+      "url": "https://kenney.nl/assets?q=audio",
+      "links": [
+        {
+          "url": "https://sfxmint.com/sets/ui-soft",
+          "label": "sfxmint.com"
+        }
+      ],
+      "summary": "Kenney 全系 CC0 零版权 UI 交互音效包；SFXMint（sfxmint.com/sets/ui-soft）专精柔和克制的现代软件微交互声。",
+      "usage": "口播标签弹出、数据卡勾选、荧光笔划过时的“清脆克制提示音”常备库。",
+      "why": "比剪辑软件自带烂大街“叮咚/嗖”高级两个段位，安静不抢人声。",
+      "steps": [
+        "在 Kenney 下载 Interface Sounds（CC0）存本地常备。",
+        "需要更温润的柔和点击声时，补查 https://sfxmint.com/sets/ui-soft。"
+      ],
+      "prompt": "本镜标签弹出与高亮配克制 UI 轻脆声（Kenney CC0 / SFXMint ui-soft 风格），音量压至 -18dB 不抢人声。",
+      "keywords": "Kenney SFXMint 声音"
+    },
+    {
+      "id": "opentake-standard",
+      "group": "做视频的工具",
+      "name": "分镜剪辑台",
+      "line": "单独替换一个镜头的内容",
+      "source": "opentake-standard · OpenMotion 三段式心智",
+      "via": [
+        "老萨 OpenVibe"
+      ],
+      "url": "https://github.com/saf1102/opentake-standard",
+      "links": [],
+      "summary": "老萨 OpenVibe 开源版剪辑台，沉淀了 OpenMotion 96 卡的「何时用 / 能换什么 / AI描述词」三段式心智与单镜局部重做理念。",
+      "usage": "学习如何用创作者自然语言而非前端术语组织动效库（原仓 AGPL-3.0，只吸心智不搬代码）。",
+      "why": "好工具应该让创作者按「说话意图」挑动效，而不是背 React 组件名。",
+      "steps": [
+        "看其 5 大类心智划分：空间运镜 / 图片转场 / 数字图表 / 语义结构 / 文字标题。",
+        "对照我们工作台已落地的三段式说明与一键复制编舞词。"
+      ],
+      "prompt": "为这个新母版补齐 OpenMotion 三段式说明：① 什么时候用；② 能换什么槽位；③ 可直接复制的中文编舞词。",
+      "keywords": "OpenTake Standard",
+      "recording": true
+    },
+    {
+      "id": "design-resources-dev",
+      "group": "声音和素材",
+      "name": "设计素材总目录",
+      "line": "按用途查图片和设计资源",
+      "source": "design-resources-for-developers · 1200+设计总目录",
+      "via": [
+        "VibeLearning AI"
+      ],
+      "url": "https://github.com/bradtraversy/design-resources-for-developers",
+      "links": [],
+      "summary": "6.7 万星超级素材字典！覆盖 38 类、1200+ 免费摄影、视频、图标、字体、插画、配色与音频站（入片须逐件核验具体许可）。",
+      "usage": "缺任何类型免费设计资源时的第一检索入口；严禁把仓库的 MIT 误当成具体素材的商用许可。",
+      "why": "VibeLearning AI 第 7 期强推的“拯救素材荒总目录”，几乎网罗全球所有高质量免费站点。",
+      "steps": [
+        "在 README 按 Ctrl+F 直跳 Stock Photos / Stock Videos / Sound Effects / Icons / Fonts。",
+        "只用于发现候选，选用前务必在原站确认 CC0 或商用授权并留存出处。"
+      ],
+      "prompt": "从 vetted 免费素材入口为本期视频挑 3 张留白干净、焦平面明确且可商用的配图候选，并附许可说明。",
+      "keywords": "Design Resources",
+      "recording": true
+    },
+    {
+      "id": "motion-explainer",
+      "group": "方法",
+      "name": "讲解动画手册",
+      "line": "把抽象概念拆成可见动作",
+      "source": "Motion Explainer · 代码动画导演手册",
+      "via": [
+        "一页枝鸥"
+      ],
+      "url": "https://github.com/jeszhou/motion-explainer/blob/main/references/director.md",
+      "links": [
+        {
+          "label": "项目主页",
+          "url": "https://github.com/jeszhou/motion-explainer"
+        }
+      ],
+      "summary": "一页枝鸥配套开源的 B-roll 讲解框架，最珍贵的是 references/director.md 导演自检手册与 FRAME.md 风格规范。",
+      "usage": "每次审片必过 director.md：检查每个动作到底有没有把概念讲透，砍掉无因果炫技。",
+      "why": "5 分钟就能读完的一流导演心法——关掉声音只看画面，观众也能看懂逻辑关系才是好动效。",
+      "steps": [
+        "直接点开链接精读 references/director.md。",
+        "审片时问自己：这一镜删掉后，观众对这句话的理解会变差吗？不会就换更有因果的视觉隐喻。"
+      ],
+      "prompt": "按 Motion Explainer 的 director.md 标准审查当前分镜：挑出所有“仅为动而动”的镜头，换成能一眼看懂因果的物理画面。",
+      "keywords": "Motion Explainer",
+      "recording": true
+    },
+    {
+      "id": "freesound",
+      "group": "声音和素材",
+      "name": "真实环境录音",
+      "line": "找纸张、木头和脚步声",
+      "source": "Freesound · 真实物理材质拟音首选",
+      "via": [
+        "浙大猫学长",
+        "VibeLearning AI"
+      ],
+      "url": "https://freesound.org/",
+      "links": [],
+      "summary": "全球最全的真实拟音社区：宣纸翻页、木块扣合、相机快门、机械键盘、茶盏轻落等真实录音，支持精确筛选 CC0。",
+      "usage": "可直接在终端跑 `npm run sfx -- search \"paper slide\" --license cc0`，或上官网试听筛选。",
+      "why": "真实物理声音是东方纸本与实体 3D 动效的灵魂，一秒拉掉廉价电子合成味。",
+      "steps": [
+        "搜「英文材质 + 动作 + 质感」（如 paper page turn crisp / wooden click dry / camera shutter）。",
+        "左侧勾 Creative Commons 0 免署名，优先挑评分人数多、开头干脆的录音。"
+      ],
+      "prompt": "npm run sfx -- search \"paper slide crisp\" --license cc0 --limit 6 --urls",
+      "keywords": "Freesound 声音"
+    },
+    {
+      "id": "remotion-motion-replica",
+      "group": "方法",
+      "name": "动作拆帧分析",
+      "line": "从连续帧量出速度曲线",
+      "source": "remotion-motion-replica · 逐帧复刻工作流",
+      "via": [
+        "五大美学网站"
+      ],
+      "url": "https://github.com/weibo-job/remotion-motion-replica",
+      "links": [],
+      "summary": "将参考视频里的爆款动效拆帧、量像素、反推物理曲线并用 Remotion 1:1 复刻成可复用组件的标准化流程。",
+      "usage": "以后刷到 3–6 秒绝佳动效发给我，就按「拆帧量参 → 原生物理实现 → 左右同屏对照验收」收进库。",
+      "why": "凭感觉看一眼写出来的仿制品永远“发呆”，唯有量构图、量曲线、同屏逐帧比对才能还原灵魂。",
+      "steps": [
+        "刷到好动效时记下精确起止秒数（建议 3–8 秒单镜）。",
+        "按拆帧规格书实现后，必须出「左原片 vs 右复刻」同屏对照图肉眼签收。"
+      ],
+      "prompt": "按逐帧复刻协议拆解这条参考片 [起止秒数]：先量构图比例、真实色值与运动节奏表，做完后出左原片右复刻对照图给我审。",
+      "keywords": "Remotion replica",
+      "recording": true
+    },
+    {
+      "id": "mixkit-music",
+      "group": "声音和素材",
+      "name": "短片配乐",
+      "line": "按乐器和节奏挑背景音乐",
+      "source": "Mixkit · 免版权铺底配乐与短过门",
+      "via": [
+        "浙大猫学长",
+        "VibeLearning AI"
+      ],
+      "url": "https://mixkit.co/free-stock-music/",
+      "links": [],
+      "summary": "免注册直听直下的高质量背景音乐库，按 Minimal / Ambient / Acoustic / Lo-Fi 情绪精细分类。",
+      "usage": "口播铺底 BGM 与章节短过门备选；留存来源页记录，且交付时用 deliver.py 保留无配乐版 no-bgm.mp4。",
+      "why": "Minimal 与 Ambient 分类极易筛出安静稳重、不和人声抢频段的优质铺底轨。",
+      "steps": [
+        "筛 Minimal 或 Ambient 纯音乐（避开人声吟唱与尖锐高频）。",
+        "口播混音 BGM 压低至 -24dB ~ -28dB，保留人声清透。"
+      ],
+      "prompt": "用 deliver.py 输出三版成片（review.mp4 / 零重编码 no-bgm.mp4 / clean 剪映分轨），确保 BGM 可随时无损替换。",
+      "keywords": "Mixkit 音乐"
+    }
+  ],
+  "methods": [
+    {
+      "id": "method-1",
+      "group": "方法",
+      "name": "流程与结构",
+      "line": "画流程和结构",
+      "sample": "card-draw-svg-trace",
+      "source": "制作路径 · 流程与结构",
+      "summary": "React + SVG + pchipTrack",
+      "usage": "动态对象极密出现实测瓶颈再升 Canvas / PixiJS；绝不另起时钟",
+      "links": [
+        {
+          "url": "https://www.remotion.dev/",
+          "label": "Remotion"
+        },
+        {
+          "url": "https://pixijs.com/",
+          "label": "PixiJS"
+        }
+      ],
+      "prompt": "请为【换成你的内容】设计「流程与结构」镜头。先用 React + SVG + pchipTrack。动态对象极密出现实测瓶颈再升 Canvas / PixiJS；绝不另起时钟。写清对象、动作和最终画面。"
+    },
+    {
+      "id": "method-2",
+      "group": "方法",
+      "name": "手绘白板",
+      "line": "让笔迹沿着轮廓生长",
+      "sample": "lemo-whiteboard",
+      "source": "制作路径 · 手绘白板",
+      "summary": "SVG 路径描边动画",
+      "usage": "需强手绘草图质感时用 Rough.js，锁死随机种子预生成按帧揭示",
+      "links": [
+        {
+          "url": "https://roughjs.com/",
+          "label": "Rough.js"
+        }
+      ],
+      "prompt": "请为【换成你的内容】设计「手绘白板」镜头。先用 SVG 路径描边动画。需强手绘草图质感时用 Rough.js，锁死随机种子预生成按帧揭示。写清对象、动作和最终画面。"
+    },
+    {
+      "id": "method-3",
+      "group": "方法",
+      "name": "水彩与蜡笔",
+      "line": "把颜料的湿边留在画面里",
+      "sample": "lemo-watercolor",
+      "source": "制作路径 · 水彩与蜡笔",
+      "summary": "按镜旁路不进默认包",
+      "usage": "用 p5.brush 离线烘焙单镜序列，防依赖上一帧的笔触拖帧漂移",
+      "links": [
+        {
+          "url": "https://github.com/acamposuribe/p5.brush",
+          "label": "p5.brush"
+        }
+      ],
+      "prompt": "请为【换成你的内容】设计「水彩与蜡笔」镜头。先用 按镜旁路不进默认包。用 p5.brush 离线烘焙单镜序列，防依赖上一帧的笔触拖帧漂移。写清对象、动作和最终画面。"
+    },
+    {
+      "id": "method-4",
+      "group": "方法",
+      "name": "字幕与动态标题",
+      "line": "让标题跟着重音落下",
+      "sample": "lemo-swiss-motion",
+      "source": "制作路径 · 字幕与动态标题",
+      "summary": "React 排字 + 遮罩/弹簧曲线",
+      "usage": "特殊字形才拆 SVG 路径；配合思源可变字体轴做字重节奏",
+      "links": [
+        {
+          "url": "https://fonts.google.com/",
+          "label": "Google Fonts"
+        }
+      ],
+      "prompt": "请为【换成你的内容】设计「字幕与动态标题」镜头。先用 React 排字 + 遮罩/弹簧曲线。特殊字形才拆 SVG 路径；配合思源可变字体轴做字重节奏。写清对象、动作和最终画面。"
+    },
+    {
+      "id": "method-5",
+      "group": "方法",
+      "name": "软件与网页实操",
+      "line": "标出录屏里的关键操作",
+      "sample": "lemo-living-screencast",
+      "source": "制作路径 · 软件与网页实操",
+      "summary": "真机录屏 / 2× 真页抓取 + React 标注",
+      "usage": "操作证据与演示分开，点击须有前后态；严禁手画假 UI 冒充真界面",
+      "links": [
+        {
+          "url": "https://github.com/Vincentwei1021/video-shotcraft",
+          "label": "Shotcraft"
+        }
+      ],
+      "prompt": "请为【换成你的内容】设计「软件与网页实操」镜头。先用 真机录屏 / 2× 真页抓取 + React 标注。操作证据与演示分开，点击须有前后态；严禁手画假 UI 冒充真界面。写清对象、动作和最终画面。"
+    },
+    {
+      "id": "method-6",
+      "group": "方法",
+      "name": "基础数据图表",
+      "line": "为数字找合适的图表",
+      "sample": "card-chart-live-moves",
+      "source": "制作路径 · 基础数据图表",
+      "summary": "M12 / M13 / E02 叠纸柱或手写 SVG",
+      "usage": "标准图型高频复用再评估 Chart.js（务必关闭其异步默认动画）",
+      "links": [
+        {
+          "url": "https://www.chartjs.org/",
+          "label": "Chart.js"
+        }
+      ],
+      "prompt": "请为【换成你的内容】设计「基础数据图表」镜头。先用 M12 / M13 / E02 叠纸柱或手写 SVG。标准图型高频复用再评估 Chart.js（务必关闭其异步默认动画）。写清对象、动作和最终画面。"
+    },
+    {
+      "id": "method-7",
+      "group": "方法",
+      "name": "网络拓扑与树图",
+      "line": "交代节点怎样连起来",
+      "sample": "card-integration-hub-map",
+      "source": "制作路径 · 网络拓扑与树图",
+      "summary": "D3 仅算布局，SVG/React 绘制",
+      "usage": "力导向图锁死初始坐标和迭代数，保证乱序寻帧完全确定",
+      "links": [
+        {
+          "url": "https://d3js.org/",
+          "label": "D3.js"
+        }
+      ],
+      "prompt": "请为【换成你的内容】设计「网络拓扑与树图」镜头。先用 D3 仅算布局，SVG/React 绘制。力导向图锁死初始坐标和迭代数，保证乱序寻帧完全确定。写清对象、动作和最终画面。"
+    },
+    {
+      "id": "method-8",
+      "group": "方法",
+      "name": "地理路线与地图",
+      "line": "让路线随行程展开",
+      "sample": "lemo-satellite-briefing",
+      "source": "制作路径 · 地理路线与地图",
+      "summary": "简路线直接用 SVG 路径生长",
+      "usage": "需真地理投影、瓦片底图或分级缩放再升 MapLibre（锁版本与署名）",
+      "links": [
+        {
+          "url": "https://maplibre.org/",
+          "label": "MapLibre"
+        }
+      ],
+      "prompt": "请为【换成你的内容】设计「地理路线与地图」镜头。先用 简路线直接用 SVG 路径生长。需真地理投影、瓦片底图或分级缩放再升 MapLibre（锁版本与署名）。写清对象、动作和最终画面。"
+    },
+    {
+      "id": "method-9",
+      "group": "方法",
+      "name": "2.5D 分层视差",
+      "line": "用前后景表现距离",
+      "sample": "card-depth-layer-moves",
+      "source": "制作路径 · 2.5D 分层视差",
+      "summary": "多层独立相机位移与景深",
+      "usage": "只要露出侧面厚度或真实地面斜向投影，立刻升真 Three.js 几何",
+      "links": [
+        {
+          "url": "https://threejs.org/",
+          "label": "Three.js"
+        }
+      ],
+      "prompt": "请为【换成你的内容】设计「2.5D 分层视差」镜头。先用 多层独立相机位移与景深。只要露出侧面厚度或真实地面斜向投影，立刻升真 Three.js 几何。写清对象、动作和最终画面。"
+    },
+    {
+      "id": "method-10",
+      "group": "方法",
+      "name": "写实产品演示",
+      "line": "看产品表面的光怎样走",
+      "sample": "lemo-glass-product",
+      "source": "制作路径 · 写实产品演示",
+      "summary": "Three.js PBR 轻展台",
+      "usage": "复杂金属反射、焦散或精密机械结构用 Blender Python API 离线回传",
+      "links": [
+        {
+          "url": "https://docs.blender.org/api/current/",
+          "label": "Blender API"
+        }
+      ],
+      "prompt": "请为【换成你的内容】设计「写实产品演示」镜头。先用 Three.js PBR 轻展台。复杂金属反射、焦散或精密机械结构用 Blender Python API 离线回传。写清对象、动作和最终画面。"
+    },
+    {
+      "id": "method-11",
+      "group": "方法",
+      "name": "浏览器实时 3D",
+      "line": "让镜头穿过立体空间",
+      "sample": "card-basic-3d-scene",
+      "source": "制作路径 · 浏览器实时 3D",
+      "summary": "Three.js 无影弧幕 + 倒角厚板 + 真阴影",
+      "usage": "复用本库 stackBar3d / Puzzle3D / StandUpCard 原语，重渲染交 Blender",
+      "links": [
+        {
+          "url": "https://threejs.org/",
+          "label": "Three.js"
+        }
+      ],
+      "prompt": "请为【换成你的内容】设计「浏览器实时 3D」镜头。先用 Three.js 无影弧幕 + 倒角厚板 + 真阴影。复用本库 stackBar3d / Puzzle3D / StandUpCard 原语，重渲染交 Blender。写清对象、动作和最终画面。"
+    },
+    {
+      "id": "method-12",
+      "group": "方法",
+      "name": "数学与算法推导",
+      "line": "用图形拆解等量关系",
+      "sample": "mg-bauhaus",
+      "source": "制作路径 · 数学与算法推导",
+      "summary": "简单公式用 SVG / KaTeX",
+      "usage": "需连续公式变形与几何证明时用 Manim 固定帧率渲染回传",
+      "links": [
+        {
+          "url": "https://www.manim.community/",
+          "label": "Manim"
+        }
+      ],
+      "prompt": "请为【换成你的内容】设计「数学与算法推导」镜头。先用 简单公式用 SVG / KaTeX。需连续公式变形与几何证明时用 Manim 固定帧率渲染回传。写清对象、动作和最终画面。"
+    },
+    {
+      "id": "method-13",
+      "group": "方法",
+      "name": "大量粒子与群集",
+      "line": "追踪成群的点怎样聚散",
+      "sample": "mg-380710",
+      "source": "制作路径 · 大量粒子与群集",
+      "summary": "2D Canvas（先测渲染耗时）",
+      "usage": "超高密度精灵群才升 PixiJS；粒子装饰绝不能冒充画面有效信息变化",
+      "links": [
+        {
+          "url": "https://pixijs.com/",
+          "label": "PixiJS"
+        }
+      ],
+      "prompt": "请为【换成你的内容】设计「大量粒子与群集」镜头。先用 2D Canvas（先测渲染耗时）。超高密度精灵群才升 PixiJS；粒子装饰绝不能冒充画面有效信息变化。写清对象、动作和最终画面。"
+    },
+    {
+      "id": "method-14",
+      "group": "方法",
+      "name": "实拍合成与交付",
+      "line": "把拍摄素材按时间线排好",
+      "sample": "card-timeline-travel",
+      "source": "制作路径 · 实拍合成与交付",
+      "summary": "Remotion 编排 + FFmpeg 封装",
+      "usage": "抠像与跟踪按单镜出独立前景；交付走 deliver.py 三版分轨",
+      "links": [
+        {
+          "url": "https://github.com/kajisho5/ffmpeg-skill",
+          "label": "FFmpeg Skill"
+        }
+      ],
+      "prompt": "请为【换成你的内容】设计「实拍合成与交付」镜头。先用 Remotion 编排 + FFmpeg 封装。抠像与跟踪按单镜出独立前景；交付走 deliver.py 三版分轨。写清对象、动作和最终画面。"
+    },
+    {
+      "id": "method-15",
+      "group": "方法",
+      "name": "音频驱动与卡点",
+      "line": "对齐口播、波形与动作",
+      "sample": "card-voice-waveform-live",
+      "source": "制作路径 · 音频驱动与卡点",
+      "summary": "显式词锚点 marks.ts + PCM 离线特征",
+      "usage": "30fps 每帧读 1,600 个 48kHz 样本算包络；口播节奏仍以词锚点为准",
+      "links": [
+        {
+          "url": "https://freesound.org/",
+          "label": "Freesound"
+        }
+      ],
+      "prompt": "请为【换成你的内容】设计「音频驱动与卡点」镜头。先用 显式词锚点 marks.ts + PCM 离线特征。30fps 每帧读 1,600 个 48kHz 样本算包络；口播节奏仍以词锚点为准。写清对象、动作和最终画面。"
+    },
+    {
+      "id": "method-16",
+      "group": "方法",
+      "name": "动画的预备与落位",
+      "line": "用预备和回稳交代重量",
+      "sample": "card-impact-feedback",
+      "source": "《生命的幻象》（The Illusion of Life）",
+      "summary": "藏书卷壹 · 动画十二法则",
+      "steps": [
+        "Staging（演出布局）铁律：同一瞬间画面里只允许 1 个绝对视觉中心；写口播稿每句下面直接打括号写清脑海里的唯一画面，别丢纯文字给 AI 吐平铺 PPT。",
+        "三拍物理运动：任何重要动作都应具备「预备 → 撞击落位 → 回稳」，告别关键帧速度归零的机械卡顿。",
+        "持续空间逻辑：让同一实体对象跨镜头延续变形或推拉，远比不断硬切新卡片更让观众跟得住。"
+      ],
+      "prompt": "请为【换成你的内容】安排一次完整动作，先写唯一视觉中心，再分解预备、撞击落位和回稳。说明前后两个画面如何用同一对象接住。"
+    },
+    {
+      "id": "method-17",
+      "group": "方法",
+      "name": "剪辑的六个判断",
+      "line": "按情绪和视线找剪辑点",
+      "sample": "card-montage-rhythm-moves",
+      "source": "《眨眼之间》（In the Blink of an Eye）",
+      "summary": "藏书卷贰 · 剪辑六要素",
+      "steps": [
+        "剪辑权重金字塔：情绪（51%）> 故事（23%）> 节奏（10%）> 视线与空间连贯（合计 16%）。",
+        "破除工具焦虑：全网 90% 教程都在拿最后 16% 的花哨工具制造焦虑；脑中有画面、耳中有节拍，比囤十几个复杂工作台管用十倍。",
+        "读稳与呼吸：关键信息给 0.85s–1.65s 停稳阅读，不为“必须动”晃走文字，也不让画面连续僵死超过 1 秒。"
+      ],
+      "prompt": "逐个检查【换成你的内容】的切点。标出人物情绪、观众视线和动作节奏，说明下一镜增加了什么，删去重复信息的切换。"
+    },
+    {
+      "id": "method-18",
+      "group": "方法",
+      "name": "留白与镜头练习",
+      "line": "从留白、构图练到镜头选择",
+      "sample": "lemo-ink-wash",
+      "source": "老坛视觉弹药库 · 日常四步修炼",
+      "summary": "藏书卷叁 · 东方留白与审美工程",
+      "steps": [
+        "一 · 宣纸留白减法：学栀白视觉与芥末设计，先删掉一切多余边框、杂色标签与硬线条，让材质肌理、字号反差与 60%+ 留白自己说话。",
+        "二 · 白模拆骨不抄皮：学一页枝鸥，刷到爆款动效剥离色彩只留运动骨架，再穿进自己的宣纸/黑金指纹。",
+        "三 · 三方案静帧先拍板：做定制新镜前，先让 AI 用 5 分钟出 3 套物理隐喻静帧对比，选中再写逐帧动画。",
+        "四 · 极简三件套闭环：每期只建 脚本.md（带括号画面指令）+ 口播/ + 参考/，出片用 VS Code 审片插件画框返修。"
+      ],
+      "prompt": "为【换成你的内容】画三种构图草案。每种只留一个视觉中心，用留白和字号拉开主次，先交代动作前后会看到什么。"
+    }
+  ],
+  "sources": [
+    {
+      "name": "一页枝鸥",
+      "note": "白模骨架 × 风格混搭 × Overlay Studio"
+    },
+    {
+      "name": "浙大猫学长",
+      "note": "vibe-motion × 迪士尼12法则 × 真实拟音"
+    },
+    {
+      "name": "VibeLearning AI",
+      "note": "单一画廊桌面 × 真页证据抓取 × 15工具路由"
+    },
+    {
+      "name": "光郡",
+      "note": "极简三件套 × Staging铁律 × VS Code审片"
+    },
+    {
+      "name": "阿杜导演",
+      "note": "adunext × 宏场景镜头组 × 3D时钟 × MEP"
+    },
+    {
+      "name": "老萨 OpenVibe",
+      "note": "OpenMotion 96卡 × OpenTake 剪辑台"
+    },
+    {
+      "name": "秋实KL",
+      "note": "7 大 AI 视频 Skill 全景横评"
+    },
+    {
+      "name": "nana娜娜呀",
+      "note": "6-Skill 包装链路 × 交互动效品味"
+    },
+    {
+      "name": "斯乌苏（AI版）",
+      "note": "10 个高级感交互网页 × Vibe Coding 灵感"
+    },
+    {
+      "name": "Park Studio",
+      "note": "zinan92 · 2,656 款视觉与动效全量库"
+    },
+    {
+      "name": "栀白视觉",
+      "note": "东方纸本浮雕"
+    },
+    {
+      "name": "语图",
+      "note": "汉字里的山河"
+    },
+    {
+      "name": "芥末设计",
+      "note": "东方留白界面"
+    }
+  ],
+  "sourceNotes": [
+    {
+      "name": "Park Studio",
+      "core": "本站直嵌 Park Studio 全量 2,656 款视觉与动效资产（258 条动效与运镜含 213 段场景卡样片 + 124 视频模板 + 352 图片风格 + 1,922 爆款案例），进屏静音循环播放样片并清晰标注 MIT / Apache-2.0 许可状态。",
+      "note": "找动效、转场、虚拟镜头、数据动画与 MG 风格灵感时，直接点顶栏「素材库」或卡片「直达」即可站内秒开，电脑与手机随时可刷。"
+    },
+    {
+      "name": "东方视觉与UI",
+      "core": "将宣纸浮雕、山水留白、朱砂印章与现代低饱和轻质感 UI 融合，彻底打破冰冷工程师模板感。",
+      "note": "重点学纸本触感、克制低饱和配色、呼吸留白与轻质感微立体控件。"
+    },
+    {
+      "name": "五大美学网站",
+      "core": "把工作室级高级感拆解为网格、APCA 12 阶色板、脱色动效词典与弹簧参数契约。",
+      "note": "开工前刷 5 分钟，专治前 3 秒跳出、廉价高饱和配色与无物理惯性的 PPT 感。"
+    },
+    {
+      "name": "斯乌苏（AI版）",
+      "core": "专治 AI 做个人网站“长一个样”的审美疲劳，按 10 种高辨识度前端微交互（3D 翻转/滚动叙事/3D 透视/物理碰撞/音效/惯性拖拽/悬停预览）拆解小众高审美站点。",
+      "note": "做个人主页、作品集或产品落地页前先刷这 10 个案例，直接复制对应复刻提示词给 AI。"
+    },
+    {
+      "name": "一页枝鸥",
+      "core": "A-roll（透明口播叠层）与 B-roll（全屏动画）分治；动作白模化、风格两两混搭裂变、搭建可视化参考图鉴。",
+      "note": "她反复强调「工作流只占 40%，剩下 60% 靠风格库、动效白模库与专业运镜词库」。"
+    },
+    {
+      "name": "浙大猫学长",
+      "core": "用持续空间逻辑（persistent objects）串联镜头因果，并用 Sound Skill 将真实材质拟音精确卡到撞击峰值帧。",
+      "note": "开源了 vibe-motion/skills、sound 与 auto-motion，是连贯叙事动效的直接标杆。"
+    },
+    {
+      "name": "VibeLearning AI",
+      "core": "整片待在同一张暖白画廊桌面，用双态口播画中画 + 2×真页荧光笔 + 3D叠纸柱与物理可视化讲透概念。",
+      "note": "第 7 期完整梳理了设计资源总目录、FFmpeg 四步门禁与 15 类渲染工具升级路线。"
+    },
+    {
+      "name": "光郡",
+      "core": "打开 AI 前写好带括号画面指令的脚本（每瞬唯一视觉中心 Staging），出片后在 VS Code 画框返修。",
+      "note": "强调情绪(51%)+故事(23%)+节奏(10%)远大于工具(16%)；其 motion-archive 沉淀了复刻防翻车红线。"
+    },
+    {
+      "name": "秋实KL",
+      "core": "系统对比网页宣传片（Shotcraft）、三方案静帧防抽卡（Xilo）、99画风（Lemo）、35艺术画风（Huashu）与中文口播（Dashi）。",
+      "note": "最稳策略是「拆机制吸收，按单镜旁路调用」，切忌 7 套全装导致工程分裂。"
+    },
+    {
+      "name": "阿杜导演",
+      "core": "用多镜宏场景组替代零散单卡，用 u(t)=s+(t-a)×r 锁死 3D 表面口播口型，并以乱序寻帧守卫确定性。",
+      "note": "其 PRINCIPLES.md 与 CHECKS.md 把 AI 视频推向工业级可复现工程。"
+    },
+    {
+      "name": "老萨 OpenVibe",
+      "core": "用创作者自然语言（「什么时候用 / 能换什么 / AI描述词」）组织动效资产，并拆解粗剪/配乐/音效三技能。",
+      "note": "非常适合学习如何用创作者心智而非前端术语设计工作台交互。"
+    },
+    {
+      "name": "nana娜娜呀",
+      "core": "串联分镜、HyperFrames / Remotion / OpenMotion 包装工具，强调以顶级交互设计文章校准动效阻尼品味。",
+      "note": "推荐的 Emil Kowalski《Great Animations》是治“动画发呆发木”的必读文章。"
+    }
+  ]
+}

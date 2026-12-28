@@ -1,125 +1,122 @@
 import { esc } from './catalog.js';
 
-export function preview(item, detail = false) {
+export function preview(item, detail = false, small = false) {
   const focus = detail || !Number.isFinite(item.focusY) ? '' : ' style="object-position:50% ' + item.focusY + '%"';
-  const cover = '<img' + focus + ' alt="' + esc(item.name) + '" loading="' + (detail ? 'eager' : 'lazy') +
+  const cover = '<img' + focus + ' alt="' + esc(item.name) + '" loading="' + ((detail || item.pan) ? 'eager' : 'lazy') +
     '" decoding="async" referrerpolicy="no-referrer" src="' + esc(item.preview) + '">';
   if (!item.video) {
-    // 封面尚未到达或外站不可用时，直接展示该条目的文字扉页。
+    // 外链封面不可用时保留作品名和类型，作者信息只显示在详情里。
     const fallback = item.kind === 'cases' ?
       '<span class="cover-note"><small>原帖案例 · ' + esc(item.cat) + '</small><strong>' +
-      esc(item.name) + '</strong><small>' + esc(item.by) + '</small></span>' : '';
+      esc(item.name) + '</strong></span>' : '';
     return fallback + cover;
   }
+  const src = small ? item.video.replace('/static/', '/static/small/') : item.video;
   const attrs = detail ? 'controls poster="' + esc(item.preview) + '" src="' : 'data-src="';
   return (detail ? '' : cover) + '<video muted playsinline loop preload="none" ' +
-    attrs + esc(item.video) + '" aria-label="' + esc(item.name) + '"></video>';
+    attrs + esc(src) + '" aria-label="' + esc(item.name) + '"></video>';
 }
 
 document.addEventListener('error', e => {
   if (e.target.matches?.('.media img')) e.target.hidden = true;
 }, true);
 
-// 同一时刻只给可见面积最大的六个视频分配播放名额，弹窗打开时只播放样片。
-const limit = 6;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const visible = new Map();
-const playing = new Set();
+const visible = new Set();
+const watched = new Set();
+const pending = new WeakMap();
 let detail = null;
-let hovered = null;
-let queued = false;
-let fast = false;
-let settle;
-let lastY = scrollY;
-let lastTime = performance.now();
-
-// 快速掠过时只启动一段新预览，其他卡保留封面。慢滚或停下后恢复正常配额。
-window.addEventListener('scroll', () => {
-  const now = performance.now();
-  const distance = Math.abs(scrollY - lastY);
-  if (distance > Math.max(20, (now - lastTime) * 1.45)) {
-    if (!fast) {
-      fast = true;
-      schedule();
-    }
-    clearTimeout(settle);
-    settle = setTimeout(() => { fast = false; schedule(); }, 130);
-  }
-  lastY = scrollY;
-  lastTime = now;
-}, {passive: true});
 
 function play(v) {
   if (!v.src && v.dataset.src) v.src = v.dataset.src;
   v.muted = true;
   v.play().then(() => {
-    // 首帧送往合成器后才遮住封面，避免视频刚挂载时闪黑。
+    // 合成器拿到视频首帧后再盖住底图，首帧解码期间一直显示真实封面。
     const ready = () => { if (!v.paused) v.classList.add('ready'); };
     if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(ready);
     else ready();
-  }).catch(() => { /* 用户禁止自动播放或滚动中断时保留静帧。 */ });
+  }).catch(() => { /* 自动播放被禁用时保留静帧。 */ });
 }
 
-function sync() {
-  queued = false;
-  const active = !document.hidden && !reduced.matches;
-  const picks = active && !detail ? [...visible.keys()].sort((a, b) =>
-    (b === hovered) - (a === hovered) || visible.get(b) - visible.get(a) ||
-    Number(playing.has(b)) - Number(playing.has(a))
-  ).slice(0, fast ? 1 : limit) : [];
-  for (const v of playing) {
-    if (!picks.includes(v)) {
-      v.pause();
-      playing.delete(v);
-    }
-  }
-  for (const v of picks) {
-    if (!playing.has(v)) {
-      playing.add(v);
-      play(v);
-    }
+function release(v) {
+  clearTimeout(pending.get(v));
+  pending.delete(v);
+  v.pause();
+  v.classList.remove('ready');
+  if (v.hasAttribute('src')) {
+    v.removeAttribute('src');
+    v.load();
   }
 }
 
-function schedule() {
-  if (queued) return;
-  queued = true;
-  requestAnimationFrame(sync);
+function sync(v) {
+  if (visible.has(v) && !detail && !document.hidden && !reduced.matches) {
+    clearTimeout(pending.get(v));
+    pending.delete(v);
+    if (v.paused) play(v);
+  } else {
+    v.pause();
+    // 离屏即停，短时回滚可接着播放。真正离开后释放视频解码器。
+    if (!visible.has(v) && !pending.has(v) && v.hasAttribute('src')) {
+      pending.set(v, setTimeout(() => release(v), 360));
+    }
+  }
 }
 
-const observer = new IntersectionObserver(entries => {
+function intersectionChanged(entries) {
   for (const {target, intersectionRatio} of entries) {
-    if (target.isConnected && intersectionRatio > 0) visible.set(target, intersectionRatio);
+    if (!watched.has(target)) continue;
+    if (intersectionRatio > 0) visible.add(target);
     else visible.delete(target);
+    sync(target);
   }
-  schedule();
-}, { threshold: [0, .01, .25, .5, .75, .98] });
+}
+
+// 顶栏下方才是实际能看见的区域。手机换行或窗口缩放时重算遮挡高度。
+const topbar = document.querySelector('.topbar');
+let observer;
+let inset;
+function observeViewport() {
+  const height = topbar.offsetHeight;
+  if (height === inset) return;
+  inset = height;
+  observer?.disconnect();
+  observer = new IntersectionObserver(intersectionChanged, {
+    rootMargin: '-' + height + 'px 0px 0px', threshold: [0, .0001]
+  });
+  for (const v of watched) observer.observe(v);
+}
+observeViewport();
+new ResizeObserver(observeViewport).observe(topbar);
 
 export function watchPreviews() {
-  observer.disconnect();
-  visible.clear();
-  hovered = null;
-  sync();
+  for (const v of watched) {
+    if (v.isConnected) continue;
+    observer.unobserve(v);
+    visible.delete(v);
+    watched.delete(v);
+    release(v);
+  }
   for (const v of document.querySelectorAll('video[data-src]')) {
+    if (watched.has(v)) continue;
+    watched.add(v);
     observer.observe(v);
-    v.onpointerenter = () => { hovered = v; schedule(); };
-    v.onpointerleave = () => { hovered = null; schedule(); };
   }
 }
 
 export function showDetail(dialog) {
   detail?.querySelector('video')?.pause();
   detail = dialog;
-  sync();
+  for (const v of visible) sync(v);
   const video = detail?.querySelector('video');
   if (video && !reduced.matches && !document.hidden) play(video);
 }
 
 function update() {
   if (document.hidden || reduced.matches) detail?.querySelector('video')?.pause();
-  sync();
+  for (const v of visible) sync(v);
 }
 
 document.addEventListener('visibilitychange', update);
 reduced.addEventListener('change', update);
-window.addEventListener('pageshow', sync);
+window.addEventListener('pageshow', update);

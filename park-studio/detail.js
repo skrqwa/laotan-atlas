@@ -151,3 +151,49 @@ box.addEventListener('close', () => {
   url.searchParams.delete('item');
   history.replaceState(null, '', url);
 });
+
+
+// 藏品和素材共用同一个原生弹窗。完整手记、来源和指令只在打开时创建。
+export function openFolio(entry, media, trigger) {
+  opener = trigger;
+  const links = entry.links || [];
+  const direct = entry.url || links[0]?.url || './park-studio/?item=' + encodeURIComponent(entry.sample);
+  const sample = media.sample;
+  const samplePage = sample?.page && sample.page !== sample.url ? '　' + link(sample.page, '模板页') : '';
+  const info = sample ? `<br>样片　${link(sample.url, sample.name)}${samplePage} · ${esc(sample.repo)} · ${esc(sample.lic)}` : '';
+  const origin = entry.via ? '　' + esc(entry.via.join('、')) : '';
+  const more = links.filter(x => x.url !== direct).map(x => link(x.url, x.label)).join('　');
+  const notice = entry.via && !sample ? '<br>原站内容归各权利人所有，使用前请查阅来源许可。' : '';
+  box.innerHTML = `<div class="detail">
+    <header class="detail-head">
+      <div><small>${entry.via ? '精选藏品' : '方法手记'}　/　${esc(entry.group)}</small>
+      <h2 id="modalTitle">${esc(entry.name)}</h2></div>
+      <button id="closeModal" autofocus aria-label="关闭详情" title="关闭（Esc）">×</button>
+    </header>
+    <div class="detail-content">
+      <div class="visual">
+        <div class="media${entry.id === 'pexels-pixabay-videos' ? ' source-crop' : ''}">${preview(media, true)}</div>
+        <p class="summary">${esc(entry.summary)}</p>
+        <div class="sources">${esc(media.note)}<br>来源　${entry.url ? link(entry.url, entry.source) : esc(entry.source)}${origin}
+          ${info}${notice}${more ? '<br>' + more : ''}<br><a href="./credits.html#${entry.via ? entry.id : 'methods'}">致谢与许可 ↗</a></div>
+      </div>
+      <div class="writing reading">
+        <h3>手记</h3>
+        ${entry.usage ? '<p>' + esc(entry.usage) + '</p>' : ''}
+        ${entry.why ? '<p>' + esc(entry.why) + '</p>' : ''}
+        ${entry.steps ? '<ul>' + entry.steps.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul>' : ''}
+        <h3>可复制指令</h3>
+        <div id="promptText" class="prompt" tabindex="0">${esc(entry.prompt)}</div>
+      </div>
+    </div>
+    <div class="detail-actions">
+      ${link(direct, entry.url ? '直达' : links[0]?.label || '查看样片')}
+      <button id="modalCopy" class="primary" aria-live="polite">复制指令</button>
+    </div>
+  </div>`;
+  const copy = box.querySelector('#modalCopy');
+  copy.onclick = () => copyText(copy, entry.prompt);
+  box.querySelector('#closeModal').onclick = () => box.close();
+  box.showModal();
+  showDetail(box);
+}

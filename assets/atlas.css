@@ -198,3 +198,12 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   html { scroll-behavior: auto !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.site-foot {
+  position: relative; border-top: 1px solid var(--border-soft); margin-top: 38px; padding-block: 24px;
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px;
+  color: var(--ink-2); font-size: 14px;
+}
+.site-foot a { color: var(--cinnabar); text-underline-offset: .2em; }
+.site-foot a:hover { text-decoration: underline; }
+@media(max-width:780px) { .site-foot { font-size: 13px; } }

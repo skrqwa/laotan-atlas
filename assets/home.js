@@ -3,7 +3,7 @@ import { preview, watchPreviews } from '../park-studio/previews.js';
 
 const reel = document.getElementById('reel');
 try {
-  const { groups, prompts, strip, words } = await loadCatalog();
+  const { groups, prompts, strip, words, byId } = await loadCatalog();
   const totals = { Total: groups.all.length, Image: groups.image.length, Motion: groups.motion.length, Prompts: prompts };
   for (const [key, value] of Object.entries(totals)) {
     document.getElementById('stock' + key).textContent = count(value);
@@ -19,6 +19,9 @@ try {
   reel.innerHTML = `<div class="reel-track"><div class="reel-strip">${row(false)}</div>
     <div class="reel-strip" aria-hidden="true">${row(true)}</div></div>`;
   watchPreviews();
+  import('./collection.js').then(m => m.showCollection(byId)).catch(() => {
+    document.getElementById('folioGrid').textContent = '藏品载入失败，请刷新重试。';
+  });
 } catch {
   reel.textContent = '素材目录未能加载，请通过本地 HTTP 服务打开网站后刷新。';
 }

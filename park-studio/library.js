@@ -16,25 +16,35 @@ let db;
 let onPage = new Map();
 const copyIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>';
 
-function license(item) {
-  if (item.kind === 'cases') return '外链无统一授权';
-  if (item.lic.includes('Attribution')) return 'MIT · 须署名';
-  if (item.lic.startsWith('MIT（')) return 'MIT · 见许可文件';
-  if (item.lic === '没写许可') return '未注明许可';
-  return item.lic || '未注明许可';
+const densityKey = 'laotan_atlas_density';
+const layouts = [...$('density').querySelectorAll('button')];
+
+function setLayout(value) {
+  const selected = layouts.find(x => x.dataset.density === value) || layouts[0];
+  state.density = selected.dataset.density;
+  $('grid').className = 'grid ' + state.density;
+  for (const b of layouts) b.setAttribute('aria-pressed', b === selected);
 }
 
 function card(item) {
   const {id, name} = item;
+  const media = preview(item, false, state.density !== 'large');
+  if (state.density === 'thumb') {
+    return `<article class="card">
+      <button class="media" data-view="${esc(id)}" aria-label="查看${esc(name)}详情">
+        ${media}<span class="hover-title">${esc(name)}</span>
+      </button>
+    </article>`;
+  }
   const action = item.prompt
     ? `<button type="button" class="copy" data-copy="${esc(id)}">${copyIcon}复制提示词</button>`
     : `<a class="copy" href="${esc(item.url)}" target="_blank" rel="noopener">看原帖 ↗</a>`;
   const type = ['all', 'featured'].includes(state.kind) ? kinds[item.kind] : item.cat;
   return `<article class="card">
-    <button class="media" data-view="${esc(id)}" aria-label="查看${esc(name)}详情">${preview(item)}</button>
+    <button class="media" data-view="${esc(id)}" aria-label="查看${esc(name)}详情">${media}</button>
     <div class="card-body">
       <button class="name" title="${esc(name)}" data-view="${esc(id)}">${esc(name)}</button>
-      <div class="bottom"><small title="${esc(type)} · ${esc(item.lic)}"><span>${esc(type)}</span><i class="license">${esc(license(item))}</i></small>${action}</div>
+      <div class="bottom"><small>${esc(type)}</small>${action}</div>
     </div>
   </article>`;
 }
@@ -46,7 +56,6 @@ function guideCard({id, label, phrase}) {
     <div class="card-body">
       <div class="example-head">
         <button class="name" data-view="${esc(id)}">${esc(label)}</button>
-        <small title="${esc(item.lic)}">${esc(license(item))}</small>
         <button class="copy" data-phrase="${esc(phrase)}" title="复制这句话">${copyIcon}复制</button>
       </div>
       <p><span>跟 AI 可以这么说：</span>${esc(phrase)}</p>
@@ -72,6 +81,12 @@ function renderControls() {
   for (const button of $('kindSeg').children) {
     button.setAttribute('aria-pressed', button.dataset.kind === state.kind);
   }
+  // 由深链接进入后面的分类时，只横向移动标签栏，保留页面的阅读位置。
+  const tabs = $('kindSeg');
+  const active = tabs.querySelector('[aria-pressed=true]').getBoundingClientRect();
+  const bounds = tabs.getBoundingClientRect();
+  if (active.right > bounds.right) tabs.scrollLeft += active.right - bounds.right + 8;
+  else if (active.left < bounds.left) tabs.scrollLeft -= bounds.left - active.left + 8;
   const category = $('category');
   category.hidden = ['featured', 'all'].includes(state.kind);
   if (!category.hidden) {
@@ -159,7 +174,6 @@ function listen() {
       state.filter = 'all';
     }
     render({guide: reset, position: reset ? 'top' : ''});
-    button.scrollIntoView({block: 'nearest', inline: 'nearest'});
   };
   $('category').onchange = e => {
     state.cat = e.target.value;
@@ -171,7 +185,13 @@ function listen() {
     state.page = 0;
     render({guide: false});
   };
-  $('density').onchange = e => { $('grid').className = 'grid ' + e.target.value; };
+  $('density').onclick = e => {
+    const value = e.target.closest('[data-density]')?.dataset.density;
+    if (!value || value === state.density) return;
+    setLayout(value);
+    try { localStorage.setItem(densityKey, value); } catch { /* 禁用存储时本页继续生效。 */ }
+    renderGrid();
+  };
   $('pager').onclick = e => {
     if (!e.target.dataset.page) return;
     state.page += Number(e.target.dataset.page);
@@ -208,6 +228,9 @@ try {
     `<a href="?q=${encodeURIComponent(word)}">${esc(word)}</a>`
   ).join('');
   $('searchIn').value = state.q;
+  let preferred;
+  try { preferred = localStorage.getItem(densityKey); } catch { /* 使用默认的缩略图墙。 */ }
+  setLayout(preferred);
   listen();
   render();
   const item = onPage.get(params.get('item')) || db.byId.get(params.get('item'));
