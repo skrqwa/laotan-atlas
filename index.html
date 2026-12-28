@@ -25,7 +25,10 @@
         <div class="hero-ledger" aria-label="全站收录">
           <a href="?kind=all"><b id="stockTotal">—</b>收录总数</a>
           <a href="?kind=image"><b id="stockImage">—</b>图片风格</a>
-          <a href="?kind=motion"><b id="stockMotion">—</b>动效与运镜</a>
+          <div class="motion-total">
+            <b id="stockMotion">—</b>
+            <span><a href="?kind=motion">动效</a>、<a href="?kind=camera">运镜</a>与<a href="?kind=transition">转场</a></span>
+          </div>
           <a href="?kind=all&amp;filter=prompt_only"><b id="stockPrompts">—</b>可复制提示词</a>
         </div>
       </div>
@@ -40,11 +43,6 @@
       </div>
     </section>
 
-    <div class="word-row" id="words">
-      <strong>说不清想要什么？先挑一个词</strong>
-      <div class="word-list" id="wordList"></div>
-    </div>
-    <section id="guide" aria-labelledby="guideTitle" hidden></section>
     <section id="results" tabindex="-1" aria-label="浏览素材">
       <div class="tools">
         <nav id="kindSeg" class="h-scroll" aria-label="素材分类"></nav>

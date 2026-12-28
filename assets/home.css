@@ -145,13 +145,14 @@
   display: flex; justify-content: space-between; align-items: end;
   padding-top: 12px; border-top: 1px solid var(--border-soft);
 }
-.hero-ledger a { display: grid; justify-items: start; gap: 3px; color: var(--ink-2); font-size: 15px; }
+.hero-ledger > :is(a, .motion-total) { display: grid; justify-items: start; gap: 3px; color: var(--ink-2); font-size: 15px; }
 .hero-ledger b { font: 600 32px/1.15 var(--font-serif); font-variant-numeric: lining-nums; color: var(--ink-1); }
-.hero-ledger a:hover, .hero-ledger a:hover b, #stockTotal { color: var(--cinnabar); }
+.motion-total a { white-space: nowrap; }
+.hero-ledger a:hover, .hero-ledger a:hover b, .motion-total:hover b, #stockTotal { color: var(--cinnabar); }
 #stockTotal { font-size: 43px; font-weight: 700; }
 @media (max-width: 1150px) {
   .hero-left { padding: 32px 20px 32px 32px; }
-  .hero-ledger a { font-size: 13px; }
+  .hero-ledger > :is(a, .motion-total) { font-size: 13px; }
   .hero-ledger b { font-size: 26px; }
   #stockTotal { font-size: 38px; }
 }
@@ -169,7 +170,7 @@
   .hero-title { font-size: clamp(27px, 7.5vw, 36px); line-height: 1.32; margin-bottom: 10px; }
   .hero-desc { font-size: clamp(13px, 3.8vw, 16px); line-height: 1.75; margin-bottom: 14px; }
   .hero-ledger { padding-top: 10px; }
-  .hero-ledger a { font-size: clamp(10px, 3vw, 14px); gap: 4px; }
+  .hero-ledger > :is(a, .motion-total) { font-size: clamp(10px, 3vw, 14px); gap: 4px; }
   .hero-ledger b { font-size: 22px; }
   #stockTotal { font-size: 30px; }
   .hero-artwork, [data-theme="ink"] .hero-artwork { min-height: 0; height: clamp(195px, 55vw, 250px); }
@@ -189,7 +190,7 @@
 .visual .media.source-crop img { position: absolute; max-height: none; height: 100%; object-fit: cover; object-position: top; }
 @keyframes read-image { from { top: -9%; } to { top: var(--pan-end, -29.5%); } }
 
-/* 用纸色衬托尺寸不足的原稿。高分屏下按物理像素限宽，仍保留完整画芯。 */
+/* 大画面按物理像素限宽。缩略图沿用原文件，裁满小格。 */
 .media { --limit-w: calc(var(--source-w, 9999px) / var(--dpr, 1)); --limit-h: calc(var(--source-h, 9999px) / var(--dpr, 1)); }
 .media img:not(.loaded) { visibility: hidden; }
 .media :is(img,video,canvas) { margin: auto; max-width: var(--limit-w); }
@@ -198,27 +199,15 @@
 .media:has(img.loaded) .cover-note, .media:has(video.ready) img { visibility: hidden; }
 .visual .media img, .visual .media video { grid-area: 1 / 1; }
 .visual .media video { z-index: 1; }
-.visual .media:has(img:only-child), .example .media { background: var(--bg-well); }
-.visual .media img:only-child, .example .media img:only-child { box-shadow: var(--shadow-relief); }
-.visual .media:has(img:only-child) { min-height: min(30vh, 290px); }
-@media (max-width: 780px) {
-  .visual .media:has(img:only-child) { min-height: 112px; }
+.thumb .media { --limit-w: none; --limit-h: none; }
+.thumb .media.portrait-video :is(img,video,canvas) { object-fit: cover; }
+.image-detail .visual .media { width: min(100%, 300px); margin-inline: auto; }
+.image-detail .visual .media img { width: 100%; height: auto; max-width: none; max-height: none; }
+@media (min-width: 781px) {
+  .image-detail .detail-content { grid-template-columns: 300px minmax(0, 1fr); }
 }
-@media (min-width: 1281px) and (max-width: 1650px) {
-  #kindSeg { gap: clamp(12px, 1vw, 15px); }
-  #category { max-width: 124px; }
-}
-@media (min-width: 1281px) and (max-width: 1540px) {
-  #density button span { display: none; }
-  #kindSeg button { font-size: 15px; }
-}
-
 /* 在只有两三行的分类里也让标签落在同一高度，不露出半截标题。 */
 #results { min-height: calc(100svh - 218px); }
-@media (min-width: 1651px) {
-  .tools:has(#category:not([hidden])) #kindSeg { gap: 16px; }
-  #category { max-width: 146px; }
-}
 @media (max-width: 620px) {
   .hero-left { padding-top: 16px; }
   .hero-desc { margin-bottom: 9px; }
@@ -230,7 +219,18 @@
   [data-theme="ink"] .hero-artwork { margin: 9px 14px; background: #ddcdb8; }
   .vertical-colophon { top: 20px; right: 34px; gap: 9px; flex-direction: row-reverse; align-items: flex-end; }
   .v-text { letter-spacing: .22em; }
-  .word-row { padding-block: 7px; }
-  .word-list { row-gap: 3px; }
   .hero-scroll { margin-bottom: 7px; }
+}
+
+/* 超宽屏按列数扩展画卷，12 列时格宽仍不超过 222px。 */
+@media (min-width: 1664px) {
+  .topbar-inner, .page-shell { width: min(89%, 2740px); }
+  .hero-scroll { min-height: min(19.6vw, 585px); }
+  .hero-left { padding-inline: min(2.6vw, 72px) min(1.4vw, 38px); }
+  .hero-title { font-size: min(2.7vw, 70px); }
+  .hero-desc { font-size: clamp(19px, 1vw, 24px); margin-bottom: min(1vw, 25px); }
+  .hero-ledger b { font-size: clamp(32px, 1.78vw, 46px); }
+  #stockTotal { font-size: clamp(43px, 2.35vw, 61px); }
+  .hero-kicker, .v-text { font-size: clamp(12.5px, .72vw, 17px); }
+  .hero-ledger > :is(a, .motion-total) { font-size: clamp(15px, .85vw, 20px); }
 }

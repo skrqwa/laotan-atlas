@@ -35,7 +35,7 @@ function credit(item) {
 }
 
 async function display() {
-  const [data, {groups}] = await Promise.all([
+  const [data, {items}] = await Promise.all([
     fetch(new URL('./collection.json', import.meta.url)).then(r => r.json()), loadCatalog()
   ]);
   document.querySelector('#names').innerHTML = data.sources.map(s =>
@@ -45,14 +45,15 @@ async function display() {
   document.querySelector('#archive').innerHTML = data.sourceNotes.map(n =>
     `<article><strong>${esc(n.name)}</strong><div>${esc(n.core)}</div><small>${esc(n.note)}</small></article>`).join('');
   // 只在首次展开时建立逐条链接，避免首屏生成数千个节点。
-  for (const key of ['image', 'motion', 'video', 'cases']) {
+  for (const key of ['image', 'motion', 'camera', 'transition', 'video', 'cases']) {
+    const group = items.filter(item => item.kind === key);
     const details = document.createElement('details');
-    details.innerHTML = `<summary>${kinds[key]}　<small>${count(groups[key].length)} 条</small></summary>`;
+    details.innerHTML = `<summary>${kinds[key]}　<small>${count(group.length)} 条</small></summary>`;
     details.addEventListener('toggle', () => {
       if (!details.open || details.querySelector('.sources')) return;
       const list = document.createElement('div');
       list.className = 'sources';
-      list.innerHTML = groups[key].map(credit).join('');
+      list.innerHTML = group.map(credit).join('');
       details.append(list);
     });
     document.querySelector('#catalogLinks').append(details);

@@ -90,7 +90,7 @@ export function openDetail(item, state, trigger) {
   const hasSlot = item.prompt.search(slot) >= 0;
   const label = isCase ? '原帖提示词' : '提示词';
   let variant = 0;
-  box.innerHTML = `<div class="detail">
+  box.innerHTML = `<div class="detail${item.kind === 'image' ? ' image-detail' : ''}">
     <header class="detail-head">
       <div>
         <small>${kinds[item.kind]}　/　${esc(item.cat)}</small>
@@ -183,9 +183,9 @@ export function openFolio(entry, media, trigger, state) {
   const origin = entry.via ? '　' + esc(entry.via.join('、')) : '';
   const more = links.filter(x => x.url !== direct).map(x => link(x.url, x.label)).join('　');
   const notice = entry.via && !sample ? '<br>原站内容归各权利人所有，使用前请查阅来源许可。' : '';
-  box.innerHTML = `<div class="detail">
+  box.innerHTML = `<div class="detail${media.kind === 'image' ? ' image-detail' : ''}">
     <header class="detail-head">
-      <div><small>${entry.via ? '精选藏品' : '方法手记'}　/　${esc(entry.group)}</small>
+      <div><small>${kinds[media.kind]}　/　${esc(media.cat)}</small>
       <h2 id="modalTitle">${esc(entry.name)}</h2></div>
       <button id="closeModal" autofocus aria-label="关闭详情" title="关闭（Esc）">×</button>
     </header>

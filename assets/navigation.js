@@ -15,7 +15,7 @@
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <circle cx="11" cy="11" r="7.5"/><path d="m17 17 4 4"/>
         </svg>
-        <input id="searchIn" type="search" name="q" aria-label="全站搜索" placeholder="搜画风、运镜、网站或工具，试试「高级感」" autocomplete="off" enterkeyhint="search">
+        <input id="searchIn" type="search" name="q" aria-label="全站搜索" placeholder="搜水墨、剪纸、推近、翻页" autocomplete="off" enterkeyhint="search">
         <span class="search-kbd">/</span>
       </form>
       <nav class="site-nav" aria-label="创作工具">

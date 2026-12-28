@@ -3,7 +3,24 @@ const file = path => new URL(path, import.meta.url).href;
 const repoUrl = name => name ? 'https://github.com/' + name : '';
 const count = n => n.toLocaleString('zh-CN');
 export { count };
-export const kinds = { featured: '精选', image: '图片风格', motion: '动效与运镜', video: '视频模板', cases: '视频案例', sites: '网站灵感', tools: '工具和素材', methods: '方法', all: '全部' };
+export const kinds = {
+  all: '全部', image: '图片风格', motion: '动效', camera: '运镜', transition: '转场',
+  video: '视频模板', cases: '视频案例', sites: '设计网站', libraries: '动效库',
+  tools: '视频工具', assets: '素材', methods: '教程'
+};
+
+// 仅归并来源里的同义分类。先按原字段分区，再统一给筛选器显示的中文。
+const categoryNames = new Map([
+  ['数据', '数据动画'], ['数据与指标', '数据动画'], ['文字与字卡', '文字排版'],
+  ['转场与剪辑', '转场'], ['虚拟镜头', '运镜与空间'],
+  ['MG 动画风格', '动态图形风格'], ['音乐 MV', '音乐短片'],
+  ['3D黏土毛毡与纸雕', '三维黏土毛毡与纸雕'], ['3D 与交互', '三维与交互']
+]);
+export function categoryName(value, kind) {
+  if (kind === 'camera' && value === '动效与运镜') return '运镜与空间';
+  return categoryNames.get(value) || value;
+}
+const styleKinds = new Map([['虚拟镜头', 'camera'], ['转场与剪辑', 'transition']]);
 export const placeholder = '【换成你的内容】';
 export const slot = /\{(?:script|topic)\}/gi;
 export const fill = (text, topic) => text.replace(slot, () => topic.trim() || placeholder);
@@ -21,7 +38,7 @@ function local(x, kind, dir) {
   const prompt = cleanPrompt(x.prompt).replace(/^风格\s*[:：]\s*[A-Z]{1,4}-?\d+/, () => '风格：' + x.name);
   return {
     ...x, kind, preview: base + '.webp', video: kind === 'image' ? '' : base + '.mp4',
-    cat: x.cat || x.use || x.group, fit: x.fit || x.how, url: x.url || repoUrl(x.repo),
+    cat: categoryName(x.cat || x.use || x.group), fit: x.fit || x.how, url: x.url || repoUrl(x.repo),
     prompt: x.style_md && prompt ? prompt + '\n\n原始规范：' + x.style_md : prompt
   };
 }
@@ -33,7 +50,8 @@ function motionCard(x, source) {
     preview: file('static/motion/poster/' + encodeURIComponent(s.poster || x.name) + '.jpg')
   }));
   return {
-    id: 'card-' + x.name, kind: 'motion', cat: source.categories[x.category]?.zh || x.category,
+    id: 'card-' + x.name, kind: ['camera', 'transition'].includes(x.category) ? x.category : 'motion',
+    cat: categoryName(source.categories[x.category]?.zh || x.category),
     name: x.zh, en: x.name, sum: x.summary, fit: (x.use || x.intention)?.replace('素材库/', '图库/'),
     repo: 'Vincentwei1021/video-shotcraft', url: source.source_url, lic: 'Apache-2.0',
     preview: variants[0].preview, video: variants[0].video, variants,
@@ -69,7 +87,7 @@ function videoCase(x) {
   // partial 和 brief 含发帖感想、工具名等，保留节选供查阅，不当成提示词。
   const original = x.prompt_kind === 'original' && cleanPrompt(x.prompt);
   return {
-    id: x.id, kind: 'cases', cat: x.cat, name, originalName: title, en: x.en, sum: x.sum || x.sum_en,
+    id: x.id, kind: 'cases', cat: categoryName(x.cat), name, originalName: title, en: x.en, sum: x.sum || x.sum_en,
     url: x.post, preview: x.cover, coverHd: x.coverHd, repo: x.via.join('、'), lic: '外链案例（无统一授权）',
     author: x.author, by: [x.author_name || x.author, x.model, x.secs && x.secs + 's'].filter(Boolean).join(' · '),
     excerpt: original ? '' : x.prompt,
@@ -85,15 +103,15 @@ async function read(name) {
 }
 
 export async function loadCatalog() {
-  const [images, styles, scenes, templates, cases, picks, words] = await Promise.all(
-    ['image-styles', 'motion-styles', 'motions', 'make', 'video-cases', 'picks', 'vague-words'].map(read)
+  const [images, styles, scenes, templates, cases, picks] = await Promise.all(
+    ['image-styles', 'motion-styles', 'motions', 'make', 'video-cases', 'picks'].map(read)
   );
   const rank = new Map(picks.priority.map((id, i) => [id, i]));
   // 保留原分类全部内容，简图教学示例靠后，检索命中时仍可直达。
   const order = item => rank.get(item.id) ?? (item.repo === 'gongnyang/awesome-ai-motion' ? 2000 : 1000);
   const sorted = arr => arr.sort((a, b) => order(a) - order(b));
   const image = sorted(images.map(x => local(x, 'image', 'styles')));
-  const motion = sorted([...styles.map(x => local(x, 'motion', 'motion-styles')), ...scenes.cards.map(x => motionCard(x, scenes))]);
+  const motion = sorted([...styles.map(x => local(x, styleKinds.get(x.cat) || 'motion', 'motion-styles')), ...scenes.cards.map(x => motionCard(x, scenes))]);
   const video = sorted(templates.map(x => local(x, 'video', 'make-previews')));
   const examples = sorted(cases.map(videoCase));
   const items = [...image, ...motion, ...video, ...examples];
@@ -101,12 +119,5 @@ export async function loadCatalog() {
   for (const [id, percent] of Object.entries(picks.focusY)) {
     if (byId.has(id)) byId.get(id).focusY = percent;
   }
-  // 稳定排序让动态样片先出现，同时保持策划好的组内次序。
-  const videosFirst = (a, b) => Number(!!b.video) - Number(!!a.video);
-  const featured = picks.featured.map(id => byId.get(id)).sort(videosFirst);
-  const all = [...new Set([...featured, ...items])].sort(videosFirst);
-  return {
-    groups: {featured, image, motion, video, cases: examples, all}, byId, words,
-    prompts: all.filter(item => item.prompt).length
-  };
+  return {items, byId, order: picks.order.map(id => byId.get(id))};
 }

@@ -5,6 +5,8 @@ const asset = path => new URL('./static/' + path, import.meta.url).href;
 let sizes;
 export const sizesReady = fetch(new URL('./catalog/preview-sizes.json', import.meta.url))
   .then(r => r.json()).then(data => { sizes = data; });
+// 两条缩略片的片头各有 6 帧参与循环叠化，起播位置与所选的原片封面对齐。
+const posterStarts = new Map([['mg-line-art', (79 - 6) / 24], ['mg-360840', (152 - 6) / 24]]);
 const visible = new Set();
 const watched = new Set();
 let detail = null;
@@ -23,7 +25,8 @@ export function preview(item, detail = false, small = false) {
   candidates.push(item.preview + (width ? ' ' + width + 'w' : ''));
   if (hd) candidates.push(hd[0] + ' ' + hd[3] + 'w');
   const focus = detail || !Number.isFinite(item.focusY) ? '' : ' style="object-position:50% ' + item.focusY + '%"';
-  const cover = `<img${focus} alt="${esc(item.name)}" decoding="async" referrerpolicy="no-referrer"
+  const dimensions = detail && item.kind === 'image' && w && h ? ` width="${w}" height="${h}"` : '';
+  const cover = `<img${dimensions}${focus} alt="${esc(item.name)}" decoding="async" referrerpolicy="no-referrer"
     data-cover="${esc(item.preview)}" data-set="${esc(candidates.join(', '))}"
     data-width="${hd?.[3] || w || ''}" data-height="${hd?.[4] || h || ''}">`;
   if (!item.video) {
@@ -34,7 +37,8 @@ export function preview(item, detail = false, small = false) {
   const src = !small ? item.video : item.entry?.recording
     ? asset('small/wall/' + item.id + '.mp4')
     : item.video.replace('/static/', '/static/small/');
-  return cover + `<video muted playsinline loop preload="none" ${detail ? 'controls src' : 'data-src'}="${esc(src)}" aria-label="${esc(item.name)}"></video>`;
+  const start = small && posterStarts.has(item.id) ? ` data-start="${posterStarts.get(item.id)}"` : '';
+  return cover + `<video${start}${focus} muted playsinline loop preload="none" ${detail ? 'controls src' : 'data-src'}="${esc(src)}" aria-label="${esc(item.name)}"></video>`;
 }
 
 function setBounds(media, w, h, video) {
@@ -79,7 +83,10 @@ window.addEventListener('resize', resize);
 resize();
 
 function play(v) {
-  if (!v.hasAttribute('src')) v.src = v.dataset.src;
+  if (!v.hasAttribute('src')) {
+    v.src = v.dataset.src;
+    if (v.dataset.start) v.currentTime = Number(v.dataset.start);
+  }
   v.muted = true;
   const ready = () => { if (!v.paused) v.classList.add('ready'); };
   // 在 play 前订阅，第一帧交给合成器即可揭开封面。
@@ -111,6 +118,7 @@ function scrollFrame(v, active) {
   }
   if (!active || old || !v.requestVideoFrameCallback) return;
   const canvas = document.createElement('canvas');
+  canvas.style.objectPosition = v.style.objectPosition;
   const ctx = canvas.getContext('2d', {alpha: false});
   canvases.set(v, canvas);
   function paint() {

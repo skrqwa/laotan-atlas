@@ -13,6 +13,7 @@
   "items": [
     {
       "id": "michael-kolesidis",
+      "kind": "sites",
       "group": "网页交互",
       "name": "会回应的小黄鸭",
       "line": "给点击设计动作和声音",
@@ -35,6 +36,7 @@
     },
     {
       "id": "huashu-art-motion",
+      "kind": "libraries",
       "group": "画风",
       "name": "会动的绘画",
       "line": "选笔触和知识解说的节奏",
@@ -58,6 +60,7 @@
     },
     {
       "id": "unifiers-of-japan",
+      "kind": "sites",
       "group": "网页交互",
       "name": "人物变身海报",
       "line": "用滚动接起造型的变化",
@@ -80,6 +83,7 @@
     },
     {
       "id": "motionsites",
+      "kind": "sites",
       "group": "逛灵感",
       "name": "动态网页灵感",
       "line": "找能照着描述的页面动效",
@@ -102,6 +106,7 @@
     },
     {
       "id": "ponpon-mania",
+      "kind": "sites",
       "group": "网页交互",
       "name": "唱片封面轮播",
       "line": "把作品集排成一圈唱片",
@@ -124,6 +129,7 @@
     },
     {
       "id": "shopify-editions-fall26",
+      "kind": "sites",
       "group": "网页交互",
       "name": "立体更新地图",
       "line": "用星图串起一批新功能",
@@ -146,6 +152,7 @@
     },
     {
       "id": "lemo-opuscar",
+      "kind": "libraries",
       "group": "画风",
       "name": "电影画风图册",
       "line": "用同一段故事试不同画风",
@@ -169,6 +176,7 @@
     },
     {
       "id": "radix-colors",
+      "kind": "assets",
       "group": "配色字体",
       "name": "十二阶界面配色",
       "line": "为背景、边线和文字选色",
@@ -191,6 +199,7 @@
     },
     {
       "id": "mana-yerba-mate",
+      "kind": "sites",
       "group": "网页交互",
       "name": "随滚动翻转的饮料罐",
       "line": "让产品转身时换一套配色",
@@ -213,6 +222,7 @@
     },
     {
       "id": "superlocal-design",
+      "kind": "sites",
       "group": "网页交互",
       "name": "几何缩放转场",
       "line": "让一枚图形带出下一屏",
@@ -235,6 +245,7 @@
     },
     {
       "id": "awwwards",
+      "kind": "sites",
       "group": "逛灵感",
       "name": "全球获奖网页",
       "line": "看工作室怎样做首屏",
@@ -258,6 +269,7 @@
     },
     {
       "id": "mg-styles-15",
+      "kind": "libraries",
       "group": "动效与运镜",
       "name": "图形动画样片",
       "line": "看图形怎样入场和变形",
@@ -281,6 +293,7 @@
     },
     {
       "id": "wildy-riftian",
+      "kind": "sites",
       "group": "网页交互",
       "name": "重力挂件",
       "line": "让拖动的物件自然回摆",
@@ -303,6 +316,7 @@
     },
     {
       "id": "igma-portfolio",
+      "kind": "sites",
       "group": "网页交互",
       "name": "列表悬停看图",
       "line": "不离开目录就能挑作品",
@@ -325,6 +339,7 @@
     },
     {
       "id": "kittenjam",
+      "kind": "libraries",
       "group": "动效与运镜",
       "name": "交互动效词典",
       "line": "按控件查动作和触发方式",
@@ -347,6 +362,7 @@
     },
     {
       "id": "tryjuice",
+      "kind": "sites",
       "group": "逛灵感",
       "name": "网页设计试验场",
       "line": "比较同一需求的多种版式",
@@ -369,6 +385,7 @@
     },
     {
       "id": "xhs-zhibai",
+      "kind": "image",
       "group": "画风",
       "name": "东方纸本浮雕",
       "line": "用纸雕和树影做封面",
@@ -392,6 +409,7 @@
     },
     {
       "id": "video-shotcraft",
+      "kind": "libraries",
       "group": "动效与运镜",
       "name": "产品演示镜头",
       "line": "从界面全景推到操作细节",
@@ -416,6 +434,7 @@
     },
     {
       "id": "remotion-showcase",
+      "kind": "libraries",
       "group": "逛灵感",
       "name": "代码视频展厅",
       "line": "看数据故事和产品短片",
@@ -425,7 +444,7 @@
       ],
       "url": "https://www.remotion.dev/showcase",
       "links": [],
-      "summary": "Remotion 官方精选画廊，汇集全球代码生成的数据叙事、品牌发布片与知识讲解标杆成片。",
+      "summary": "Remotion 官方作品画廊，汇集全球代码生成的数据叙事、品牌发布片与知识讲解标杆成片。",
       "usage": "看清与我们同底座（Remotion）的商业作品天花板，直接挑好镜头结构拆进母版库。",
       "why": "同一渲染引擎下的顶级案例，看到喜欢的镜头切法几乎 100% 能无损复刻到我们的工作台。",
       "steps": [
@@ -438,6 +457,7 @@
     },
     {
       "id": "letzai-atlas",
+      "kind": "image",
       "group": "画风",
       "name": "影像特效年表",
       "line": "查一幅画的特效叫什么",
@@ -460,6 +480,7 @@
     },
     {
       "id": "lusion-studio",
+      "kind": "sites",
       "group": "网页交互",
       "name": "可以拨开的积木",
       "line": "让鼠标碰出真实的弹跳",
@@ -482,6 +503,7 @@
     },
     {
       "id": "dashi-animationstyle",
+      "kind": "libraries",
       "group": "画风",
       "name": "中文口播画风",
       "line": "让字和画面跟上说话节奏",
@@ -504,6 +526,7 @@
     },
     {
       "id": "park-studio-catalog",
+      "kind": "libraries",
       "group": "逛灵感",
       "name": "画面和动效索引",
       "line": "选好样片再复制提示词",
@@ -536,6 +559,7 @@
     },
     {
       "id": "xhs-yutu",
+      "kind": "image",
       "group": "画风",
       "name": "汉字里的山河",
       "line": "把诗句藏进山水海报",
@@ -558,6 +582,7 @@
     },
     {
       "id": "adu-3d-motion",
+      "kind": "tools",
       "group": "做视频的工具",
       "name": "三维口播舞台",
       "line": "编排同一空间里的多块屏幕",
@@ -586,6 +611,7 @@
     },
     {
       "id": "santioni-spirits",
+      "kind": "sites",
       "group": "网页交互",
       "name": "版画里的故事",
       "line": "让插画跟着滚轮展开",
@@ -608,6 +634,7 @@
     },
     {
       "id": "vibe-motion-skills",
+      "kind": "libraries",
       "group": "动效与运镜",
       "name": "动画十二法则",
       "line": "练习预备、惯性和回弹",
@@ -631,6 +658,7 @@
     },
     {
       "id": "xhs-jiemo",
+      "kind": "methods",
       "group": "网页交互",
       "name": "东方留白界面",
       "line": "给按钮和图标留出呼吸",
@@ -653,6 +681,7 @@
     },
     {
       "id": "emil-great-animations",
+      "kind": "methods",
       "group": "网页交互",
       "name": "动效的快与慢",
       "line": "调按钮反馈和菜单弹出速度",
@@ -675,6 +704,7 @@
     },
     {
       "id": "minimal-gallery",
+      "kind": "sites",
       "group": "逛灵感",
       "name": "极简网页画廊",
       "line": "学大字和留白的比例",
@@ -697,6 +727,7 @@
     },
     {
       "id": "overlay-studio",
+      "kind": "tools",
       "group": "做视频的工具",
       "name": "口播透明叠层",
       "line": "给真人画面叠上重点词",
@@ -719,6 +750,7 @@
     },
     {
       "id": "openverse-unsplash",
+      "kind": "assets",
       "group": "声音和素材",
       "name": "开放摄影与馆藏",
       "line": "查照片和画作的使用许可",
@@ -746,6 +778,7 @@
     },
     {
       "id": "video-review-vscode",
+      "kind": "tools",
       "group": "做视频的工具",
       "name": "逐帧审片标注",
       "line": "在画面上圈出要改的位置",
@@ -769,6 +802,7 @@
     },
     {
       "id": "google-fonts",
+      "kind": "assets",
       "group": "配色字体",
       "name": "宋体与等宽数字",
       "line": "搭配标题、正文和数据字体",
@@ -791,6 +825,7 @@
     },
     {
       "id": "xilo-opus-video",
+      "kind": "tools",
       "group": "方法",
       "name": "三版构图对照",
       "line": "先用静帧定下镜头方向",
@@ -813,6 +848,7 @@
     },
     {
       "id": "lucide-tabler",
+      "kind": "assets",
       "group": "声音和素材",
       "name": "线框图标",
       "line": "统一网页控件的线条粗细",
@@ -839,6 +875,7 @@
     },
     {
       "id": "hyperframes",
+      "kind": "tools",
       "group": "做视频的工具",
       "name": "网页动画转视频",
       "line": "把网页动效编排成短片",
@@ -867,6 +904,7 @@
     },
     {
       "id": "pexels-pixabay-videos",
+      "kind": "assets",
       "group": "声音和素材",
       "name": "实拍空镜",
       "line": "找城市、山海和日常过场",
@@ -894,6 +932,7 @@
     },
     {
       "id": "vibe-motion-automotion",
+      "kind": "tools",
       "group": "做视频的工具",
       "name": "字幕自动分镜",
       "line": "从时间轴排到逐镜检查",
@@ -916,6 +955,7 @@
     },
     {
       "id": "ffmpeg-skill",
+      "kind": "tools",
       "group": "做视频的工具",
       "name": "本地视频剪辑",
       "line": "裁切、转码并检查成片",
@@ -938,6 +978,7 @@
     },
     {
       "id": "motion-prompt",
+      "kind": "camera",
       "group": "动效与运镜",
       "name": "运镜与打光词典",
       "line": "查镜头移动和光线的说法",
@@ -966,6 +1007,7 @@
     },
     {
       "id": "vibe-motion-sound",
+      "kind": "tools",
       "group": "声音和素材",
       "name": "动作拟音指南",
       "line": "把真实碰撞声对准落点",
@@ -987,6 +1029,7 @@
     },
     {
       "id": "motion-archive",
+      "kind": "libraries",
       "group": "方法",
       "name": "动效还原检查",
       "line": "对照原片查空间和景深",
@@ -1009,6 +1052,7 @@
     },
     {
       "id": "kenney-sfxmint",
+      "kind": "assets",
       "group": "声音和素材",
       "name": "界面轻音效",
       "line": "给开关和按钮配短音",
@@ -1036,6 +1080,7 @@
     },
     {
       "id": "opentake-standard",
+      "kind": "tools",
       "group": "做视频的工具",
       "name": "分镜剪辑台",
       "line": "单独替换一个镜头的内容",
@@ -1058,6 +1103,7 @@
     },
     {
       "id": "design-resources-dev",
+      "kind": "assets",
       "group": "声音和素材",
       "name": "设计素材总目录",
       "line": "按用途查图片和设计资源",
@@ -1080,6 +1126,7 @@
     },
     {
       "id": "motion-explainer",
+      "kind": "tools",
       "group": "方法",
       "name": "讲解动画手册",
       "line": "把抽象概念拆成可见动作",
@@ -1107,6 +1154,7 @@
     },
     {
       "id": "freesound",
+      "kind": "assets",
       "group": "声音和素材",
       "name": "真实环境录音",
       "line": "找纸张、木头和脚步声",
@@ -1129,6 +1177,7 @@
     },
     {
       "id": "remotion-motion-replica",
+      "kind": "tools",
       "group": "方法",
       "name": "动作拆帧分析",
       "line": "从连续帧量出速度曲线",
@@ -1151,6 +1200,7 @@
     },
     {
       "id": "mixkit-music",
+      "kind": "assets",
       "group": "声音和素材",
       "name": "短片配乐",
       "line": "按乐器和节奏挑背景音乐",
@@ -1592,7 +1642,7 @@
     {
       "name": "nana娜娜呀",
       "core": "串联分镜、HyperFrames / Remotion / OpenMotion 包装工具，强调以顶级交互设计文章校准动效阻尼品味。",
-      "note": "推荐的 Emil Kowalski《Great Animations》是治“动画发呆发木”的必读文章。"
+      "note": "Emil Kowalski《Great Animations》是治“动画发呆发木”的必读文章。"
     }
   ]
 }

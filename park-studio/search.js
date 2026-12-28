@@ -1,13 +1,5 @@
 // 每组左侧是观众常说的词，右侧是目录里能找到的具体视觉或动作。只展开完整词，避免误中短字。
 export const synonyms = {
-  '高级感': ['极简', '留白', '水墨', '黑金', '金属', '玻璃', '网格排版', '瑞士', '孔版', '毛毡', '胶片'],
-  '精美': ['工笔', '铜版', '精细', '微缩', '纸雕', '手工', '玻璃窗', '淡彩', '细线', '线描'],
-  '大气': ['壮阔', '群山', '山脉', '云海', '远景', '黑金', '黑底金线', '长卷', '史诗', '巨浪', '山水', '山河', '雪山', '敦煌', '神话', '高山', '峡谷', '星系', '宇宙', '星空', '海浪', '航拍', '恢弘'],
-  '科技感': ['科幻', '赛博', 'hud', '全息', '粒子', '蓝图', '线框', '电路', '仪表', '终端', '点云', '玻璃'],
-  '有质感': ['木刻', '金属', '铬', '粗纸', '立体', '厚涂', '纸纹', '颗粒', '毛线', '针织', '纹理'],
-  '温暖': ['温馨', '柔和', '暖光', '暖色', '阳光', '绘本', '水彩', '灯影', '蜡笔', '彩铅'],
-  '可爱': ['黏土', '粘土', '萌', '圆滚', '玩偶', '毛毡', '卡通', '动物', '积木', '像素小人'],
-  '国风': ['水墨', '宣纸', '中式', '国潮', '工笔', '剪纸', '皮影', '山水', '古风', '岭南', '书法'],
   '推镜头': ['推镜', '推近', '慢推', '急推', '推进细节', '无限推进', '镜头推进', 'zoom in', 'dolly in', 'push-in'],
   '拉镜头': ['拉镜', '拉远', '后拉', '镜头拉出', 'zoom out', 'dolly out', 'pull-back', 'pull back'],
   '环绕': ['环拍', '环绕镜头', '绕拍', '公转', '绕轨', 'orbit', '绕页面', '子弹时间'],
@@ -45,12 +37,10 @@ export function prepareSearch(items) {
   }
 }
 
-export function search(items, state, words) {
+export function search(items, state) {
   const query = normalize(state.q);
   const terms = expansion.get(query) || [];
-  const matches = new Set(Object.hasOwn(words, state.q) ? words[state.q].map(x => x.id) : []);
-  // 单搜“大气”时只取审美含义，完整的科普题名仍按原文查找。
-  const literal = query === '大气' ? s => /大气(?!环流|层|压|污染|科学)/.test(s) : s => s.includes(query);
+  const literal = s => s.includes(query);
   const results = [];
   for (const it of items) {
     if (state.cat && it.cat !== state.cat) continue;
@@ -59,9 +49,7 @@ export function search(items, state, words) {
     if (state.filter === 'open_lic' && !it.open) continue;
     let score = 0;
     if (query) {
-      // 六张选法已在上方展示，下方先给出更多选择。
-      if (matches.has(it.id)) score = .5;
-      else if (literal(it.title)) score = 4;
+      if (literal(it.title)) score = 4;
       else if (terms.some(term => it.title.includes(term))) score = 3;
       else if (literal(it.keywords)) score = 2;
       else if (terms.some(term => it.keywords.includes(term))) score = 1;
