@@ -8,16 +8,24 @@ export const sizesReady = fetch(new URL('./catalog/preview-sizes.json', import.m
 // 两条缩略片的片头各有 6 帧参与循环叠化，起播位置与所选的原片封面对齐。
 const posterStarts = new Map([['mg-line-art', (79 - 6) / 24], ['mg-360840', (152 - 6) / 24]]);
 const visible = new Set();
-const watched = new Set();
+const watched = new Map();
 let detail = null;
 let scrolling = false;
 let fast = false;
 let idle;
 
 // 先只记录候选地址。格子进入视口后才设置 sizes 和 srcset，避免浏览器抢跑大图。
-export function preview(item, detail = false, small = false) {
+function fileDimensions(item) {
   const key = decodeURIComponent(item.preview.split(/\/(?:static|assets)\//).pop());
-  const [w, h, thumb] = sizes[key] || [];
+  return sizes[key] || [];
+}
+
+export function sourceSize(item) {
+  return item.coverHd?.slice(3, 5) || fileDimensions(item);
+}
+
+export function preview(item, detail = false, small = false) {
+  const [w, h, thumb] = fileDimensions(item);
   const hd = item.coverHd;
   const candidates = [];
   if (thumb) candidates.push(asset(thumb) + ' 384w');
@@ -44,19 +52,29 @@ export function preview(item, detail = false, small = false) {
 function setBounds(media, w, h, video) {
   if (!w || !h) return;
   // 静图保持原像素上限。视频最多放大一成，480 宽原片不会铺满高分屏弹窗。
-  const factor = video ? 1.1 : 1;
+  const factor = video || media.closest('.fit') ? 1.1 : 1;
+  if (video?.controls) {
+    const content = media.closest('.detail-content');
+    content.style.setProperty('--movie-w', w * factor + 'px');
+    content.style.setProperty('--movie-ratio', w / h);
+    media.classList.add('movie');
+  }
   media.style.setProperty('--source-w', w * factor + 'px');
   media.style.setProperty('--source-h', h * factor + 'px');
   media.classList.toggle('portrait-video', video && h > w);
 }
 
-function loadCover(media) {
+function loadCover(media, width = media.clientWidth) {
   const img = media.querySelector('img');
   if (!img) return;
   const w = Number(img.dataset.width), h = Number(img.dataset.height);
   const video = media.querySelector('video');
   if (!img.srcset) {
-    setBounds(media, w, h, !!video);
+    setBounds(media, w, h, video);
+    if (video?.controls) {
+      video.onloadedmetadata = () => setBounds(media, video.videoWidth, video.videoHeight, video);
+      if (video.videoWidth) video.onloadedmetadata();
+    }
     img.onload = () => {
       if (!w || img.dataset.fallback) setBounds(media, img.naturalWidth, img.naturalHeight, false);
       img.classList.add('loaded');
@@ -70,7 +88,7 @@ function loadCover(media) {
       } else img.hidden = true;
     };
   }
-  img.sizes = Math.ceil(Math.min(media.clientWidth, (w || Infinity) / devicePixelRatio)) + 'px';
+  img.sizes = Math.ceil(Math.min(width, (w || Infinity) / devicePixelRatio)) + 'px';
   if (!img.srcset) img.srcset = img.dataset.set;
 }
 
@@ -144,11 +162,20 @@ function update() {
   const pause = document.hidden || reduced.matches;
   if (pause) detail?.querySelector('video')?.pause();
   const freeze = pause || detail || fast;
-  for (const media of visible) {
+  // 高分屏一屏可见上百路解码器。慢滚时隔列保留动态，其他画面停在当前帧。
+  // 按固定序号分散选取，进出一行时不会把整屏的播放位置洗牌。
+  const limit = scrolling ? (devicePixelRatio > 1 ? 40 : 72) : Infinity;
+  const cells = [...visible];
+  if (!freeze && cells.length > limit) {
+    cells.sort((a, b) => watched.get(a) % 5 - watched.get(b) % 5);
+  }
+  let playing = 0;
+  for (const media of cells) {
     const v = media.querySelector('video');
     if (!v) continue;
-    scrollFrame(v, scrolling && !freeze);
-    if (freeze) v.pause();
+    const hold = freeze || ++playing > limit;
+    scrollFrame(v, scrolling && !hold);
+    if (hold) v.pause();
     else if (v.paused) queue.push(v);
   }
   // 每次绘制新开至多 8 个解码器，先让前排出画。可见视频随后全部按原帧率播放。
@@ -159,15 +186,24 @@ function update() {
   startRow();
 }
 
+// 长墙只保留轻量的格子和标题。离开视口时丢弃解码器、图片和画布，回看时按需重建。
+let mount;
+function removeMedia(media) {
+  if (!visible.delete(media)) return;
+  release(media.querySelector('video'));
+  for (const child of media.querySelectorAll('img, video, .cover-note')) child.remove();
+}
+
 function intersectionChanged(entries) {
-  for (const {target, intersectionRatio} of entries) {
+  for (const {target, intersectionRatio, boundingClientRect} of entries) {
     if (!watched.has(target)) continue;
     if (intersectionRatio > 0) {
+      if (!visible.has(target)) mount(target);
       visible.add(target);
-      loadCover(target);
+      // 直接使用观察器已有的尺寸，避免每插入一个预览就重算一次整面墙。
+      loadCover(target, boundingClientRect.width);
     } else {
-      visible.delete(target);
-      release(target.querySelector('video'));
+      removeMedia(target);
     }
   }
   update();
@@ -178,7 +214,8 @@ let lastY = scrollY, lastTime = 0, lastFast = 0;
 window.addEventListener('scroll', () => {
   const now = performance.now();
   // 合成器可能把两次滚动事件挤在同一帧。避免把几像素的慢滚误判为快速滚动。
-  const speed = Math.abs(scrollY - lastY) / Math.max(12, now - lastTime);
+  // 高分屏按实际移动的物理像素判断快速滚动。
+  const speed = Math.abs(scrollY - lastY) * devicePixelRatio / Math.max(12, now - lastTime);
   lastTime = now;
   lastY = scrollY;
   if (speed > .45) lastFast = now;
@@ -202,24 +239,25 @@ function observeViewport() {
   observer = new IntersectionObserver(intersectionChanged, {
     rootMargin: '-' + height + 'px 0px 0px', threshold: [0, .0001]
   });
-  for (const media of watched) observer.observe(media);
+  for (const media of watched.keys()) observer.observe(media);
 }
 observeViewport();
 new ResizeObserver(observeViewport).observe(topbar);
 
-export function watchPreviews() {
-  for (const media of watched) {
-    if (media.isConnected) continue;
-    observer.unobserve(media);
-    visible.delete(media);
-    watched.delete(media);
-    release(media.querySelector('video'));
+export function watchPreviews(cards, renderMedia, reset) {
+  if (reset) {
+    observer.disconnect();
+    for (const media of visible) removeMedia(media);
+    watched.clear();
   }
-  for (const media of document.querySelectorAll('main .media')) {
-    if (watched.has(media)) continue;
-    watched.add(media);
+  mount = renderMedia;
+  for (const card of cards) {
+    const media = card.querySelector('.media');
+    if (!media) continue;
+    watched.set(media, watched.size);
     observer.observe(media);
   }
+  update();
 }
 
 export function showDetail(dialog) {

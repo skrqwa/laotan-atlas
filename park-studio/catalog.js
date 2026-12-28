@@ -119,5 +119,5 @@ export async function loadCatalog() {
   for (const [id, percent] of Object.entries(picks.focusY)) {
     if (byId.has(id)) byId.get(id).focusY = percent;
   }
-  return {items, byId, order: picks.order.map(id => byId.get(id))};
+  return {items, byId, order: picks.order.map(id => byId.get(id)), firstByKind: picks.firstByKind};
 }

@@ -391,5 +391,33 @@
     "mg-583549": 30,
     "mg-721489": 14,
     "mg-738182": 15
+  },
+  "firstByKind": {
+    "camera": [
+      "card-cursor-flyover",
+      "card-steep-tilt-glide",
+      "card-basic-3d-scene",
+      "card-terminal-3d",
+      "card-graze-face-tour",
+      "motion-prompt",
+      "card-depth-layer-moves",
+      "card-crash-zoom-punch"
+    ],
+    "transition": [
+      "card-card-flock-tumble",
+      "card-mosaic-reframe",
+      "card-cube-navigation",
+      "card-gradient-transition",
+      "card-white-flash-logo-simplify-cut",
+      "card-bubble-swarm-takeover",
+      "card-shot-transitions",
+      "card-bottom-push-stack-wipe",
+      "card-circle-match-iris",
+      "card-color-block-step-wipe",
+      "card-paper-plane-messenger",
+      "card-line-carry-transition",
+      "card-card-flip-reveal",
+      "card-print-texture-transitions"
+    ]
   }
 }

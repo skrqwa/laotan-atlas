@@ -95,3 +95,22 @@ dialog .primary:hover { color: #fffdf9; }
   .reading { padding: 0; }
   .reading .prompt { font-size: 17px; }
 }
+
+/* 图框与原片使用同一比例。视频受限时，右栏取得剩下的宽度。 */
+.detail-content:has(.movie) {
+  --movie-size: min(calc(var(--movie-w) / var(--dpr, 1)), calc(47vh * var(--movie-ratio)));
+  grid-template-columns: min(calc((100% - 32px) * .535), var(--movie-size)) minmax(0, 1fr);
+}
+.visual .media.movie {
+  width: min(100%, var(--movie-size)); aspect-ratio: var(--movie-ratio);
+  margin-inline: auto; background: transparent;
+}
+.visual .media.movie :is(img, video, canvas) {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  object-fit: contain;
+}
+@media (max-width: 780px) {
+  .detail-content:has(.movie) {
+    --movie-size: min(calc(var(--movie-w) / var(--dpr, 1)), calc(32dvh * var(--movie-ratio)));
+  }
+}

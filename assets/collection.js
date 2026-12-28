@@ -49,6 +49,11 @@ export async function loadWall() {
   for (const [key, group] of Object.entries(groups)) {
     if (key !== 'image') group.sort(movingFirst);
   }
+  // 只调整运镜和转场各自的队列，不影响总览、搜索和其他分类。
+  for (const [key, ids] of Object.entries(db.firstByKind)) {
+    const rank = new Map(ids.map((id, i) => [id, i]));
+    groups[key].sort((a, b) => (rank.get(a.id) ?? ids.length) - (rank.get(b.id) ?? ids.length));
+  }
   const opening = db.order.sort(movingFirst);
   const extra = groups.video.filter(e => !opening.includes(e)).slice(0, 16);
   const websites = entries.filter(e => e.entry.recording && ['sites', 'libraries', 'image'].includes(e.kind)).slice(0, 16);

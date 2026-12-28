@@ -2,15 +2,16 @@ import { loadWall } from "../assets/collection.js";
 import { kinds, categoryName, count, esc, isOpen, fill, promptFor } from './catalog.js';
 import { preview, watchPreviews, sizesReady } from './previews.js';
 import { prepareSearch, search } from './search.js';
+import { fitGrid } from './layout.js';
 import { openDetail, openFolio, copyText } from './detail.js';
 
 const $ = id => document.getElementById(id);
-const PAGE_SIZE = 80;
+const BATCH_SIZE = 96;
 const state = {topic: ''};
 const input = $('searchIn');
 let debounce, editing = false;
 let db;
-let onPage = new Map();
+const onPage = new Map();
 const copyIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>';
 
 const adjustable = new Set(['motion', 'camera', 'transition', 'video', 'cases', 'sites', 'libraries']);
@@ -25,23 +26,30 @@ function restoreLayout() {
   if (!fixed) {
     try { value = localStorage.getItem(densityKey()); } catch { /* 禁用存储时使用缩略图。 */ }
   }
-  setLayout(value || 'thumb');
+  state.manual = layouts.some(b => b.dataset.density === value) ? value : '';
 }
 
 function setLayout(value) {
-  const selected = layouts.find(x => x.dataset.density === value) || layouts[0];
-  state.density = selected.dataset.density;
+  const selected = layouts.find(x => x.dataset.density === value);
+  state.density = value;
   $('grid').className = 'grid ' + state.density;
   for (const b of layouts) b.setAttribute('aria-pressed', b === selected);
 }
 
 function card(item) {
   const {id, name} = item;
-  const media = preview(item, false, state.density === 'thumb');
+  if (state.density === 'fit') {
+    return `<article class="card">
+      <button type="button" class="tile" data-view="${esc(id)}" title="${esc(name)}" aria-label="查看${esc(name)}详情">
+        <span class="media${item.pan ? ' pan' : ''}"></span>
+        <span class="tile-name">${esc(name)}</span>
+      </button>
+    </article>`;
+  }
   if (state.density === 'thumb') {
     return `<article class="card">
       <button class="media${item.pan ? ' pan' : ''}" data-view="${esc(id)}" aria-label="查看${esc(name)}详情">
-        ${media}<span class="hover-title">${esc(name)}</span>
+        <span class="hover-title">${esc(name)}</span>
       </button>
     </article>`;
   }
@@ -50,7 +58,7 @@ function card(item) {
     : `<a class="copy" href="${esc(item.url)}" target="_blank" rel="noopener">看原帖 ↗</a>`;
   const type = item.entry ? item.sum : item.cat;
   return `<article class="card">
-    <button class="media${item.pan ? ' pan' : ''}" data-view="${esc(id)}" aria-label="查看${esc(name)}详情">${media}</button>
+    <button class="media${item.pan ? ' pan' : ''}" data-view="${esc(id)}" aria-label="查看${esc(name)}详情"></button>
     <div class="card-body">
       <button class="name" title="${esc(name)}" data-view="${esc(id)}">${esc(name)}</button>
       <div class="bottom"><small>${esc(type)}</small>${action}</div>
@@ -80,28 +88,54 @@ function renderControls() {
   $('filterMode').value = state.filter;
 }
 
-function renderGrid() {
+const grid = $('grid');
+const more = $('more');
+let matches = [];
+const continuation = new IntersectionObserver(entries => {
+  if (entries.some(e => e.isIntersecting) && onPage.size < matches.length) appendBatch();
+}, {rootMargin: '0px 0px 180px'});
+
+function mount(media) {
+  const item = onPage.get(media.closest('[data-view]').dataset.view);
+  media.insertAdjacentHTML('afterbegin', preview(item, false, state.density === 'thumb'));
+}
+
+// 每次只追加一批。交叉观察器只注册新增格子，既有条目不重排、不重播。
+function appendBatch(reset = false, restoreCount = 0) {
+  continuation.disconnect();
+  const start = onPage.size;
+  const batch = matches.slice(start, Math.max(start + BATCH_SIZE, restoreCount));
+  for (const item of batch) onPage.set(item.id, item);
+  grid.insertAdjacentHTML('beforeend', batch.map(card).join(''));
+  if (!matches.length) grid.innerHTML =
+    '<div class="empty">没找到相符的素材。<button class="copy" id="reset">清空筛选，浏览全部</button></div>';
+  const fresh = [];
+  for (let i = start; i < grid.children.length; i++) fresh.push(grid.children[i]);
+  fitGrid(grid, matches);
+  watchPreviews(fresh, mount, reset);
+  more.hidden = onPage.size >= matches.length;
+  if (!more.hidden) continuation.observe(more);
+}
+
+function renderGrid(restoreCount) {
   // 浏览首屏不用全文索引，首次搜索或按许可筛选时再建。
   if ((state.q || state.filter === 'open_lic') && !db.indexed) {
     for (const item of db.groups.all) item.open = isOpen(item);
     prepareSearch(db.groups.all);
     db.indexed = true;
   }
-  const results = search(db.groups[state.kind], state);
-  const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
-  state.page = Math.min(pages - 1, state.page);
-  const first = state.page * PAGE_SIZE;
-  const current = results.slice(first, first + PAGE_SIZE);
-  onPage = new Map(current.map(item => [item.id, item]));
-  $('statTxt').textContent = (state.q ? '“' + state.q + '” 的搜索结果　' : '') + '共 ' + count(results.length) + ' 条';
+  matches = search(db.groups[state.kind], state);
+  const auto = matches.length > 0 && matches.length < 40;
+  setLayout(state.manual || (auto ? 'fit' : 'thumb'));
+  $('statTxt').textContent = (state.q ? '“' + state.q + '” 的搜索结果　' : '') + '共 ' + count(matches.length) + ' 条';
   $('statTxt').hidden = !state.q && !state.cat && state.filter === 'all';
-  $('grid').innerHTML = current.length ? current.map(card).join('') :
-    '<div class="empty">没找到相符的素材。<button class="copy" id="reset">清空筛选，浏览全部</button></div>';
-  $('pager').innerHTML = pages === 1 ? '' : `
-    <button data-page="-1" ${!state.page ? 'disabled' : ''}>上一页</button>
-    <span>第 ${state.page + 1} / ${pages} 页</span>
-    <button data-page="1" ${state.page + 1 >= pages ? 'disabled' : ''}>下一页</button>`;
-  watchPreviews();
+  onPage.clear();
+  grid.replaceChildren();
+  appendBatch(true, restoreCount);
+}
+
+function updateTopButton() {
+  $('backTop').hidden = scrollY < innerHeight * .8;
 }
 
 function restore() {
@@ -115,7 +149,6 @@ function restore() {
   state.kind = Object.hasOwn(kinds, params.get('kind')) ? params.get('kind') : 'all';
   state.filter = [...$('filterMode').options].find(o => o.value === params.get('filter'))?.value || 'all';
   state.cat = categoryName(params.get('cat') || '', state.kind);
-  state.page = Math.max(0, (parseInt(params.get('page'), 10) || 1) - 1);
   input.value = state.q;
 }
 
@@ -123,17 +156,18 @@ function focusWall() {
   $('results').scrollIntoView({behavior: 'instant', block: 'start'});
 }
 
-function render() {
+function render(restoreCount) {
   restoreLayout();
   renderControls();
-  renderGrid();
+  renderGrid(restoreCount);
+  updateTopButton();
 }
 
 // 连续输入算一次检索。保存切换前的滚动位置，返回时恢复原来看到的格子。
 function navigate(changes, replace = false) {
   clearTimeout(debounce);
-  if (!replace) history.replaceState({y: scrollY}, '', location.href);
-  Object.assign(state, {cat: '', page: 0}, changes);
+  if (!replace) history.replaceState({y: scrollY, loaded: onPage.size}, '', location.href);
+  Object.assign(state, {cat: ''}, changes);
   if (input.value.trim() !== state.q) input.value = state.q;
   const url = new URL(location.href);
   url.hash = '';
@@ -142,7 +176,6 @@ function navigate(changes, replace = false) {
   if (state.q) url.searchParams.set('q', state.q);
   if (state.filter !== 'all') url.searchParams.set('filter', state.filter);
   if (state.cat) url.searchParams.set('cat', state.cat);
-  if (state.page) url.searchParams.set('page', state.page + 1);
   history[replace || url.href === location.href ? 'replaceState' : 'pushState']({}, '', url);
   render();
   focusWall();
@@ -165,7 +198,7 @@ function listen() {
     editing = false;
     if ($('modalBox').open) $('modalBox').close();
     restore();
-    render();
+    render(e.state?.loaded);
     if (Number.isFinite(e.state?.y)) scrollTo(0, e.state.y);
     else if (location.search || location.hash) focusWall();
     else scrollTo(0, 0);
@@ -198,15 +231,17 @@ function listen() {
   $('filterMode').onchange = e => navigate({filter: e.target.value, cat: state.cat});
   $('density').onclick = e => {
     const value = e.target.closest('[data-density]')?.dataset.density;
-    if (!value || value === state.density || $('density').hidden) return;
-    setLayout(value);
+    if (!value || value === state.manual || $('density').hidden) return;
+    state.manual = value;
     try { localStorage.setItem(densityKey(), value); } catch { /* 禁用存储时只保留本次选择。 */ }
-    renderGrid();
+    // 在默认缩略图上明确点选，也要把选择带入该分类的下一次筛选。
+    if (value !== state.density) renderGrid();
   };
-  $('pager').onclick = e => {
-    if (!e.target.dataset.page) return;
-    navigate({page: state.page + Number(e.target.dataset.page), cat: state.cat});
-    $('grid').querySelector('button')?.focus({preventScroll: true});
+  window.addEventListener('resize', () => fitGrid(grid, matches));
+  window.addEventListener('scroll', updateTopButton, {passive: true});
+  $('backTop').onclick = () => {
+    scrollTo({top: 0, behavior: 'instant'});
+    $('kindSeg').querySelector('[aria-pressed=true]').focus({preventScroll: true});
   };
   document.querySelector('main').addEventListener('click', e => {
     const button = e.target.closest('button');
