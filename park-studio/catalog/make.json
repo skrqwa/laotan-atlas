@@ -11,7 +11,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/archive-lighttable",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/archive-lighttable/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/archive-lighttable/STYLE.md",
+  "prompt": "把「{topic}」做成一则从旧物里找线索的影像档案。先俯拍一张黑白老照片，露出日期和纸边，再把相关信件压到照片一角。放大镜停在关键笔迹上，只让镜片内的细节动起来，最后用小字标出资料出处。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-art-deco",
@@ -25,7 +26,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/art-deco",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/art-deco/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/art-deco/STYLE.md",
+  "prompt": "为「{topic}」设计一场黑金揭幕。对称的细金线从黑底两侧向中轴折进，台阶边灯由远到近点亮。主角沿金色门缝走到正中，切一次抬眼特写，再拉回几何舞台，让标题随最后一排灯亮起。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-ascii-crt",
@@ -39,7 +41,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/ascii-crt",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/ascii-crt/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/ascii-crt/STYLE.md",
+  "prompt": "让「{topic}」像一则从老终端传回的讯息。先在近黑屏幕上敲出琥珀色指令，按明暗把主体排成密度不同的字符。字符随主体转动刷新，保留弧面亮边和细扫描线，末尾只剩一枚闪动的光标。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-backrooms",
@@ -53,7 +56,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/backrooms",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/backrooms/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/backrooms/STYLE.md",
+  "prompt": "把「{topic}」拍成一卷刚找回的走廊录像。镜头齐胸向前走，黄墙、旧地毯和顶灯连续重复，转过第二个弯又回到同一扇门前。只改门牌上的一个数字，停半秒让人自己发现，画角留模拟录像时间码。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-blueprint",
@@ -67,7 +71,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/blueprint",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/blueprint/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/blueprint/STYLE.md",
+  "prompt": "用一页深蓝工程图解释「{topic}」。先以白色细线画出承重结构，沿运动方向补铰链和虚线轨迹。让一个部件运行一趟，侧边的引线跟着端点走，再切到局部剖视图。尺寸只引用我给的参数。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-brick-toy",
@@ -81,7 +86,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/brick-toy",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/brick-toy/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/brick-toy/STYLE.md",
+  "prompt": "在真实桌面上用彩色积木演一遍「{topic}」。低机位拍红白塑料砖逐格扣紧，能看清凸点和接缝。模型从底座起跳时跟着抬高镜头，让书本和茶壶从后面掠过，最后俯拍它降落的地方。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-briefing-board",
@@ -95,7 +101,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/briefing-board",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/briefing-board/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/briefing-board/STYLE.md",
+  "prompt": "把「{topic}」压缩成白板上的一次推演。开头露出贴好的两张照片和手绘结构线，红色磁钉标出决定性节点，沿线移动到旁边的结论。最后拉远，同时看清起点、箭头和答案，字只留关键词。\n横屏 16:9，约 3 秒。"
  },
  {
   "id": "lemo-cel-anime-80s",
@@ -109,7 +116,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/cel-anime-80s",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/cel-anime-80s/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/cel-anime-80s/STYLE.md",
+  "prompt": "让「{topic}」发生在一场雨后的夜行里。用八十年代赛璐璐动画的硬边阴影描人物，侧向跟拍，近处的路灯快速掠过，远处的霓虹招牌缓慢后移。让倒影在积水里断开，最后绕到背后驶入隧道。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-crayon-book",
@@ -123,7 +131,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/crayon-book",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/crayon-book/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/crayon-book/STYLE.md",
+  "prompt": "把「{topic}」画成一本睡前故事书。用蜡笔涂满蓝紫夜空，纸白留作星星。让拼色月亮慢慢垂下眼皮，屋顶的小主角也跟着躺下。镜头拉远时露出书脊和桌上的蜡笔，对页只写一句故事结尾。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-dark-keynote",
@@ -137,7 +146,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/dark-keynote",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/dark-keynote/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/dark-keynote/STYLE.md",
+  "prompt": "给「{topic}」做一段软件功能发布镜头。几扇真实界面悬在近黑背景上，顺着操作顺序一扇扇转正。让光只照到这次用到的按钮，按下后界面铺满画面。拉远露出整理好的结果，数字取自实际界面。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-data-physical",
@@ -151,7 +161,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/data-physical",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/data-physical/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/data-physical/STYLE.md",
+  "prompt": "选「{topic}」中一组可对比的真实数字，约定一块积木代表多少。俯拍木色圆盘，让小块从同一起点按数量排成弧形，最大的那组最后落稳。左侧写清单位和差值，保持固定视角方便比较。\n横屏 16:9，约 4.5 秒。"
  },
  {
   "id": "lemo-dataviz",
@@ -165,7 +176,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/dataviz",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/dataviz/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/dataviz/STYLE.md",
+  "prompt": "把「{topic}」的时间序列画在米白纸上。一条竖纹代表一个时期，用蓝到红的铅笔色表示同一尺度下的变化。横向铺完后圈出转折点，旁边手写一句解释，保留图例、年份与数据出处。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-engraving",
@@ -179,7 +191,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/engraving",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/engraving/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/engraving/STYLE.md",
+  "prompt": "把「{topic}」做成一页旧百科插图。先用细密交叉排线刻出主体外形，再给关键结构罩一层淡赭色。用两个圆形放大窗说明局部，拉细线连回原位。最后淡去插图，留下名称和一句观察结论。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-game-show",
@@ -193,7 +206,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/game-show",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/game-show/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/game-show/STYLE.md",
+  "prompt": "将「{topic}」改成一轮抢答。紫色底、红色幕布，粗黑轮廓的糖果色选手从两边挤入。题目落下后留一拍思考，选中的角色跳起，答案大字跟着弹出，其他选手一起做出不同反应。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-glass-product",
@@ -207,7 +221,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/glass-product",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/glass-product/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/glass-product/STYLE.md",
+  "prompt": "为「{topic}」拍一支暗场产品短片。先让一圈冷白光擦过玻璃外沿，主体悬在黑底上缓慢旋转。靠近看内部层纹如何折射，沿轴线分开两半，短暂停住再严丝合缝地合拢。结尾只留一道轮廓光。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-halftone-dossier",
@@ -221,7 +236,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/halftone-dossier",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/halftone-dossier/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/halftone-dossier/STYLE.md",
+  "prompt": "把「{topic}」讲成一份翻开的调查案卷。米黄档案纸上先落编号，再贴半调网点肖像。第二页用粗标题提出疑点，依次盖章标出两条可核对的证据，最后翻回第一页，在原疑点旁写结论。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-hd-2d",
@@ -235,7 +251,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/hd-2d",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/hd-2d/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/hd-2d/STYLE.md",
+  "prompt": "用平面像素小人和立体微缩海港来讲「{topic}」。暗蓝色的夜里，小人沿栏杆走到灯塔顶端，暖光从身后亮起。镜头跟着光束越过水面，再退到港口远景，让岸边一排灯逐盏亮起来。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-hologram-hud",
@@ -249,7 +266,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/hologram-hud",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/hologram-hud/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/hologram-hud/STYLE.md",
+  "prompt": "用全息扫描说明「{topic}」的构造。黑底上由下至上扫出青色线框，主体缓慢转到侧面。把关键部件沿装配方向抽出，细线指向名称与功能，再归位演示它怎样工作。参数缺失处留空。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-impasto",
@@ -263,7 +281,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/impasto",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/impasto/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/impasto/STYLE.md",
+  "prompt": "把「{topic}」放进厚涂油画的雨巷。先从正上方看一把把彩伞聚在灰色石板路上，伞面用刮刀堆出有棱的色块。让伞群绕一圈再散开，切到街边，看撑伞的人物和湿路上的倒影一起走远。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-ink-wash",
@@ -277,7 +296,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/ink-wash",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/ink-wash/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/ink-wash/STYLE.md",
+  "prompt": "用一笔水墨讲「{topic}」。先让毛笔在宣纸上写出一个关键字，顺着末笔把浓墨带成山势或波峰。墨色向纸纤维洇开，淡下去时露出远处的小人物，大片江面留白，最后一笔停稳再落款。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-iso-infographic",
@@ -291,7 +311,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/iso-infographic",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/iso-infographic/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/iso-infographic/STYLE.md",
+  "prompt": "把「{topic}」拆成一张能打开的等距示意图。先从重复的小图标里挑出一个放大，镜头保持斜俯角。揭开顶盖让人看见内部，再沿真实流程送入一个有色物件，跟到出口后拉远交代全貌。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-lidar-survey",
@@ -305,7 +326,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/lidar-survey",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/lidar-survey/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/lidar-survey/STYLE.md",
+  "prompt": "用「{topic}」提供的扫描资料做一段测绘演示。在暗底聚合散点，拼出地形轮廓。沿斜上方缓慢掠过，剥去一层表面，只给刚显露的结构描线。测距线吸附在两个端点，显示资料中的数值和单位。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-living-screencast",
@@ -319,7 +341,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/living-screencast",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/living-screencast/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/living-screencast/STYLE.md",
+  "prompt": "从「{topic}」的真实操作录屏出发，让小像素向导沿窗口边缘走到入口。鼠标按下后向导避开菜单，在等待时原地踱步，结果出来再跳到变化的位置。保留软件原来的按钮名称和操作顺序。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-lowpoly-island",
@@ -333,7 +356,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/lowpoly-island",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/lowpoly-island/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/lowpoly-island/STYLE.md",
+  "prompt": "把「{topic}」的成长过程做成一座低多边形小岛。浅蓝水面上先浮起一块六角地砖，再按发展顺序接上新地块。房子和树从各自地块弹起，落下时投一小片影子，最后退远看清整座岛。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-microgame",
@@ -347,7 +371,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/microgame",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/microgame/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/microgame/STYLE.md",
+  "prompt": "把「{topic}」压成三个连着玩的微型挑战。每关先显示一个动作词，再让角色完成一次明确操作。第一关用纸纹几何，第二关切到街机屏幕，第三关用大色块加速。得分只跟实际完成的动作变化。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-microscope",
@@ -361,7 +386,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/microscope",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/microscope/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/microscope/STYLE.md",
+  "prompt": "以「{topic}」为观察对象，从玻片上的定位点推入我给的显微照片。每次放大都保留上一层的选区边框，再让新细节占满画面。最后停在要说明的结构上，用一根细线标名称，保留原有比例尺。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-midcentury-toon",
@@ -375,7 +401,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/midcentury-toon",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/midcentury-toon/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/midcentury-toon/STYLE.md",
+  "prompt": "把「{topic}」画成五十年代的彩印教学短片。芥黄底上摆一个打开的纸箱，几何小人伸出细长胳膊，让箱内的道具滑到正中。背后一轮浅色圆盘展开，人物指向第一步，旁边排出两行黑体标题。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-one-line",
@@ -389,7 +416,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/one-line",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/one-line/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/one-line/STYLE.md",
+  "prompt": "用一根不断开的墨线讲「{topic}」。在暖白纸上从一个小轮廓起笔，沿前一个物体的边画出第二个，转折处短暂停笔。镜头只跟着笔尖移动，结尾拉远，能顺着同一根线从头看到尾。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-paper-lantern",
@@ -403,7 +431,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/paper-lantern",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/paper-lantern/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/paper-lantern/STYLE.md",
+  "prompt": "将「{topic}」做成一盏分层纸雕灯。深蓝远山和近处的桥分三层剪纸立起，暖黄窗光从背后逐格亮起。让载着主角的灯窗沿桥移动，纸层在前后错开，末尾用一个倒影交代去向。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-paper-popup",
@@ -417,7 +446,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/paper-popup",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/paper-popup/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/paper-popup/STYLE.md",
+  "prompt": "为「{topic}」翻开一本立体故事书。书脊摊平时，纸房子沿折痕站起来，白边小人物从门后滑出。在对话气泡里只放一句关键台词，随后翻动右页，让下一处场景从同一道折痕里展开。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-papercut-red",
@@ -431,7 +461,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/papercut-red",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/papercut-red/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/papercut-red/STYLE.md",
+  "prompt": "用红色窗花演「{topic}」。先展开一张对折红纸，让镂空纹样露出深蓝底。纹样的一部分脱开，变成会走动的剪影，经过屋顶时投下纸边的影子。结尾把主角扣回完整的窗花。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-pictogram-motion",
@@ -445,7 +476,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/pictogram-motion",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/pictogram-motion/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/pictogram-motion/STYLE.md",
+  "prompt": "挑出「{topic}」里最容易辨认的三个动作，用圆头人形和几何图标来演。深绿底上白色大字靠左，动作在右边发生。每次换动作都沿用上一个姿势的一条线，最后并排展示三个标识。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-pixel-rpg",
@@ -459,7 +491,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/pixel-rpg",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/pixel-rpg/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/pixel-rpg/STYLE.md",
+  "prompt": "把「{topic}」分成一段十六位像素冒险。角色从营火旁出发，任务框逐字给出目标，完成一个动作后再更新道具栏。沿横向卷轴推进到第二处场景，结尾弹出存档框，写下实际进展。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-risograph",
@@ -473,7 +506,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/risograph",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/risograph/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/risograph/STYLE.md",
+  "prompt": "用孔版印刷画「{topic}」的日常片段。米白纸上先印柠黄背景，再叠桃红主形和蓝色细节，交叠处自然混色。镜头侧向跟着主角前进，保留粗墨点和轻微套印错位，最后停在一个生活动作上。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-rubber-hose",
@@ -487,7 +521,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/rubber-hose",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/rubber-hose/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/rubber-hose/STYLE.md",
+  "prompt": "把「{topic}」变成三十年代黑白卡通。先让桌上的器物长出眼睛，手脚像软管一样弯曲。一个小失误触发连锁反应，旁边的物件跟着摇摆。保留旧片边框和轻微跳帧，在主角愣住时收画。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-satellite-briefing",
@@ -501,7 +536,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/satellite-briefing",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/satellite-briefing/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/satellite-briefing/STYLE.md",
+  "prompt": "用「{topic}」的卫星影像做地点简报。从能辨认海岸线或路网的远景开始，连续放大到目标区域。用白色细线圈定边界，叠合相同尺度的前后两张影像，只标确有依据的日期、距离和变化。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-scifi-toon",
@@ -515,7 +551,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/scifi-toon",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/scifi-toon/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/scifi-toon/STYLE.md",
+  "prompt": "给「{topic}」写一幕科幻情景喜剧。粗轮廓、平涂色，角色为了解决一件小事打开传送门。切到门另一侧，让同一件东西以荒唐的尺寸回来，周围人先停住再同时转头，留半拍给笑点。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-shadow-puppet",
@@ -529,7 +566,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/shadow-puppet",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/shadow-puppet/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/shadow-puppet/STYLE.md",
+  "prompt": "用一盏背灯和一块白布讲「{topic}」。先让彩色镂空皮影从幕边登场，保留细操纵杆。肩、肘、腕依次转动做出关键动作，镜头靠近时看见花纹透光。末尾让两个剪影在幕中央相遇。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-silent-film",
@@ -543,7 +581,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/silent-film",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/silent-film/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/silent-film/STYLE.md",
+  "prompt": "把「{topic}」演成二十年代的无声短片。先出黑底花边字幕卡，只写一句冲突。转到黑白旧片，角色用夸张手势尝试两次，第二次出现反转。保留片门抖动和暗角，结尾收回一张短字幕卡。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-silkscreen-poster",
@@ -557,7 +596,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/silkscreen-poster",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/silkscreen-poster/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/silkscreen-poster/STYLE.md",
+  "prompt": "为「{topic}」设计一张会印出来的旅行海报。先铺靛蓝天空，再套印赭红地平线和米黄建筑。路线从画角延伸到地标，地名大字沿上沿排开。保留丝网墨层的边缘，停在完整海报上。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-spy-titles",
@@ -571,7 +611,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/spy-titles",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/spy-titles/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/spy-titles/STYLE.md",
+  "prompt": "让「{topic}」的标题变成一条追逐路线。用红、黑、米白三色剪出六十年代街景，主角从字母背后跑出，追兵沿笔画跳上屋顶。圆月照出两个人影，镜头退开，整条街拼回片名。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-stained-glass",
@@ -585,7 +626,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/stained-glass",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/stained-glass/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/stained-glass/STYLE.md",
+  "prompt": "用彩色玻璃窗讲「{topic}」的一个转折。暗室中先点亮窗心，沿黑色铅条逐片透出琥珀与宝蓝。窗上的人物隔着格子交换动作，光斑同步扫过地板，最后拉远看完整的窗格图案。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-swiss-motion",
@@ -599,7 +641,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/swiss-motion",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/swiss-motion/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/swiss-motion/STYLE.md",
+  "prompt": "把「{topic}」排成一张动态瑞士海报。白纸上用黑体大字压住一角，几块黑色矩形沿隐形网格依次对齐。一枚朱红圆形从边缘切入，让标题让出半格。整张纸转正时，数字和小字同时归位。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-teardown",
@@ -613,7 +656,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/teardown",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/teardown/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/teardown/STYLE.md",
+  "prompt": "将「{topic}」做成产品拆解镜头。从完整外壳慢慢压低机位，沿同一轴线把外壳、内部组件和底座分层悬起。镜头穿到关键连接点，标出部件名和已知尺寸，再按装配顺序一层层扣回。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-tilt-shift",
@@ -627,7 +671,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/tilt-shift",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/tilt-shift/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/tilt-shift/STYLE.md",
+  "prompt": "用移轴镜头拍「{topic}」的繁忙时刻。先从斜上方看全景，前后虚化，只保留横穿画面的窄带清晰。让车流和行人加速穿过焦平面，沿一条路线推近，在关键交汇处恢复正常速度。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-ukiyoe",
@@ -641,7 +686,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/ukiyoe",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/ukiyoe/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/ukiyoe/STYLE.md",
+  "prompt": "将「{topic}」放进一张会动的浮世绘木版画。用靛蓝勾出层层波纹，远山固定在地平线上。近景的浪头抬升、卷曲、露出纸白的浪花，顺势带出远处主角。始终保留细木纹和画框边线。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-urban-sketch",
@@ -655,7 +701,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/urban-sketch",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/urban-sketch/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/urban-sketch/STYLE.md",
+  "prompt": "把「{topic}」画在米色街头速写本上。先用细钢笔勾建筑的透视和树冠，淡水彩沿轮廓铺开，在窗边留出纸白。镜头顺着街道走到一处有故事的细节，让色块略微漫出笔线。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-watercolor",
@@ -669,7 +716,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/watercolor",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/watercolor/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/watercolor/STYLE.md",
+  "prompt": "为「{topic}」做一段水彩观察笔记。在暖色纸上以清水润开近景，逐笔叠浅绿、灰蓝，等第一层变淡再勾细节。让前后两层景物表现一次变化，在空白处手写时间和观察结果。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-white-model",
@@ -683,7 +731,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/white-model",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/white-model/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/white-model/STYLE.md",
+  "prompt": "用白色实体沙盘解释「{topic}」的空间分布。保持建筑位置和镜头方向不动，先照亮整体，再把两组信息依次投到对应区域。保留比例和图例，镜头只在最后靠近差异最大的街区。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-whiteboard",
@@ -697,7 +746,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/whiteboard",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/whiteboard/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/whiteboard/STYLE.md",
+  "prompt": "把「{topic}」里最难讲的一步画在一整块白板上。让黑笔自己画出两个对照对象，红笔标出各自的起点。镜头沿箭头移到下一处推导，最后回看两条路径，圈出造成差异的那一步。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "lemo-woodcut",
@@ -711,7 +761,8 @@
   "repo": "lemomo-ai/lemo-opuscar",
   "lic": "MIT · CC BY 4.0",
   "url": "https://github.com/lemomo-ai/lemo-opuscar/tree/HEAD/styles/woodcut",
-  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/woodcut/STYLE.md"
+  "style_md": "https://github.com/lemomo-ai/lemo-opuscar/blob/HEAD/styles/woodcut/STYLE.md",
+  "prompt": "用木刻版画讲「{topic}」的关键一幕。黑墨大块压住暗部，刀痕由粗到细刻出光的方向。让一束白光从门缝延伸到人物脚边，沿同一方向刻出下一处场景，保留纸纹和不齐的切口。\n横屏 16:9，约 7 秒。"
  },
  {
   "id": "mg-385712",
@@ -726,7 +777,8 @@
   "lic": "MIT",
   "url": "https://github.com/motiontemplates/385712",
   "page": "https://motiongit.com/@adunext/385712",
-  "download": "https://motiontemplates.github.io/385712/downloads/kinetic-tech-zh.motion"
+  "download": "https://motiontemplates.github.io/385712/downloads/kinetic-tech-zh.motion",
+  "prompt": "为「{topic}」做科技口播片头。用蓝底上转动的金属球引出切边立体标题，右侧露出讲述者的半身像。顺着口播推入一张有真实数据的深色图表，镜头退远时把图表变成多屏样例墙中的一格。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-336980",
@@ -741,7 +793,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/336980",
   "page": "https://motiongit.com/@adunext/template-01-integrated",
-  "download": ""
+  "download": "",
+  "prompt": "把「{topic}」剪成一段横屏观点讲解。深色画面左上先出一句判断，把重读的词换成蓝色。右侧保留讲述者圆窗，下方依次补上图证、关键词和一条步骤线，读到哪里只点亮哪里。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-314486",
@@ -756,7 +809,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/314486",
   "page": "https://motiongit.com/@adunext/template-01-integrated-portrait",
-  "download": ""
+  "download": "",
+  "prompt": "将「{topic}」做成手机里从上往下读的短讲。上半部先摆一句大字观点，人像圆窗靠近标题。证据图在中段接力放大，步骤条沿竖向展开。每次只保留本句要看的证据，底部留出口播字幕区。\n竖屏 9:16，1080×1920，约 7 秒。"
  },
  {
   "id": "mg-358192",
@@ -771,7 +825,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/358192",
   "page": "https://motiongit.com/@adunext/template-02-expanded",
-  "download": ""
+  "download": "",
+  "prompt": "用透视纸页拆解「{topic}」的方法。暖白桌面上先铺三张错开的纸，分别写条件、行动、结果。讲到某一步，就把那一页抬到正面补图，右侧人像从圆窗展开回应，最后落回三页的关系。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-295450",
@@ -786,7 +841,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/295450",
   "page": "https://motiongit.com/@adunext/template-02-expanded-portrait",
-  "download": ""
+  "download": "",
+  "prompt": "把「{topic}」的步骤做成竖向翻阅的纸卡。浅米底上，纸页从下沿斜着递到画面中央，先读标题再展开图示。上一张退到后方露出页签，讲述者小窗固定在上角，末尾从正面看完整步骤。\n竖屏 9:16，1080×1920，约 7 秒。"
  },
  {
   "id": "mg-304634",
@@ -801,7 +857,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/304634",
   "page": "https://motiongit.com/@adunext/template-03-native",
-  "download": ""
+  "download": "",
+  "prompt": "给「{topic}」搭一座暗色展厅。前景主屏展示产品，中景两块副屏显示案例，讲述者留在右上角。沿屏幕间隙向前推，当前案例转正，其余退暗。最后收拢多屏，只留下能概括差异的一个词。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-569615",
@@ -816,7 +873,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/569615",
   "page": "https://motiongit.com/@adunext/template-03-native-portrait",
-  "download": ""
+  "download": "",
+  "prompt": "用竖屏的纵深安排「{topic}」的媒体素材。第一张主图在中段正对观众，案例和参数分列上、下两层。镜头每次只推进一层，让对应屏幕变大，其余保持透视，口播人像始终避开正在看的信息。\n竖屏 9:16，1080×1920，约 7 秒。"
  },
  {
   "id": "mg-553346",
@@ -831,7 +889,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/553346",
   "page": "https://motiongit.com/@adunext/template-04-dark-console",
-  "download": ""
+  "download": "",
+  "prompt": "为「{topic}」设计一段控制台式讲解。左侧用紫色半透明面板列出待解释的信号，真人画面固定在右侧。口播每提一个条件，面板就多一条对应读数或状态，最后让关键结果在同一行更新。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-738182",
@@ -846,7 +905,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/738182",
   "page": "https://motiongit.com/@adunext/template-04-dark-console-portrait",
-  "download": ""
+  "download": "",
+  "prompt": "把「{topic}」做成竖屏技术说明。用上方的小人像带出问题，中央悬一块深紫玻璃面板，读数从左端逐项亮起。把关键曲线局部移到前景，底部只保留本句字幕和单位，多条数据分批展示。\n竖屏 9:16，1080×1920，约 7 秒。"
  },
  {
   "id": "mg-960723",
@@ -861,7 +921,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/960723",
   "page": "https://motiongit.com/@adunext/template-05-native",
-  "download": ""
+  "download": "",
+  "prompt": "将「{topic}」改写成一个人物遇到难题、做选择、看到后果的小故事。黑底上用亮橙色轨道引出角色，讲述者在角落陪讲。选择发生时两条路径分开，角色走完其中一条，结论在圆环内放大。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-293151",
@@ -876,7 +937,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/293151",
   "page": "https://motiongit.com/@adunext/template-05-native-portrait",
-  "download": ""
+  "download": "",
+  "prompt": "为「{topic}」安排一次竖屏情境演示。上方先给讲述者一个圆窗，中央的橙色圆圈框住角色和障碍。让角色沿圆弧走向解决方法，停在关键动作上，底部的短句随结果换行，保留手势和脸部空间。\n竖屏 9:16，1080×1920，约 7 秒。"
  },
  {
   "id": "mg-762139",
@@ -891,7 +953,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/762139",
   "page": "https://motiongit.com/@adunext/vibrant-poster",
-  "download": ""
+  "download": "",
+  "prompt": "用一张不断重排的横版海报讲「{topic}」。开头把最重要的数字放到黑底正中，几个人形图标走到数字下方组成清单。借轮廓切入蓝色线框示意，再转成浅底实物图，讲述者圆窗跟在右侧。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-721489",
@@ -906,7 +969,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/721489",
   "page": "https://motiongit.com/@adunext/vibrant-poster-portrait",
-  "download": ""
+  "download": "",
+  "prompt": "把「{topic}」的重点做成竖版海报序列。大数字占上半屏，图标按清单顺序从下方赶来。讲到关系时让图标排成连线图，随后落到一张有红点标记的实图。人像圆窗与底部字幕不要压住标记。\n竖屏 9:16，1080×1920，约 7 秒。"
  },
  {
   "id": "mg-854836",
@@ -921,7 +985,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@thepandaq/kouboo-motion",
   "page": "https://motiongit.com/@thepandaq/kouboo-motion",
-  "download": ""
+  "download": "",
+  "prompt": "给「{topic}」做短预告。前两秒让一组真实数字从发光圆环中显现，中间五秒将圆环缩成背景，横向亮线带出一句大字主张。最后三秒停在品牌名和发布信息上，保留数字与主张的对应关系。\n横屏 16:9，1920×1080，10 秒。"
  },
  {
   "id": "mg-554769",
@@ -936,7 +1001,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@thepandaq/cool-3d-intro",
   "page": "https://motiongit.com/@thepandaq/cool-3d-intro",
-  "download": ""
+  "download": "",
+  "prompt": "用「{topic}」开一场口播。先在暗处看见舞台轮廓，向前移动时让厚实的白色立体字从纵深里转正。主标题停稳，下面补一行小字交代本期问题，镜头从字侧擦过接到讲述者第一句话。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-228996",
@@ -951,7 +1017,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@thepandaq/deep-stage-host-stage",
   "page": "https://motiongit.com/@thepandaq/deep-stage-host-stage",
-  "download": ""
+  "download": "",
+  "prompt": "为「{topic}」编排口播正文。左侧嵌一块 9:16 人物屏，保留 CAM 01 和 REC 取景标签。中央观点屏和右侧竖排章节屏依次入位。底部滑入姓名职务条，镜头缓慢横移，章节高亮跟着讲述推进。\n横屏 16:9，1920×1080，14 秒。"
  },
  {
   "id": "mg-838778",
@@ -966,7 +1033,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@thepandaq/deep-stage-full-video",
   "page": "https://motiongit.com/@thepandaq/deep-stage-full-video",
-  "download": ""
+  "download": "",
+  "prompt": "为「{topic}」做一条连续移动的深色舞台短片。先点亮地平线和标题，沿网格进入人像、观点、章节三屏。再推进产品细节，侧移到案例数据，拉远看六格媒体墙。用十句口播串起以上内容，最后将屏幕退入远景，停在品牌与版本号。\n横屏 16:9，1920×1080，46 秒。"
  },
  {
   "id": "mg-583549",
@@ -981,7 +1049,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@chenyutao0417/kit2-koubo-wrap",
   "page": "https://motiongit.com/@chenyutao0417/kit2-koubo-wrap",
-  "download": ""
+  "download": "",
+  "prompt": "按「{topic}」的口播划出十个小段，逐段挑一个能说明动作的图形。真人画面在全屏、圆窗和纸卡之间连续变形，双语字幕落在深色底上，重音用橙字。高潮只放大一个关键词，结尾用手写线完成签名。\n竖屏 9:16，1080×1920，36.5 秒，30 fps。"
  },
  {
   "id": "mg-178707",
@@ -996,7 +1065,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/178707",
   "page": "https://motiongit.com/@adunext/break-boundaries",
-  "download": ""
+  "download": "",
+  "prompt": "让「{topic}」的讲述者和纸面画框互动。左边写问题，右边放人像。说到突破时让人物手势越过边框，带出下一张提示纸，原框沿破口展开成新场景。结尾让一枚小纸片从框角探出来做彩蛋。\n竖屏 3:4，1440×1920，约 7 秒。"
  },
  {
   "id": "mg-148294",
@@ -1011,7 +1081,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/148294",
   "page": "https://motiongit.com/@adunext/character-theater",
-  "download": ""
+  "download": "",
+  "prompt": "用一个字符小演员介绍「{topic}」。黑色舞台上让它先从光标旁走出来，推开一排开关，再沿着语音波形跳到作品墙。只在它碰到某件作品时点亮对应说明，最后全墙亮起，演员鞠躬退场。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-875206",
@@ -1026,7 +1097,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/875206",
   "page": "https://motiongit.com/@adunext/cartoon-explainer",
-  "download": ""
+  "download": "",
+  "prompt": "把「{topic}」变成手绘卡通小课。真人在浅色纸框中抛出问题，旁边画出第一步的道具。用会弯曲的箭头带人看下一步，让旧框折成新的说明气泡。最后将步骤排到同一条线上回看。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-287792",
@@ -1041,7 +1113,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/287792",
   "page": "https://motiongit.com/@oubaba95128/volume-price-kline-charts",
-  "download": ""
+  "download": "",
+  "prompt": "根据「{topic}」提供的原始行情做一张量价教学动画。上下对齐价格和成交量，两组日 K 按交易日逐根出现，标记突破位置，再放大到同日分时图。时间轴、单位和刻度保持可核对，只描述图上发生的变化。\n方形 1:1，1080×1080，约 7 秒。"
  },
  {
   "id": "mg-876",
@@ -1056,7 +1129,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@thepandaq/collage-flow",
   "page": "https://motiongit.com/@thepandaq/collage-flow",
-  "download": ""
+  "download": "",
+  "prompt": "用「{topic}」展示创作工具如何把想法变成片段。让说戏、分镜、画面、成片四个工作区依次点亮，再把同一组素材送入四轨时间线。播放头从头扫到尾，右侧按实际片段数和时长落下统计。\n横屏 16:9，1920×1080，9.8 秒。"
  },
  {
   "id": "mg-587362",
@@ -1071,7 +1145,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@thepandaq/deep-stage-case-data",
   "page": "https://motiongit.com/@thepandaq/deep-stage-case-data",
-  "download": ""
+  "download": "",
+  "prompt": "把「{topic}」的案例数据放进一块深色三维仪表盘。推进时先滚动三个真实指标，再从共同基线依次长出六根柱子。最高一根换成主色，旁侧滑入改动前后的对照屏，停住让人读完数值和单位。\n横屏 16:9，1920×1080，13 秒。"
  },
  {
   "id": "mg-509099",
@@ -1086,7 +1161,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/509099",
   "page": "https://motiongit.com/@frankye1211/product-update-story",
-  "download": ""
+  "download": "",
+  "prompt": "用暖灰白底和一支绿色强调色，给「{topic}」做目标与证据对照。先写出要验证的目标，再按材料选用并列、比值或流程图形。每条证据出现后回到对应的目标位置，只有得到支持的部分才变绿。\n横屏 16:9，1280×720，约 7 秒。"
  },
  {
   "id": "mg-643842",
@@ -1101,7 +1177,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@frankye1211/moonwhite-robot-unified",
   "page": "https://motiongit.com/@frankye1211/moonwhite-robot-unified",
-  "download": ""
+  "download": "",
+  "prompt": "将「{topic}」拆成三到四个能画出来的对象，摆在月白色桌面上。口播点到谁，谁就从小图标变成实物照片或短片，其他对象退到浅色轮廓。让讲述者从旁边的人像卡片接回结论。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-233154",
@@ -1116,7 +1193,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/233154",
   "page": "https://motiongit.com/@chenyutao0417/kit1-doc-shortfilm",
-  "download": ""
+  "download": "",
+  "prompt": "用画面和双语短字幕讲「{topic}」，全程无口播。深褐暗场里一颗光点慢慢靠近，关键字在转折处落下，轻微回弹。用两处具体细节改变观众对这个词的理解，末尾转入亮纸面，给出一句新的解释。\n横屏 16:9，1920×1080，20 秒，30 fps。"
  },
  {
   "id": "mg-360840",
@@ -1131,7 +1209,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@chenyutao0417/ink-saga",
   "page": "https://motiongit.com/@chenyutao0417/ink-saga",
-  "download": ""
+  "download": "",
+  "prompt": "把「{topic}」的人生节点写成水墨人物志。用姓名中的汉字代替人物，靠字的位置、朝向和距离表现相遇与分离。每次换场落下真实年份、地点和一句对白。关键抉择停住，配一枚成语签。月下收尾，区分史料事实与心理推测。\n横屏 16:9，1920×1080，2 分 48 秒，30 fps。"
  },
  {
   "id": "mg-257987",
@@ -1146,7 +1225,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@adunext/knowledge-explainer-swiss",
   "page": "https://motiongit.com/@adunext/knowledge-explainer-swiss",
-  "download": ""
+  "download": "",
+  "prompt": "用瑞士网格讲清「{topic}」里百分比的分母。先将总体画成可数的圆点，对参与计算的部分染红，再把同一批点移到比例尺上。换分母时保留原来的分子做比较，整数、分数和百分数对齐显示。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-517652",
@@ -1161,7 +1241,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@adunext/knowledge-explainer-clay",
   "page": "https://motiongit.com/@adunext/knowledge-explainer-clay",
-  "download": ""
+  "download": "",
+  "prompt": "在粉橙色黏土实验台上演示「{topic}」。把初始对象捏成有细小压痕的球体，拆出一颗颜色不同的小球。跟着它移动、贴附、再次分离，保留起点的轮廓。末尾将变化前后并列，逐个核对去向。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-173723",
@@ -1176,7 +1257,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@adunext/knowledge-explainer-chalkboard",
   "page": "https://motiongit.com/@adunext/knowledge-explainer-chalkboard",
-  "download": ""
+  "download": "",
+  "prompt": "用墨绿黑板上的粉笔线解释「{topic}」。从光源画两条边界光线，让遮挡物沿轨道移动，受光区随角度改变。留一条淡虚线表示原位置，最后从观察者视角再看一次，圈出发生遮挡的条件。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-880856",
@@ -1191,7 +1273,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@adunext/knowledge-explainer-mindmap",
   "page": "https://motiongit.com/@adunext/knowledge-explainer-mindmap",
-  "download": ""
+  "download": "",
+  "prompt": "把「{topic}」画成一张会生长的关系图。从左端一个节点开始，分支按实际先后向右延伸。让一个有色圆点沿其中一条路走过各层，遇到分流处停一下，局部放大后回到全图核对时间尺度。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-949192",
@@ -1206,7 +1289,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@adunext/knowledge-explainer-timeline",
   "page": "https://motiongit.com/@adunext/knowledge-explainer-timeline",
-  "download": ""
+  "download": "",
+  "prompt": "为「{topic}」搭一面深绿展墙。第一块浅色展板只放一件能工作的模型，移动光源、指针或摆锤展示变化。镜头沿展墙移到第二件展品，用同一读数比较前后机制，最后落到一行展签。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-803150",
@@ -1221,7 +1305,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@adunext/knowledge-explainer-lightboard",
   "page": "https://motiongit.com/@adunext/knowledge-explainer-lightboard",
-  "download": ""
+  "download": "",
+  "prompt": "在暗色玻璃板上演示「{topic}」的信号关系。青色原波保持不动，粉色副本沿时间轴延后。第三条线实时画出两者叠加的结果。用一条竖向游标同时穿过三条波形，停在残余最大的地方。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-106531",
@@ -1236,7 +1321,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@adunext/knowledge-explainer-isometric",
   "page": "https://motiongit.com/@adunext/knowledge-explainer-isometric",
-  "download": ""
+  "download": "",
+  "prompt": "用等距剖面图拆解「{topic}」的系统。先移开外壳，再用两种颜色分别表示物质与能量通路。跟随一个标记穿过核心部件，指出哪里发生交换。末尾并排显示入口和出口，数据不足时只标方向。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-546070",
@@ -1251,7 +1337,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@adunext/knowledge-explainer-papercut",
   "page": "https://motiongit.com/@adunext/knowledge-explainer-papercut",
-  "download": ""
+  "download": "",
+  "prompt": "将「{topic}」做成层层叠起的纸雕教学模型。先俯看各层边界，再斜向切开露出带细影的纸边。沿两侧箭头压缩或错动纸层，追踪同一条色带的位移，最后把剖面和原状放到一起比对。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-447390",
@@ -1266,7 +1353,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@adunext/knowledge-explainer-metro",
   "page": "https://motiongit.com/@adunext/knowledge-explainer-metro",
-  "download": ""
+  "download": "",
+  "prompt": "借地铁线路图讲「{topic}」的排队过程。沿一条有色折线逐站点亮区间，前车占用时让后车停在站内。前方释放后再启动，旁边的等待人数同步增减。结尾放大造成排队的那一段。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-808349",
@@ -1281,7 +1369,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@adunext/knowledge-explainer-riso",
   "page": "https://motiongit.com/@adunext/knowledge-explainer-riso",
-  "download": ""
+  "download": "",
+  "prompt": "用蓝紫和桃红两版油墨讲「{topic}」的增长规律。两行圆点从同样数量出发，每轮上排增加固定个数，下排按固定倍数复制。同步标出轮次与总数，拉远对比差距，保留轻微套印偏移。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-968813",
@@ -1296,7 +1385,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@adunext/knowledge-explainer-sketchnote",
   "page": "https://motiongit.com/@adunext/knowledge-explainer-sketchnote",
-  "download": ""
+  "download": "",
+  "prompt": "在同一本点阵手账上拆解「{topic}」。从一个蓝色关键词起笔，沿点阵画出第一步和分叉箭头。尝试失败时用一条线划去错误路径，在旁边手写修订。末尾回翻到开头，用新方法重走一遍。\n横屏 16:9，1920×1080，19.95 秒。"
  },
  {
   "id": "mg-118272",
@@ -1311,7 +1401,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@adunext/knowledge-explainer-byrne",
   "page": "https://motiongit.com/@adunext/knowledge-explainer-byrne",
-  "download": ""
+  "download": "",
+  "prompt": "用彩色几何拼图证明「{topic}」涉及的等量关系。先让直角三角形的各边按颜色对应面积，再复制全等图形，逐片平移和旋转拼满外框。禁止拉伸图形，最后把两种摆法并排，留下等式。\n横屏 16:9，1920×1080，约 23.87 秒。"
  },
  {
   "id": "mg-991091",
@@ -1326,7 +1417,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@lxguanyu/dds-decision-keynote",
   "page": "https://motiongit.com/@lxguanyu/dds-decision-keynote",
-  "download": ""
+  "download": "",
+  "prompt": "将「{topic}」的台账变成一段数据决策讲解。黑底逐行核对数据，保留单位，把同一批数字变为矢量柱线图。按问题切换总览、局部推近、比较和重点读数，结尾只留下一个有出处的大数字，再用光圈收黑。\n横屏 16:9，1920×1080，按台账内容调整，参考 97.6 秒，30 fps。"
  },
  {
   "id": "mg-128610",
@@ -1341,7 +1433,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/128610",
   "page": "https://motiongit.com/@motiongit/motiongit-promo-main",
-  "download": ""
+  "download": "",
+  "prompt": "以「{topic}」的品牌标志开篇。让标志的一笔拆成多块屏幕，分别放入草图、编辑界面和结果画面。镜头后退，几块屏幕按创作顺序拼在一起，再把它们收回同一个标志，留一句品牌主张。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-252912",
@@ -1356,7 +1449,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/252912",
   "page": "https://motiongit.com/@motiongit/motiongit-promo-pixel",
-  "download": ""
+  "download": "",
+  "prompt": "把「{topic}」的使用过程做成像素城市闯关。让小角色沿夜色楼顶跑动，每经过一扇代码窗口就完成一个真实功能。关卡道具全部来自产品功能，最后跃上屋顶，月亮升起时露出成品和产品名。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-867595",
@@ -1371,7 +1465,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/867595",
   "page": "https://motiongit.com/@motiongit/motiongit-promo-velocity",
-  "download": ""
+  "download": "",
+  "prompt": "为「{topic}」剪一条明暗交替的功能宣传片。先把产品界面放在浅底，按下关键按钮后，用同位置的深色结果页接住动作。大字只强调改变的部分，接着放大操作细节，最后回到全界面交代成果。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-670021",
@@ -1386,7 +1481,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/670021",
   "page": "https://motiongit.com/@motiongit/motiongit-promo-user",
-  "download": ""
+  "download": "",
+  "prompt": "用「{topic}」的真实界面演示一次从选择到生成的流程。先停在模板列表，点选对应缩略图，输入材料，再触发生成。光标停到旁边，等结果出现后并排展示输入和成片，步骤标题随操作切换。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-452365",
@@ -1401,7 +1497,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/452365",
   "page": "https://motiongit.com/@motiongit/motiongit-promo-creator",
-  "download": ""
+  "download": "",
+  "prompt": "给「{topic}」做一段创作者自述。米白画布上先写一行想法，再把图片、片段和动画分别放进独立模块。让它们沿网格相互挪位，组合成同一份作品，最后退远露出创作者署名和成品。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-213827",
@@ -1416,7 +1513,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/213827",
   "page": "https://motiongit.com/@motiongit/motiongit-promo-blueprint",
-  "download": ""
+  "download": "",
+  "prompt": "将「{topic}」拆成一组工程蓝图。暗底先画出标志轮廓，沿标志的一条曲线拉出内部模块和连接路线。让信号从输入端走到输出端，模块按实际顺序点亮，最后合成完整产品。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-667934",
@@ -1431,7 +1529,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/667934",
   "page": "https://motiongit.com/@motiongit/motiongit-promo-keynote",
-  "download": ""
+  "download": "",
+  "prompt": "把「{topic}」搬上极简发布会舞台。浅色大屏中央先出现产品标志，左右展开对应功能图标。选中一个图标，镜头顺势推入真实功能演示。演示结束退回同一块大屏，留一句能核验的用途。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-394243",
@@ -1446,7 +1545,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/394243",
   "page": "https://motiongit.com/@motiongit/motiongit-promo-ink",
-  "download": ""
+  "download": "",
+  "prompt": "用一卷横向展开的宣纸讲「{topic}」的来历。作品缩图依次在纸上落位，一根墨线从最后一张延伸到下一段，沿途勾出关键物件。镜头跟着墨线走，末尾竖排落款，盖一枚小红印。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-873",
@@ -1461,7 +1561,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@thepandaq/collage-open",
   "page": "https://motiongit.com/@thepandaq/collage-open",
-  "download": ""
+  "download": "",
+  "prompt": "给「{topic}」做九格拼贴开场。先把最能代表作品的一张照片放到左上，另外八张样张按尺寸顺次飞入空位。让颜色、字样和实拍图交错分布，最后移开右下两格，写入编号和两行主张。\n横屏 16:9，1920×1080，8.5 秒。"
  },
  {
   "id": "mg-874",
@@ -1476,7 +1577,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@thepandaq/collage-wall",
   "page": "https://motiongit.com/@thepandaq/collage-wall",
-  "download": ""
+  "download": "",
+  "prompt": "从一块色板横向擦开「{topic}」的多屏作品墙。保持主图位置，让周围的色卡、字样和照片沿格线换位。选出同一想法的四个版本，铺成等宽分屏，标题跟着最后一块面板对齐。\n横屏 16:9，1920×1080，8.6 秒。"
  },
  {
   "id": "mg-875",
@@ -1491,7 +1593,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@thepandaq/collage-views",
   "page": "https://motiongit.com/@thepandaq/collage-views",
-  "download": ""
+  "download": "",
+  "prompt": "用四个并排镜头表现「{topic}」的不同看法。先让观众看清同一主题下的四种构图，再把它们压成相同高度的胶片格。横向匀速滑过实拍和样张，停在最能代表主题的一格，补上短标题。\n横屏 16:9，1920×1080，8.2 秒。"
  },
  {
   "id": "mg-877",
@@ -1506,7 +1609,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@thepandaq/collage-product",
   "page": "https://motiongit.com/@thepandaq/collage-product",
-  "download": ""
+  "download": "",
+  "prompt": "为「{topic}」做一段从工作台到品牌落版的演示。色板擦开后，同时露出分镜、画布、调色和时间线。修改一处画面，让其余窗格同步反映变化。用墨色面板收起界面，依次露出标志、字标和一句行动提示。\n横屏 16:9，1920×1080，14.4 秒。"
  },
  {
   "id": "mg-648878",
@@ -1521,7 +1625,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@thepandaq/deep-stage-product-focus",
   "page": "https://motiongit.com/@thepandaq/deep-stage-product-focus",
-  "download": ""
+  "download": "",
+  "prompt": "把「{topic}」的产品主屏从深色舞台后方推到镜头前。三块参数切片沿不同深度依次浮出，数字从零滚到我提供的终值，单位保持不动。右下角留讲述者小窗，重点参数读完后回到完整产品。\n横屏 16:9，1920×1080，12 秒。"
  },
  {
   "id": "mg-640261",
@@ -1536,7 +1641,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@frankye1211/corporate-multiscreen-charts",
   "page": "https://motiongit.com/@frankye1211/corporate-multiscreen-charts",
-  "download": ""
+  "download": "",
+  "prompt": "把「{topic}」做成一条商务汇报短片，每四秒完成一个问题。先用实拍介绍团队，再用柱图比较方案、折线表现趋势、面积块说明构成，最后给出下一步行动。照片始终占一侧，图表随版面重排，保留刻度。\n横屏 16:9，1920×1080，20 秒。"
  },
  {
   "id": "mg-381814",
@@ -1551,7 +1657,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/381814",
   "page": "https://motiongit.com/@prism-studio/visual-art-a-halftone",
-  "download": ""
+  "download": "",
+  "prompt": "用三张「{topic}」的人像开题。先把第一张的明暗转换成双色半调网点，按脸部轮廓让点阵流向第二张，再换色拼出第三张。最后网点从人物边缘散开，在画面中央聚成能读清的标题。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-460349",
@@ -1566,7 +1673,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/460349",
   "page": "https://motiongit.com/@prism-studio/visual-art-b-mosaic",
-  "download": ""
+  "download": "",
+  "prompt": "把「{topic}」的照片拼成一张大图。开头贴近三四张能讲故事的小照片，沿着它们的边缘持续拉远。让每张照片按平均颜色回到对应格子，直到观众看出完整主图，停住并在角落标注时间。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-907345",
@@ -1581,7 +1689,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/907345",
   "page": "https://motiongit.com/@prism-studio/visual-art-c-collage",
-  "download": ""
+  "download": "",
+  "prompt": "用「{topic}」的四张照片排三版包豪斯海报。将人像裁成圆、半圆和矩形，穿插红黄蓝色块。每换一版，只移动现有裁片和标题的相对位置，保留一条共同基线。最后给完整标题留足阅读时间。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-328828",
@@ -1596,7 +1705,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/328828",
   "page": "https://motiongit.com/@prism-studio/visual-art-d-brushwork",
-  "download": ""
+  "download": "",
+  "prompt": "把「{topic}」的照片分三遍重画。第一遍用宽笔铺出暗部，第二遍沿主体轮廓堆叠有方向的色块，第三遍只点亮受光边缘。让原片从侧边划过供对照，最后在画布空处签名。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-638039",
@@ -1611,7 +1721,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/638039",
   "page": "https://motiongit.com/@prism-studio/visual-art-e-glitch",
-  "download": ""
+  "download": "",
+  "prompt": "用「{topic}」的两张照片做一次信号故障转场。先沿建筑或主体边缘拉长几条像素，再让红绿蓝通道短暂错位。扫描线经过处换成后一张，稳定一拍供辨认，结尾像老电视一样收成一条细线。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-800829",
@@ -1626,7 +1737,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/800829",
   "page": "https://motiongit.com/@prism-studio/visual-art-f-double",
-  "download": ""
+  "download": "",
+  "prompt": "让「{topic}」的人像和风景产生双重曝光。浅纸色背景上先显出轮廓，再把树林或山景限制在轮廓内。人像向左、景物向右缓慢漂移，保留眼睛和鼻梁的明暗。雾气散开时在留白处显出标题。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-743702",
@@ -1641,7 +1753,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/743702",
   "page": "https://motiongit.com/@prism-studio/visual-art-g-gallery",
-  "download": ""
+  "download": "",
+  "prompt": "把「{topic}」的回忆排进一条立体画廊。照片按时间分布在通道两侧，旁边只写日期和一行短注。镜头先贴近一张，再转向对面相关的一张，最终直推尽头的主照片，让它铺满画面并显出标题。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-551805",
@@ -1656,7 +1769,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/551805",
   "page": "https://motiongit.com/@prism-studio/visual-art-h-kaleido",
-  "download": ""
+  "download": "",
+  "prompt": "将「{topic}」的两张照片裁成十二个镜像扇区。围绕照片里最有辨识度的图案缓慢旋转，形成完整的万花筒。圆环从中心向外扩张，经过时切换到第二张，随后逐片撤掉镜像，展开原图。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-404937",
@@ -1671,7 +1785,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/404937",
   "page": "https://motiongit.com/@thepandaq/deepseek-whale-assemble",
-  "download": ""
+  "download": "",
+  "prompt": "用「{topic}」提供的鲸形标志做一次粒子聚合。深蓝背景上先散布冷白细点，按尾部、背弧、头部的顺序聚到原标志轮廓内。让最后几粒从上方归位，形状稳定后留半秒，不附加多余文字。\n横屏 16:9，1920×1080，约 3.2 秒。"
  },
  {
   "id": "mg-380710",
@@ -1686,7 +1801,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/380710",
   "page": "https://motiongit.com/@thepandaq/deepseek-form-morph",
-  "download": ""
+  "download": "",
+  "prompt": "围绕「{topic}」做一段粒子转场。让蓝白细点组成一个有孔的圆环，环面起伏成波纹，随后散成一团光点。将同一批点向上拉成螺旋圆柱，镜头保持斜俯视，最后停住让人看清每一圈。\n横屏 16:9，1920×1080，约 3.2 秒。"
  },
  {
   "id": "mg-941301",
@@ -1701,7 +1817,8 @@
   "lic": "没写许可",
   "url": "https://github.com/motiontemplates/941301",
   "page": "https://motiongit.com/@thepandaq/deepseek-word-morph",
-  "download": ""
+  "download": "",
+  "prompt": "从「{topic}」中提取四个短关键词。暗色空间里先铺一层浅蓝粒子，按阅读顺序聚成第一个词。字形停稳后沿笔画解散，原来的点再排成下一个词。四个词各读一拍，最后一个多留半拍。\n横屏 16:9，1920×1080，约 3.2 秒。"
  },
  {
   "id": "mg-872",
@@ -1716,7 +1833,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@thepandaq/light-ribbon-word",
   "page": "https://motiongit.com/@thepandaq/light-ribbon-word",
-  "download": ""
+  "download": "",
+  "prompt": "从「{topic}」里挑一个最有代表性的词。让两股银白粒子在黑底上交错成丝带，波峰相遇时收拢成字。保留清晰的笔画边缘，让窄光带从左到右掠过，再沿原来的曲线散回两股丝带。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-878",
@@ -1731,7 +1849,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@thepandaq/collage-wipe",
   "page": "https://motiongit.com/@thepandaq/collage-wipe",
-  "download": ""
+  "download": "",
+  "prompt": "为「{topic}」制作四段各两秒的章节过场，依次用竖条合拢、横条下压、纸色竖条和墨色竖条遮满画面。在全遮挡那一刻换到下一镜，再沿原方向打开，确保每段首尾都有干净的画面可接。\n横屏 16:9，1920×1080，8 秒。"
  },
  {
   "id": "mg-921052",
@@ -1746,7 +1865,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@thepandaq/deep-stage-title-ignition",
   "page": "https://motiongit.com/@thepandaq/deep-stage-title-ignition",
-  "download": ""
+  "download": "",
+  "prompt": "给「{topic}」做深色三维舞台片头。地平线上先亮起一点青光，透视网格从那里向前延展，远景屏幕依次点亮。两段金属标题先后落在同一基线上，末尾补上副标题和角标，让主标题稳稳停住。\n横屏 16:9，1920×1080，10 秒。"
  },
  {
   "id": "mg-430770",
@@ -1761,7 +1881,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@thepandaq/deep-stage-media-wall",
   "page": "https://motiongit.com/@thepandaq/deep-stage-media-wall",
-  "download": ""
+  "download": "",
+  "prompt": "将「{topic}」的六段素材放进两行三列的立体屏幕墙。每块屏幕从不同纵深转到正面，先后落位，保持独立播放。镜头缓慢后退，刚好露出六格时减速，保留轻微悬浮感，让人能比较相邻镜头。\n横屏 16:9，1920×1080，10 秒。"
  },
  {
   "id": "mg-581039",
@@ -1776,7 +1897,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@thepandaq/deep-stage-outro-lockup",
   "page": "https://motiongit.com/@thepandaq/deep-stage-outro-lockup",
-  "download": ""
+  "download": "",
+  "prompt": "为「{topic}」做一段片尾。先让舞台屏幕向后退，沿品牌轮廓描出标志，接着锁定字标、副标、规格和版本号的顺序。用一道横向窄光掠过金属字，末尾停在可读的完整信息上。\n横屏 16:9，1920×1080，8 秒。"
  },
  {
   "id": "mg-887145",
@@ -1791,7 +1913,8 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@xkkiss12/mascot-tutorial-3d",
   "page": "https://motiongit.com/@xkkiss12/mascot-tutorial-3d",
-  "download": ""
+  "download": "",
+  "prompt": "基于「{topic}」的真实操作录屏设计吉祥物教程。让立体小向导从页面边缘探头，先指入口，再跟随鼠标到输入框。每次点击都保留等待和结果，文字输入完成后再走向下一步，始终避开关键控件。\n横屏 16:9，1920×1080，约 7 秒。"
  },
  {
   "id": "mg-161069",
@@ -1806,6 +1929,7 @@
   "lic": "仓库不公开",
   "url": "https://motiongit.com/@chenyutao0417/cute-character-lyric-mv",
   "page": "https://motiongit.com/@chenyutao0417/cute-character-lyric-mv",
-  "download": ""
+  "download": "",
+  "prompt": "用「{topic}」中我提供的文字和时间点排一支双人角色短片。把两位原创大头小人放在手绘街景中，按句子轮流抬头、走动和对望。关键词放大后落到手写纸条上，字幕避开脸部，最后让纸条合成片名。\n横屏 16:9，1920×1080，33 秒，30 fps。"
  }
 ]

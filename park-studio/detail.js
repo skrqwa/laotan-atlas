@@ -1,0 +1,153 @@
+import { kinds, esc, fill, slot, placeholder, promptFor } from './catalog.js';
+import { preview, showDetail } from './previews.js';
+
+const box = document.getElementById('modalBox');
+const pending = new WeakMap();
+let opener;
+
+function resetFeedback(button) {
+  const old = pending.get(button);
+  if (!old) return;
+  clearTimeout(old.timer);
+  button.innerHTML = old.html;
+  button.classList.remove('copied');
+  pending.delete(button);
+}
+
+async function writeClipboard(text) {
+  if (navigator.clipboard?.writeText) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch { /* 权限受限的浏览器可以尝试原生选区复制。 */ }
+  }
+  const last = document.activeElement;
+  const field = document.createElement('textarea');
+  field.value = text;
+  field.className = 'copy-buffer';
+  (box.open ? box : document.body).append(field);
+  field.select();
+  try { return document.execCommand('copy'); }
+  catch { return false; }
+  finally { field.remove(); last?.focus({preventScroll: true}); }
+}
+
+export async function copyText(button, text) {
+  if (!text?.trim()) return;
+  resetFeedback(button);
+  const feedback = {html: button.innerHTML};
+  pending.set(button, feedback);
+  const ok = await writeClipboard(text);
+  if (pending.get(button) !== feedback || !button.isConnected) return;
+  button.classList.toggle('copied', ok);
+  button.setAttribute('aria-live', 'polite');
+  button.textContent = ok ? '已复制' : '复制失败';
+  feedback.timer = setTimeout(() => resetFeedback(button), 2400);
+}
+
+function link(url, text) {
+  return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)} ↗</a>`;
+}
+
+function sources(item) {
+  const parts = item.kind === 'cases'
+    ? item.repo.split('、').map(repo => link('https://github.com/' + repo, repo))
+    : [link(item.url, item.repo || item.by || '来源')];
+  if (item.page && item.page !== item.url) parts.push(link(item.page, '模板页'));
+  if (item.style_md) parts.push(link(item.style_md, '原始规范'));
+  if (item.by && item.by !== item.repo) parts.push(esc(item.by.replace(' (' + item.url + ')', '')));
+  return `<div class="sources">${parts.join('　')}<br>许可 · ${esc(item.lic || '未注明许可')}</div>`;
+}
+
+export function openDetail(item, state, trigger) {
+  opener = trigger;
+  const multi = item.variants?.length > 1;
+  const isCase = item.kind === 'cases';
+  const hasSlot = item.prompt.search(slot) >= 0;
+  const label = isCase ? '原帖提示词' : '提示词';
+  let variant = 0;
+  box.innerHTML = `<div class="detail">
+    <header class="detail-head">
+      <div>
+        <small>${kinds[item.kind]}　/　${esc(item.cat)}</small>
+        <h2 id="modalTitle">${esc(item.name)}</h2>
+      </div>
+      <button id="closeModal" autofocus aria-label="关闭详情" title="关闭（Esc）">×</button>
+    </header>
+    <div class="detail-content">
+      <div class="visual">
+        <div class="media">${preview(item, true)}</div>
+        ${multi ? `<div class="variants">${item.variants.map((v, i) =>
+          `<button data-variant="${i}">${esc(v.key)}</button>`).join('')}</div><p id="variantDesc"></p>` : ''}
+        <p class="summary">${esc(item.sum)}</p>
+        ${item.fit ? `<p class="fit">${esc(item.fit.replace(slot, '你要做的内容'))}</p>` : ''}
+        ${sources(item)}
+      </div>
+      <div class="writing">
+        ${item.prompt ? `
+          ${hasSlot ? `<label for="topicIn">你要做的内容</label>
+          <input type="text" id="topicIn" value="${esc(state.topic)}" autocomplete="off" placeholder="比如，一家开在山里的咖啡店">` : ''}
+          <h3>${label}</h3>
+          <div class="prompt" id="promptText" tabindex="0" aria-label="${label}"></div>` :
+          `<h3>关于这条案例</h3>
+          <p>目录没有收录完整提示词，可以去原帖查看作者的说明。</p>
+          ${item.excerpt ? `<details><summary>原帖节选</summary><p>${esc(item.excerpt)}</p></details>` : ''}`}
+      </div>
+    </div>
+    <div class="detail-actions">
+      ${item.prompt ? `${link(item.url, isCase ? '看原帖' : '查看来源')}
+        <button id="modalCopy" class="primary" aria-live="polite">复制提示词</button>` :
+        `<a class="primary" href="${esc(item.url)}" target="_blank" rel="noopener">看原帖</a>`}
+    </div>
+  </div>`;
+
+  const copy = box.querySelector('#modalCopy');
+  const output = box.querySelector('#promptText');
+  const input = box.querySelector('#topicIn');
+  const buttons = box.querySelectorAll('[data-variant]');
+  function updatePrompt() {
+    if (!copy) return;
+    resetFeedback(copy);
+    const raw = promptFor(item, variant);
+    const marked = '<mark>' + esc(state.topic.trim() || placeholder) + '</mark>';
+    output.innerHTML = raw.split(slot).map(esc).join(marked);
+    const value = fill(raw, state.topic);
+    copy.onclick = () => copyText(copy, value);
+    const mark = output.querySelector('mark');
+    if (mark) output.scrollTop = Math.max(0, mark.offsetTop - output.clientHeight / 3);
+  }
+  function select(i) {
+    variant = i;
+    buttons.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+    const current = item.variants[i];
+    box.querySelector('#variantDesc').textContent = current.desc;
+    const video = box.querySelector('video');
+    if (video.src !== current.video) {
+      video.pause();
+      video.poster = current.preview;
+      video.src = current.video;
+      showDetail(box);
+    }
+    updatePrompt();
+  }
+  buttons.forEach((b, i) => b.onclick = () => select(i));
+  if (input) input.oninput = () => { state.topic = input.value; updatePrompt(); };
+  box.querySelector('#closeModal').onclick = () => box.close();
+  box.showModal();
+  if (multi) select(item.initialVariant || 0);
+  else updatePrompt();
+  showDetail(box);
+  const url = new URL(location.href);
+  url.searchParams.set('item', item.id);
+  history.replaceState(null, '', url);
+}
+
+box.addEventListener('click', e => {
+  if (e.target === box) box.close();
+});
+box.addEventListener('close', () => {
+  showDetail(null);
+  box.replaceChildren();
+  opener?.focus({preventScroll: true});
+  const url = new URL(location.href);
+  url.searchParams.delete('item');
+  history.replaceState(null, '', url);
+});

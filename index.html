@@ -4,223 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>老坛藏图录 · 东方留白与当代视觉弹药库</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./assets/atlas.css" />
   <style>
-    :root {
-      --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
-      --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
-      --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* 默认主题：栀白宣纸（纸本浮雕 × 东方留白 × 芥末轻质感） */
-    [data-theme="xuan"] {
-      --bg-paper: #f4f0e8;
-      --bg-paper-deep: #ece6da;
-      --bg-card: rgba(255, 253, 249, 0.86);
-      --bg-card-solid: #fffdf9;
-      --bg-card-hover: #ffffff;
-      --bg-well: rgba(235, 228, 214, 0.52);
-      --border-hair: rgba(138, 118, 92, 0.16);
-      --border-soft: rgba(138, 118, 92, 0.28);
-      --ink-1: #231e1a;
-      --ink-2: #5d554c;
-      --ink-3: #958b7e;
-      --cinnabar: #b23a2a;
-      --cinnabar-deep: #8f291c;
-      --cinnabar-soft: rgba(178, 58, 42, 0.09);
-      --cinnabar-border: rgba(178, 58, 42, 0.28);
-      --slate-blue: #3f5d70;
-      --slate-blue-soft: rgba(63, 93, 112, 0.09);
-      --ochre: #a67b43;
-      --ochre-soft: rgba(166, 123, 67, 0.11);
-      --shadow-relief:
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        0 14px 36px -14px rgba(72, 54, 34, 0.11),
-        0 2px 6px rgba(72, 54, 34, 0.04);
-      --shadow-relief-hover:
-        inset 0 1px 0 rgba(255, 255, 255, 1),
-        0 22px 46px -14px rgba(72, 54, 34, 0.16),
-        0 4px 12px rgba(178, 58, 42, 0.06);
-      --shadow-drawer: -24px 0 64px rgba(45, 34, 22, 0.14);
-      --backdrop: rgba(34, 28, 22, 0.34);
-      --grain-opacity: 0.032;
-      --hero-glow-1: rgba(224, 198, 162, 0.28);
-      --hero-glow-2: rgba(186, 206, 218, 0.24);
-    }
-
-    /* 夜间主题：墨韵奔月（致敬栀白《奔月》澄泥墨 × 月白 × 鎏金朱砂） */
-    [data-theme="ink"] {
-      --bg-paper: #141312;
-      --bg-paper-deep: #1b1917;
-      --bg-card: rgba(30, 28, 25, 0.84);
-      --bg-card-solid: #1e1c19;
-      --bg-card-hover: #25221e;
-      --bg-well: rgba(255, 248, 236, 0.045);
-      --border-hair: rgba(228, 212, 186, 0.11);
-      --border-soft: rgba(228, 212, 186, 0.24);
-      --ink-1: #efeae0;
-      --ink-2: #a89f92;
-      --ink-3: #756e64;
-      --cinnabar: #d45b49;
-      --cinnabar-deep: #e27463;
-      --cinnabar-soft: rgba(212, 91, 73, 0.14);
-      --cinnabar-border: rgba(212, 91, 73, 0.36);
-      --slate-blue: #8cb0c7;
-      --slate-blue-soft: rgba(140, 176, 199, 0.13);
-      --ochre: #d8ae6a;
-      --ochre-soft: rgba(216, 174, 106, 0.13);
-      --shadow-relief:
-        inset 0 1px 0 rgba(255, 245, 228, 0.06),
-        0 18px 40px -14px rgba(0, 0, 0, 0.56);
-      --shadow-relief-hover:
-        inset 0 1px 0 rgba(255, 245, 228, 0.11),
-        0 26px 52px -14px rgba(0, 0, 0, 0.7);
-      --shadow-drawer: -24px 0 64px rgba(0, 0, 0, 0.65);
-      --backdrop: rgba(8, 7, 6, 0.68);
-      --grain-opacity: 0.045;
-      --hero-glow-1: rgba(216, 174, 106, 0.12);
-      --hero-glow-2: rgba(140, 176, 199, 0.10);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background-color: var(--bg-paper);
-      background-image:
-        radial-gradient(960px 560px at 88% -8%, var(--hero-glow-2), transparent 68%),
-        radial-gradient(780px 520px at 8% 4%, var(--hero-glow-1), transparent 70%);
-      color: var(--ink-1);
-      font-family: var(--font-sans);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 280ms var(--ease), color 280ms var(--ease);
-    }
-
-    /* 细腻手工生宣微纹理（不抢戏，赋予纸本温度） */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: var(--grain-opacity);
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-    button:focus-visible, a:focus-visible, input:focus-visible {
-      outline: 2px solid var(--cinnabar);
-      outline-offset: 2px;
-    }
-
-    /* 顶部宣纸清雅导航栏 */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(20px) saturate(1.2);
-      -webkit-backdrop-filter: blur(20px) saturate(1.2);
-      background: color-mix(in srgb, var(--bg-paper) 82%, transparent);
-      border-bottom: 1px solid var(--border-hair);
-    }
-    .topbar-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 13px 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
-    /* 朱砂方印 */
-    .seal {
-      width: 34px;
-      height: 34px;
-      border-radius: 7px;
-      background: var(--cinnabar);
-      color: #fdf8f2;
-      font-family: var(--font-serif);
-      font-size: 16px;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-      box-shadow: inset 0 0 0 1.5px rgba(255, 248, 240, 0.34), 0 4px 12px rgba(178, 58, 42, 0.24);
-      letter-spacing: 0.02em;
-      flex-shrink: 0;
-    }
-    .brand-name {
-      font-family: var(--font-serif);
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      line-height: 1.2;
-    }
-    .brand-en {
-      font-size: 10.5px;
-      letter-spacing: 0.18em;
-      color: var(--ink-3);
-      text-transform: uppercase;
-      margin-top: 1px;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      justify-content: flex-end;
-      min-width: 280px;
-    }
-    .search-pill {
-      position: relative;
-      flex: 0 1 280px;
-      width: 100%;
-    }
-    .search-pill svg {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--ink-3);
-      pointer-events: none;
-    }
-    .search-pill input {
-      width: 100%;
-      padding: 8px 34px 8px 36px;
-      border-radius: 999px;
-      border: 1px solid var(--border-hair);
-      background: var(--bg-card);
-      color: var(--ink-1);
-      font-size: 13px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
-      transition: border-color 180ms ease, background 180ms ease;
-    }
-    .search-pill input::placeholder { color: var(--ink-3); }
-    .search-pill input:focus { border-color: var(--cinnabar-border); outline: none; background: var(--bg-card-solid); }
-    .search-kbd {
-      position: absolute;
-      right: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--ink-3);
-      pointer-events: none;
-    }
-
     .soft-btn {
       display: inline-flex;
       align-items: center;
@@ -255,9 +41,7 @@
     .canvas-shell {
       position: relative;
       z-index: 1;
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 36px 32px 108px;
+      padding-block: 32px 108px;
     }
 
     /* 东方纸本浮雕开篇画卷 Hero */
@@ -272,7 +56,7 @@
       background: #f5eee1;
       border: 1px solid var(--border-hair);
       box-shadow: var(--shadow-relief);
-      margin-bottom: 34px;
+      margin-bottom: 18px;
       overflow: hidden;
     }
     [data-theme="ink"] .hero-scroll {
@@ -307,7 +91,7 @@
     .hero-title {
       margin: 0 0 16px;
       font-family: var(--font-serif);
-      font-size: clamp(30px, 3.6vw, 44px);
+      font-size: clamp(30px, 3.6vw, 52px);
       font-weight: 700;
       line-height: 1.24;
       letter-spacing: 0.04em;
@@ -320,42 +104,10 @@
     }
     .hero-desc {
       margin: 0 0 26px;
-      font-size: 14.5px;
+      font-size: clamp(16px, 1.15vw, 19px);
       color: var(--ink-2);
       max-width: 560px;
       line-height: 1.85;
-    }
-
-    /* 册页细线统计条（取代生硬数据方块） */
-    .hero-ledger {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      flex-wrap: wrap;
-      padding-top: 20px;
-      border-top: 1px solid var(--border-hair);
-    }
-    .ledger-item {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-    .ledger-num {
-      font-family: var(--font-serif);
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--ink-1);
-      line-height: 1;
-    }
-    .ledger-label {
-      font-size: 12px;
-      color: var(--ink-3);
-      letter-spacing: 0.08em;
-    }
-    .ledger-sep {
-      width: 1px;
-      height: 18px;
-      background: var(--border-hair);
     }
 
     /* 右侧：博物馆级宣纸纸本浮雕真实画幅（致敬栀白视觉纸雕新月 × 语图水墨留白 × 芥末古风竖签） */
@@ -428,22 +180,6 @@
       line-height: 1.1;
       background: rgba(178, 58, 42, 0.07);
     }
-    .progress-badge-mini {
-      position: absolute;
-      right: 24px;
-      bottom: 22px;
-      z-index: 3;
-      font-size: 11.5px;
-      color: #4b4238;
-      background: rgba(255, 252, 246, 0.78);
-      backdrop-filter: blur(10px);
-      padding: 5px 13px;
-      border-radius: 999px;
-      border: 1px solid rgba(138, 118, 92, 0.22);
-      letter-spacing: 0.05em;
-    }
-    .progress-badge-mini b { color: #b23a2a; font-weight: 600; }
-
     /* 博主名家筛选书签条 */
     .filter-block {
       margin-bottom: 26px;
@@ -1237,81 +973,28 @@
       .hero-left { padding: 28px 24px 20px; }
       .hero-artwork { min-height: 240px; }
       .hero-artwork::after { background: linear-gradient(180deg, #f5eee1 0%, rgba(245, 238, 225, 0) 28%); }
-      .topbar-inner { padding: 12px 18px; }
-      .canvas-shell { padding: 24px 18px 80px; }
+
+      .canvas-shell { padding-block: 16px 80px; }
       .folio-grid { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="./assets/home.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="seal" aria-hidden="true">坛</div>
-        <div>
-          <div class="brand-name">老坛藏图录</div>
-          <div class="brand-en">ORIENTAL MINIMALISM · VISUAL ATLAS</div>
-        </div>
-      </div>
+  <header class="topbar" data-page="home"><script src="./assets/navigation.js"></script></header>
 
-      <div class="nav-actions">
-        <div class="search-pill">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.3-4.3"></path>
-          </svg>
-          <input id="searchInput" type="search" placeholder="寻站点、博主、运镜、纸雕、音效…" autocomplete="off" />
-          <span class="search-kbd">/</span>
-        </div>
-
-        <button class="soft-btn" id="themeToggle" type="button" title="切换栀白宣纸 / 墨韵奔月">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
-          </svg>
-          <span id="themeLabel">墨韵奔月</span>
-        </button>
-
-        <a class="soft-btn" href="./park-studio/" title="直达本站内置 Park Studio 2,656 款视觉与动效素材库">
-          <span>动效素材库</span>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M7 17 17 7M7 7h10v10"></path>
-          </svg>
-        </a>
-
-        <a class="soft-btn cinnabar" href="https://skrqwa.github.io/video-style-kit-community/" target="_blank" rel="noopener noreferrer">
-          <span>动效工作台</span>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M7 17 17 7M7 7h10v10"></path>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <main class="canvas-shell">
+  <main class="canvas-shell page-shell">
     <!-- 东方纸本浮雕开篇画卷 -->
     <section class="hero-scroll">
       <div class="hero-left">
         <div class="hero-kicker">丙午藏卷 · 审美弹药库</div>
         <h1 class="hero-title">工作流定筋骨，<br/><em>审美与藏图</em>定气象</h1>
-        <p class="hero-desc">
-          辑录 <strong>一页枝鸥、浙大猫学长、VibeLearning AI、光郡、阿杜导演、老萨、秋实KL、nana、斯乌苏（AI版）、Park Studio</strong> 与小红书东方视觉博主 <strong>栀白视觉、语图、芥末设计</strong> 提及的全部美学网站、交互灵感站、运镜图鉴、开源动效项目与合规素材源。点开任意册页可阅精读手记、一键复制复用指令并落印打卡。
-        </p>
-        <div class="hero-ledger">
-          <div class="ledger-item">
-            <span class="ledger-num" id="ledgerTotal">50</span>
-            <span class="ledger-label">精选藏品</span>
-          </div>
-          <div class="ledger-sep"></div>
-          <div class="ledger-item">
-            <span class="ledger-num">13</span>
-            <span class="ledger-label">标杆博主来源</span>
-          </div>
-          <div class="ledger-sep"></div>
-          <div class="ledger-item">
-            <span class="ledger-num">15</span>
-            <span class="ledger-label">渲染器物路由</span>
-          </div>
+        <p class="hero-desc">做网页、视频、动效，先挑喜欢的画面。<br>换成你的内容，复制提示词发给 AI。</p>
+        <div class="hero-ledger" aria-label="素材库统计">
+          <a href="./park-studio/?kind=all"><b id="stockTotal">—</b>素材总数</a>
+          <a href="./park-studio/?kind=image"><b id="stockImage">—</b>图片风格</a>
+          <a href="./park-studio/?kind=motion"><b id="stockMotion">—</b>动效与运镜</a>
+          <a href="./park-studio/?kind=all&amp;filter=prompt_only"><b id="stockPrompts">—</b>可复制提示词</a>
         </div>
       </div>
 
@@ -1322,23 +1005,43 @@
           <div class="v-text">观象于纸 · 留白生韵</div>
           <div class="v-stamp">宜阅图鉴</div>
         </div>
-        <div class="progress-badge-mini" id="progressMini">已阅 <b id="progressCount">0</b> / 50</div>
       </div>
     </section>
 
-    <!-- 博主名家筛选书签 -->
-    <section class="filter-block">
+    <section class="entrance" aria-label="素材库入口">
+      <div class="word-row">
+        <strong>说不清想要什么？先挑一个词</strong>
+        <div class="word-list" id="wordList"></div>
+      </div>
+      <div class="intro-head">
+        <h2><a href="./park-studio/">素材库</a></h2>
+        <span>点开画面，复制提示词</span>
+        <a class="more" href="./park-studio/">进入素材库 →</a>
+      </div>
+      <div class="reel" id="reel"></div>
+    </section>
+
+    <section class="filter-block" id="collection">
+      <div class="intro-head">
+        <h2>精选藏品</h2>
+        <span class="old-ledger"><b id="ledgerTotal">50</b> 份藏品　 <b>13</b> 组来源　 <b>15</b> 种制作路径</span>
+        <span id="progressMini"></span>
+      </div>
+      <p class="credits">辑录 <strong>一页枝鸥、浙大猫学长、VibeLearning AI、光郡、阿杜导演、老萨、秋实KL、nana、斯乌苏（AI版）、Park Studio</strong> 与小红书东方视觉博主 <strong>栀白视觉、语图、芥末设计</strong> 提及的全部美学网站、交互灵感站、运镜图鉴、开源动效项目与合规素材源。点开任意册页可阅精读手记、一键复制复用指令并落印打卡。</p>
+      <div class="collection-tools">
+        <input id="searchInput" type="search" placeholder="在精选藏品中找站点、博主、工具…" aria-label="搜索精选藏品" autocomplete="off">
+      </div>
       <div class="filter-caption">
         <span>按博主与视觉来源寻览 · 点击展开名家手札</span>
         <span id="resultCounter">共收录 50 品</span>
       </div>
-      <div class="creator-ribbon" id="creatorRibbon"></div>
+      <div class="creator-ribbon h-scroll" id="creatorRibbon"></div>
       <div class="creator-letter" id="creatorLetter"></div>
     </section>
 
     <!-- 卷目导航 -->
     <nav class="volume-bar" aria-label="藏品卷目">
-      <div class="volume-tabs" id="volumeTabs">
+      <div class="volume-tabs h-scroll" id="volumeTabs">
         <button class="volume-tab active" data-cat="all" type="button">全卷总览</button>
         <button class="volume-tab" data-cat="aesthetics" type="button">卷一 · 美学与灵感</button>
         <button class="volume-tab" data-cat="atlas" type="button">卷二 · 运镜与画风</button>
@@ -1391,7 +1094,7 @@
   <script>
     const CREATORS = [
       { id: 'all', name: '全卷藏品', sub: '13 组标杆博主 × 美学基建', core: '整合小红书东方美学与极简 UI 标杆、全球设计灵感站、高阶网页交互样本、Park Studio 2,656 款动效视觉素材库、博主开源动效框架与合规素材源。', note: '先按卷一刷眼光定气象，再按卷二查专业运镜画风词与本地全量动效库，最后用卷三与卷四落盘成片。' },
-      { id: 'Park Studio', name: 'Park Studio', sub: 'zinan92 · 2,656 款视觉与动效全量库', core: '本站直嵌 Park Studio 全量 2,656 款视觉与动效资产（258 视频动效含 213 条 MP4 变体 + 124 视频模板 + 352 图片风格 + 1,922 爆款案例），悬停即播 MP4 样片并清晰标注 MIT / Apache-2.0 许可状态。', note: '找动效、转场、虚拟镜头、数据动画与 MG 风格灵感时，直接点顶栏「动效素材库」或卡片「直达」即可站内秒开，电脑与手机随时可刷。' },
+      { id: 'Park Studio', name: 'Park Studio', sub: 'zinan92 · 2,656 款视觉与动效全量库', core: '本站直嵌 Park Studio 全量 2,656 款视觉与动效资产（258 条动效与运镜含 213 段场景卡样片 + 124 视频模板 + 352 图片风格 + 1,922 爆款案例），进屏静音循环播放样片并清晰标注 MIT / Apache-2.0 许可状态。', note: '找动效、转场、虚拟镜头、数据动画与 MG 风格灵感时，直接点顶栏「素材库」或卡片「直达」即可站内秒开，电脑与手机随时可刷。' },
       { id: '东方视觉与UI', name: '东方视觉与UI', sub: '栀白视觉 × 语图 × 芥末设计', core: '将宣纸浮雕、山水留白、朱砂印章与现代低饱和轻质感 UI 融合，彻底打破冰冷工程师模板感。', note: '重点学纸本触感、克制低饱和配色、呼吸留白与轻质感微立体控件。' },
       { id: '五大美学网站', name: '五大美学网站', sub: 'Awwwards × Minimal × MotionSites × KittenJam × Radix', core: '把工作室级高级感拆解为网格、APCA 12 阶色板、脱色动效词典与弹簧参数契约。', note: '开工前刷 5 分钟，专治前 3 秒跳出、廉价高饱和配色与无物理惯性的 PPT 感。' },
       { id: '斯乌苏（AI版）', name: '斯乌苏（AI版）', sub: '10 个高级感交互网页 × Vibe Coding 灵感', core: '专治 AI 做个人网站“长一个样”的审美疲劳，按 10 种高辨识度前端微交互（3D 翻转/滚动叙事/3D 透视/物理碰撞/音效/惯性拖拽/悬停预览）拆解小众高审美站点。', note: '做个人主页、作品集或产品落地页前先刷这 10 个案例，直接复制对应复刻提示词给 AI。' },
@@ -1890,13 +1593,13 @@
         palette: ['#0F0F10', '#7C9BF5', '#3DD68C', '#F5A524'],
         icon: 'layers',
         absorbed: true,
-        summary: '本站直接内置 Park Studio 全量 2,656 款视觉与动效素材库（258 视频动效含 213 条 MP4 变体 + 124 视频模板 + 352 图片风格 + 1,922 爆款案例），无需本地起服，悬停即播 MP4 样片，一键筛选 MIT / Apache-2.0 开源条目与自动替换主题提示词。',
+        summary: '本站直接内置 Park Studio 全量 2,656 款视觉与动效素材库（258 条动效与运镜含 213 段场景卡样片 + 124 视频模板 + 352 图片风格 + 1,922 爆款案例），进入视口自动静音循环播放样片，一键筛选 MIT / Apache-2.0 开源条目与自动替换主题提示词。',
         usage: '找镜头灵感、挑动效转场、翻 MG 风格与数据动画样片时的首选站内弹药墙；选好后直接带回 video-style-kit 复刻入白模库。',
-        why: '把 video-shotcraft、mg-styles-15、awesome-ai-motion 等优质开源动效与爆款结构直接托管到老坛图鉴子页，电脑手机随时秒刷 MP4 样片与多变体细节。',
+        why: '把 video-shotcraft、mg-styles-15、awesome-ai-motion 等优质开源动效与爆款结构直接托管到老坛藏图录子页，电脑手机随时秒刷 MP4 样片与多变体细节。',
         steps: [
-          '直接点顶栏「动效素材库」或卡片「直达」打开本站子页 ./park-studio/，顶栏可在「视频动效 / 做视频模板 / 图片风格 / 爆款案例」四类秒切。',
-          '勾选「仅看明确开源许可」或按分类胶囊（界面登场、转场、虚拟镜头、运动基本功、数据动画、MG 风格）速刷悬停 MP4 样片；点开多变体卡片可切换预览全部子动效。',
-          '填入主题词后一键复制自动替换 {topic}/{script} 的复用提示词；也可点「官网在线演示」或 GitHub 源码查看上游完整功能。'
+          '直接点顶栏「素材库」或卡片「直达」打开本站子页 ./park-studio/，可在精选、图片风格、动效与运镜、视频模板和视频案例之间切换。',
+          '选择「明确开源」或按分类（界面登场、转场、虚拟镜头、运动基本功、数据动画、MG 风格）查看自动播放的样片；点开多变体卡片可切换预览全部子动效。',
+          '点开详情，填入你要做的内容，复制替换后的提示词；也可点「官网在线演示」或 GitHub 源码查看上游完整功能。'
         ],
         prompt: 'git clone https://github.com/zinan92/park-studio.git && cd park-studio && pip install -e . && park-studio serve'
       },
@@ -2553,8 +2256,6 @@
     };
 
     const STORAGE_LEARNED = 'laotan_atlas_learned_v2';
-    const STORAGE_THEME = 'laotan_atlas_theme_v2';
-
     const state = {
       creator: 'all',
       cat: 'all',
@@ -2572,12 +2273,6 @@
       const done = ITEMS.filter(i => state.learned.has(i.id)).length;
       document.getElementById('progressMini').innerHTML = `已阅 <b>${done}</b> / ${ITEMS.length}`;
       document.getElementById('ledgerTotal').textContent = ITEMS.length;
-    }
-
-    function setTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem(STORAGE_THEME, theme);
-      document.getElementById('themeLabel').textContent = theme === 'xuan' ? '墨韵奔月' : '栀白宣纸';
     }
 
     function showToast(msg) {
@@ -2919,25 +2614,16 @@
       renderGrid();
     });
 
-    document.getElementById('themeToggle').addEventListener('click', () => {
-      const cur = document.documentElement.getAttribute('data-theme');
-      setTheme(cur === 'xuan' ? 'ink' : 'xuan');
-    });
-
     document.getElementById('sheetClose').addEventListener('click', closeSheet);
     document.getElementById('drawerMask').addEventListener('click', closeSheet);
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') closeSheet();
-      if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
-        e.preventDefault();
-        document.getElementById('searchInput').focus();
-      }
     });
 
-    setTheme(localStorage.getItem(STORAGE_THEME) || 'xuan');
     renderStaticPanels();
     render();
   </script>
+  <script type="module" src="./assets/home.js"></script>
 </body>
 </html>
