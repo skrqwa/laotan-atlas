@@ -187,8 +187,10 @@
   .hero-desc { max-width: 25em; }
 }
 #grid .pan img { height: 130%; top: -10%; animation: read-image 7s ease-in-out infinite alternate; }
-/* 原截图底部有语言选择条，移动范围仅覆盖正文。 */
-#grid [data-view="pexels-pixabay-videos"] img { height: 155%; --pan-end: -29%; }
+/* 原截图的底部有语言选择条，静帧只露出上方正文。 */
+#grid [data-view="pexels-pixabay-videos"] img {
+  height: 115%; max-height: none; bottom: auto; object-position: left top;
+}
 .visual .media.source-crop { aspect-ratio: 1.84; width: 100%; }
 .visual .media.source-crop img { position: absolute; max-height: none; height: 100%; object-fit: cover; object-position: top; }
 @keyframes read-image { from { top: -9%; } to { top: var(--pan-end, -29.5%); } }

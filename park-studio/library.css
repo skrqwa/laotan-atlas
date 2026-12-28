@@ -128,6 +128,23 @@ small { color: var(--ink-2); font-size: 13px; text-overflow: ellipsis; overflow:
   transition: opacity 140ms ease;
 }
 .thumb .media:is(:hover,:focus-visible) .hover-title { opacity: 1; }
+.case-card .hover-title { z-index: 1; }
+.case-info {
+  position: absolute; top: 5px; right: 5px; z-index: 2; opacity: 0; pointer-events: none;
+  background: var(--bg-card-solid); color: var(--ink); font-size: 12px;
+  padding: 4px 7px; border-radius: 3px; box-shadow: var(--shadow-relief);
+}
+.case-card:is(:hover,:focus-within) .case-info { opacity: 1; pointer-events: auto; }
+.case-info svg { display: none; }
+@media (hover: none) {
+  .case-info {
+    inset: auto 0 0 auto; width: 32px; height: 32px; display: grid; place-items: end;
+    padding: 5px; color: white; background: transparent; box-shadow: none;
+    opacity: .92; pointer-events: auto;
+  }
+  .case-info svg { display: block; }
+  .case-info span { display: none; }
+}
 /* 标签数固定占一行。先收拢右侧工具的说明，窄屏只横滑标签。 */
 @media (max-width: 1919px) {
   #density button span { display: none; }

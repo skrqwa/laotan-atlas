@@ -1,4 +1,5 @@
 import { esc } from './catalog.js';
+import { enterCase, leaveCase, updateCases } from './case-previews.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const asset = path => new URL('./static/' + path, import.meta.url).href;
@@ -26,16 +27,18 @@ export function sourceSize(item) {
 
 export function preview(item, detail = false, small = false) {
   const [w, h, thumb] = fileDimensions(item);
-  const hd = item.coverHd;
+  const isCase = item.kind === 'cases';
+  const hd = isCase && !detail ? null : item.coverHd;
+  const base = isCase ? asset('covers/cases/' + item.id + '.webp') : item.preview;
   const candidates = [];
   if (thumb) candidates.push(asset(thumb) + ' 384w');
   const width = w || hd?.[1];
-  candidates.push(item.preview + (width ? ' ' + width + 'w' : ''));
+  candidates.push(base + (width ? ' ' + width + 'w' : ''));
   if (hd) candidates.push(hd[0] + ' ' + hd[3] + 'w');
   const focus = detail || !Number.isFinite(item.focusY) ? '' : ' style="object-position:50% ' + item.focusY + '%"';
   const dimensions = detail && item.kind === 'image' && w && h ? ` width="${w}" height="${h}"` : '';
   const cover = `<img${dimensions}${focus} alt="${esc(item.name)}" decoding="async" referrerpolicy="no-referrer"
-    data-cover="${esc(item.preview)}" data-set="${esc(candidates.join(', '))}"
+    data-cover="${esc(base)}" data-set="${esc(candidates.join(', '))}"
     data-width="${hd?.[3] || w || ''}" data-height="${hd?.[4] || h || ''}">`;
   if (!item.video) {
     const fallback = item.kind === 'cases' ?
@@ -165,12 +168,14 @@ function update() {
   // 高分屏一屏可见上百路解码器。慢滚时隔列保留动态，其他画面停在当前帧。
   // 按固定序号分散选取，进出一行时不会把整屏的播放位置洗牌。
   const limit = scrolling ? (devicePixelRatio > 1 ? 40 : 72) : Infinity;
+  updateCases(freeze, scrolling, inset, scrollFrame);
   const cells = [...visible];
   if (!freeze && cells.length > limit) {
     cells.sort((a, b) => watched.get(a) % 5 - watched.get(b) % 5);
   }
   let playing = 0;
   for (const media of cells) {
+    if (media.dataset.case) continue;
     const v = media.querySelector('video');
     if (!v) continue;
     const hold = freeze || ++playing > limit;
@@ -190,7 +195,8 @@ function update() {
 let mount;
 function removeMedia(media) {
   if (!visible.delete(media)) return;
-  release(media.querySelector('video'));
+  if (media.dataset.case) leaveCase(media);
+  else release(media.querySelector('video'));
   for (const child of media.querySelectorAll('img, video, .cover-note')) child.remove();
 }
 
@@ -198,7 +204,10 @@ function intersectionChanged(entries) {
   for (const {target, intersectionRatio, boundingClientRect} of entries) {
     if (!watched.has(target)) continue;
     if (intersectionRatio > 0) {
-      if (!visible.has(target)) mount(target);
+      if (!visible.has(target)) {
+        mount(target);
+        if (target.dataset.case) enterCase(target, target.dataset.case);
+      }
       visible.add(target);
       // 直接使用观察器已有的尺寸，避免每插入一个预览就重算一次整面墙。
       loadCover(target, boundingClientRect.width);

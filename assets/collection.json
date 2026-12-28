@@ -498,8 +498,7 @@
         "点击画布体验整套几何体的色彩与材质切换，学习其暗背景配纯白+电光蓝/电光紫的极简撞色策略。"
       ],
       "prompt": "复刻 Lusion 官网首页的 3D 实时物理碰撞 Hero 区：上方保持极简浅灰白排版（左 Logo + 中段核心定位 + 右侧 CTA），下方为圆角暗黑 WebGL 舞台（React Three Fiber + Rapier 物理引擎），在中心引力场聚集数十个圆角磨砂 3D 几何体；光标移入时产生真实物理碰撞排斥，点击舞台平滑切换材质配色组。",
-      "keywords": "Lusion 物理 碰撞",
-      "pan": true
+      "keywords": "Lusion 物理 碰撞"
     },
     {
       "id": "dashi-animationstyle",
@@ -629,8 +628,7 @@
         "注意其极克制的配色（米白纸底 + 墨黑版画线 + 局部暗红点缀），极易迁移到东方叙事与视频绘本转场中。"
       ],
       "prompt": "制作 Santioni Spirits 风格的版画绘本滚动叙事页：以米白纸本底与黑白版画线稿为主视觉、克制点缀一抹深红；用 GSAP ScrollTrigger 将页面滚动进度直接映射为分镜时间轴，前景人物随滚动逐帧行进，中远景建筑按不同视差倍率推进并浮现极简台词框。",
-      "keywords": "Santioni Spirits",
-      "pan": true
+      "keywords": "Santioni Spirits"
     },
     {
       "id": "vibe-motion-skills",
@@ -676,8 +674,7 @@
         "必看《3 步解锁轻质感 Icon》（2095赞）与《怎么做渐变配色才高级》，彻底告别扁平死板的深灰硬框。"
       ],
       "prompt": "按芥末设计「东方留白 × 轻质感 UI」标准出界面：温润米白底 + 通透微浮雕卡片（细腻内高光+极轻弥散投影）+ 低饱和配色与充裕呼吸留白。",
-      "keywords": "留白 图标 UI",
-      "pan": true
+      "keywords": "留白 图标 UI"
     },
     {
       "id": "emil-great-animations",
@@ -722,8 +719,7 @@
         "学习用 1px 细线与精准对齐建立秩序，而不是给每句话套圆角背景框。"
       ],
       "prompt": "采用 Minimal Gallery 极简秩序：单一视觉主角 + 非对称精准网格 + 1px 极细分割线 + 至少 65% 纯净留白。",
-      "keywords": "Minimal Gallery",
-      "pan": true
+      "keywords": "Minimal Gallery"
     },
     {
       "id": "overlay-studio",
@@ -773,8 +769,7 @@
         "在 Unsplash 搜 editorial minimal / warm daylight / ceramic studio，挑光影克制的照片。"
       ],
       "prompt": "按留白方向与焦平面为当前 3D 展台母版筛选 3 张自然光实拍配图，并核验许可与出处。",
-      "keywords": "Openverse Unsplash",
-      "pan": true
+      "keywords": "Openverse Unsplash"
     },
     {
       "id": "video-review-vscode",
@@ -821,7 +816,8 @@
         "所有跳动数字与时间码一律开启 font-variant-numeric: tabular-nums。"
       ],
       "prompt": "排版采用「思源宋体大标 + 思源黑体正文 + JetBrains Mono 等宽数字」东方画册三阶字系，行高 ≥1.7，开启 tabular-nums。",
-      "keywords": "Google Fonts"
+      "keywords": "Google Fonts",
+      "recording": true
     },
     {
       "id": "xilo-opus-video",
@@ -871,7 +867,8 @@
         "复制 SVG 统一 stroke-width，真实软件截图中的原按钮不做替换。"
       ],
       "prompt": "本镜使用 Lucide / Tabler 单色精工线性图标（stroke-width 统一 1.75），搭配柔和轻质感底托，禁用多色杂乱贴纸。",
-      "keywords": "Lucide Tabler Icons"
+      "keywords": "Lucide Tabler Icons",
+      "recording": true
     },
     {
       "id": "hyperframes",
@@ -927,8 +924,7 @@
         "选镜优先平稳推镜或固定光影，登记入出点与来源页。"
       ],
       "prompt": "从 Pexels Videos 筛一段自然光暖调、单一平稳运镜的实拍空镜作为本段过场底片。",
-      "keywords": "Pexels 视频 Pixabay",
-      "pan": true
+      "keywords": "Pexels 视频 Pixabay"
     },
     {
       "id": "vibe-motion-automotion",
@@ -1076,7 +1072,8 @@
         "需要更温润的柔和点击声时，补查 https://sfxmint.com/sets/ui-soft。"
       ],
       "prompt": "本镜标签弹出与高亮配克制 UI 轻脆声（Kenney CC0 / SFXMint ui-soft 风格），音量压至 -18dB 不抢人声。",
-      "keywords": "Kenney SFXMint 声音"
+      "keywords": "Kenney SFXMint 声音",
+      "recording": true
     },
     {
       "id": "opentake-standard",
@@ -1173,7 +1170,8 @@
         "左侧勾 Creative Commons 0 免署名，优先挑评分人数多、开头干脆的录音。"
       ],
       "prompt": "npm run sfx -- search \"paper slide crisp\" --license cc0 --limit 6 --urls",
-      "keywords": "Freesound 声音"
+      "keywords": "Freesound 声音",
+      "recording": true
     },
     {
       "id": "remotion-motion-replica",
@@ -1219,7 +1217,8 @@
         "口播混音 BGM 压低至 -24dB ~ -28dB，保留人声清透。"
       ],
       "prompt": "用 deliver.py 输出三版成片（review.mp4 / 零重编码 no-bgm.mp4 / clean 剪映分轨），确保 BGM 可随时无损替换。",
-      "keywords": "Mixkit 音乐"
+      "keywords": "Mixkit 音乐",
+      "recording": true
     }
   ],
   "methods": [

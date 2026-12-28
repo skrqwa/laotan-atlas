@@ -36,7 +36,40 @@ function setLayout(value) {
   for (const b of layouts) b.setAttribute('aria-pressed', b === selected);
 }
 
+// 案例画面直达原帖。独立的详情入口仍可查看署名、许可和原帖提示词。
+function caseCard(item) {
+  const id = esc(item.id), name = esc(item.name);
+  const link = '<a class="media" data-view="' + id + '" data-case="' + id + '" href="' + esc(item.url) +
+    '" target="_blank" rel="noopener noreferrer" aria-label="打开原帖 ' + name + '">';
+  if (state.density === 'thumb') {
+    return `<article class="card case-card">
+      ${link}<span class="hover-title">${name} ↗</span></a>
+      <button class="case-info" data-view="${id}" aria-label="查看${name}详情">
+        <span>详情</span><svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true">
+          <circle cx="9" cy="9" r="7.6" fill="#201913" fill-opacity=".65" stroke="currentColor"/>
+          <path d="M9 8.3v4.3M9 5.3v.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </article>`;
+  }
+  if (state.density === 'fit') {
+    return `<article class="card"><div class="tile">${link}</a>
+      <button class="tile-name" data-view="${id}" title="${name}">${name}</button>
+    </div></article>`;
+  }
+  return `<article class="card">${link}</a>
+    <div class="card-body">
+      <button class="name" title="${name}" data-view="${id}">${name}</button>
+      <div class="bottom"><small>${esc(item.cat)}</small>
+        ${item.prompt ? `<button class="copy" data-copy="${id}">${copyIcon}复制提示词</button>` :
+          `<a class="copy" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">看原帖 ↗</a>`}
+      </div>
+    </div>
+  </article>`;
+}
+
 function card(item) {
+  if (item.kind === 'cases') return caseCard(item);
   const {id, name} = item;
   if (state.density === 'fit') {
     return `<article class="card">
